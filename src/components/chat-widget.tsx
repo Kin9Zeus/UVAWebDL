@@ -35,9 +35,19 @@ const QUICK_ACTIONS = [
 
 /* ─── Helpers ───────────────────────────────────────────── */
 
+// Escapa HTML antes de formatear: el texto (del usuario y del modelo) se inyecta con
+// dangerouslySetInnerHTML, así que cualquier <, > o comilla debe neutralizarse primero.
+function escapeHtml(text: string): string {
+  return text
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatText(text: string): string {
   const linkStyle = 'color:var(--color-secondary);text-decoration:underline;word-break:break-all;';
-  return text
+  return escapeHtml(text)
     // 1. Convert markdown links [text](url) → clickable anchor
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
