@@ -56,7 +56,7 @@ type EventData = {
   event_id?: string;
   event_source_url: string;
   user_data: UserData;
-  custom_data?: any;
+  custom_data?: Record<string, unknown>;
   action_source: 'website';
 };
 

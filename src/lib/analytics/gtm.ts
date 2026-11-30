@@ -1,5 +1,5 @@
 type WindowWithDataLayer = Window & {
-  dataLayer: Record<string, any>[];
+  dataLayer: Record<string, unknown>[];
 };
 
 declare const window: WindowWithDataLayer;
@@ -15,7 +15,7 @@ export const pageview = (url: string) => {
   }
 };
 
-export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
+export const trackEvent = (eventName: string, properties?: Record<string, unknown>) => {
   if (typeof window.dataLayer !== "undefined") {
     window.dataLayer.push({
       event: eventName,
@@ -24,7 +24,7 @@ export const trackEvent = (eventName: string, properties?: Record<string, any>) 
   }
 };
 
-export const trackEcommerce = (eventName: string, ecommerceData: Record<string, any>) => {
+export const trackEcommerce = (eventName: string, ecommerceData: Record<string, unknown>) => {
   if (typeof window.dataLayer !== "undefined") {
     window.dataLayer.push({
       event: eventName,

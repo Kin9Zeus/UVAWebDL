@@ -66,8 +66,6 @@ export default function LandingPageComunidadClient() {
   }, []);
 
   const whatsappLink = course.whatsappLink ?? "https://wa.link/ytb29o";
-  const discordColor = "#5865F2"; // Discord Blurple
-  const discordColorLight = "#7983F5"; // Lighter shade
 
   return (
     <div className="min-h-screen bg-[#111] text-white font-sans selection:bg-[#5865F2] selection:text-white overflow-x-hidden">
