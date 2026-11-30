@@ -14,7 +14,9 @@ import {
 /**
  * ¿Enviar el Lead a Meta CAPI solo si el usuario aceptó cookies?
  * false = se envía siempre (datos hasheados; el usuario envió el formulario por voluntad propia).
- * true  = solo si aceptó el banner. Decisión de negocio pendiente: ver brain/Proyecto/Tracking-y-Analytics.md
+ * true  = solo si aceptó el banner.
+ * Decisión de Aleck (2026-11-30): false, se mantiene el envío siempre. Para cambiarlo basta poner true;
+ * el formulario ya manda marketingConsent.
  */
 const CAPI_REQUIRES_CONSENT = false;
 
