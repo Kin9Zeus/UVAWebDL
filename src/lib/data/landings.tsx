@@ -569,4 +569,81 @@ export const landings: Record<string, LandingData> = {
     ],
     stickyTo: "pricing",
   },
+  "diplomado-d5-render": {
+    theme: {
+      accent: "#5E24C8",
+      dark: "#4c1da3",
+      light: "#a78bfa",
+      glow2Class: "bg-purple-900/20",
+      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
+      lightAccents: true,
+    },
+    bannerStyle: "flat",
+    h1: (
+      <>
+        CURSO INTENSIVO DE <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          D5 RENDER
+        </span>
+      </>
+    ),
+    hero: "Modalidad: 100% virtual | Nivel: Principiante",
+    proof: {
+      eyebrow: "Prueba Social",
+      heading: (
+        <>
+          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+        </>
+      ),
+      text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      stats: [
+        { value: "+50", label: "Proyectos Gestionados" },
+        { value: "100%", label: "Metodología Práctica" },
+      ],
+    },
+    video: { poster: "/D5size.jpg", src: "/Humanizar/diplomado_d5.mov" },
+    pain: {
+      heading: "¿Te identificas con esto?",
+      cards: [
+        { title: "Renders Poco Realistas", desc: "Tus imágenes se ven planas y artificiales, sin esa calidad fotográfica que impresiona a los clientes.", icon: "🖼️" },
+        { title: "Tiempos de Render Eternos", desc: "Pasas horas esperando un solo render, perdiendo tiempo valioso de diseño y corrección.", icon: "⏳" },
+        { title: "Materiales y Luces Confusos", desc: "No logras configurar correctamente los materiales PBR ni la iluminación para que se vean naturales.", icon: "💡" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Experiencias Reales",
+      heading: (
+        <>
+          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+        </>
+      ),
+      text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
+      images: WHATSAPP_TESTIMONIALS,
+    },
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includes: [
+        "Acceso de por vida al contenido",
+        "Recursos exclusivos (Escenas, Materiales, HDRIs)",
+        "Acceso a la comunidad privada UVA",
+        "Soporte directo para dudas",
+        "Certificado de finalización",
+      ],
+      anchor: 280,
+      buttonLabel: "Comprar Ahora",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el curso va desde nivel principiante hasta avanzado." },
+      { q: "¿Qué requisitos técnicos necesito?", a: "Una tarjeta gráfica dedicada (NVIDIA RTX recomendada) para ejecutar D5 Render." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+    ],
+    stickyTo: "pricing",
+  },
 };
