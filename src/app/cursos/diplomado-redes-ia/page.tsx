@@ -1,5 +1,6 @@
 import { courses } from "@/lib/data/courses";
-import LandingPageRedesClient from "@/components/landing-page-redes-client";
+import { landings } from "@/lib/data/landings";
+import CourseLanding from "@/components/course-landing";
 import JsonLd from "@/components/json-ld";
 import { buildCourseMetadata, buildCourseJsonLd } from "@/lib/seo";
 
@@ -18,7 +19,7 @@ export default async function DiplomadoRedesIAPage() {
   return (
     <>
       <JsonLd data={buildCourseJsonLd(course, SLUG)} />
-      <LandingPageRedesClient course={course} />
+      <CourseLanding course={course} data={landings[SLUG]} />
     </>
   );
 }

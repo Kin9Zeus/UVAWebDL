@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 
 declare global {
   interface Window {
-    dataLayer: Record<string, any>[];
-    gtag: (...args: any[]) => void;
+    dataLayer: Record<string, unknown>[];
+    gtag: (...args: unknown[]) => void;
   }
 }
 

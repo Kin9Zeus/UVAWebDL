@@ -3,10 +3,12 @@ import { courses } from "@/lib/data/courses";
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAnalytics } from "@/hooks/use-analytics";
 
 function CourseList() {
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const { trackEvent } = useAnalytics();
   
   const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

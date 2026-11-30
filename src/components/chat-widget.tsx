@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { WHATSAPP_GENERAL } from "@/lib/contact";
 
 /* ─── Types ─────────────────────────────────────────────── */
 
@@ -34,9 +35,19 @@ const QUICK_ACTIONS = [
 
 /* ─── Helpers ───────────────────────────────────────────── */
 
+// Escapa HTML antes de formatear: el texto (del usuario y del modelo) se inyecta con
+// dangerouslySetInnerHTML, así que cualquier <, > o comilla debe neutralizarse primero.
+function escapeHtml(text: string): string {
+  return text
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatText(text: string): string {
   const linkStyle = 'color:var(--color-secondary);text-decoration:underline;word-break:break-all;';
-  return text
+  return escapeHtml(text)
     // 1. Convert markdown links [text](url) → clickable anchor
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
@@ -141,7 +152,7 @@ export default function ChatWidget() {
           {
             id: generateId(),
             role: "model",
-            text: "Mi conexión está fallando en este momento. Sin embargo, puedes comunicarte directamente con nuestro equipo por WhatsApp aquí: https://wa.link/4pjm79",
+            text: `Mi conexión está fallando en este momento. Sin embargo, puedes comunicarte directamente con nuestro equipo por WhatsApp aquí: ${WHATSAPP_GENERAL}`,
             timestamp: Date.now(),
           },
         ]);

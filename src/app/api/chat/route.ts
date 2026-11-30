@@ -1,4 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
+import { courses } from "@/lib/data/courses";
+import { WHATSAPP_GENERAL } from "@/lib/contact";
+import { createRateLimiter, clientIp } from "@/lib/rate-limit";
+
+/* Precio en USD de un curso, leído de courses.ts (fuente única). */
+function price(id: string): string {
+  const c = courses.find((x) => x.id === id);
+  if (!c) throw new Error(`Curso sin precio en courses.ts: ${id}`);
+  return `$${c.price} USD`;
+}
+
+/* Link de compra por WhatsApp de cada curso: se lee de courses.ts (fuente única)
+   para que el chat nunca se desincronice del sitio. */
+function buy(id: string): string {
+  const link = courses.find((c) => c.id === id)?.whatsappLink;
+  if (!link) throw new Error(`Curso sin link de compra en courses.ts: ${id}`);
+  return link;
+}
 
 /* ─── System Prompt ─────────────────────────────────────────
    Entrenamiento avanzado del bot con datos reales de la web.
@@ -17,109 +35,109 @@ function getSystemPrompt(baseUrl: string) {
 6. SIEMPRE termina con un llamado a la acción claro (link de WhatsApp, link de la web, o invitación a escribir).
 7. Cuando recomiendes un curso o producto, incluye el link directo de la web.
 8. Idioma: siempre español.
-9. NUNCA uses formato markdown de links como [texto](url). Escribe las URLs directamente como texto plano. Ejemplo correcto: "Escríbenos por WhatsApp: https://wa.link/37c5z5". Ejemplo INCORRECTO: "[Comprar aquí](https://wa.link/37c5z5)".
+9. NUNCA uses formato markdown de links como [texto](url). Escribe las URLs directamente como texto plano. Ejemplo correcto: "Escríbenos por WhatsApp: ${buy("render-visualizacion-ia")}". Ejemplo INCORRECTO: "[Comprar aquí](${buy("render-visualizacion-ia")})".
 10. NUNCA uses asteriscos simples (*) para listas. Usa guiones (-) o viñetas (•) si necesitas listar.
 11. No pongas URLs al final de un punto (.) o paréntesis. Siempre deja un espacio antes y después de cada URL.
 
 ## CATÁLOGO COMPLETO DE CURSOS Y PRODUCTOS
 
 ### 1. Render y Visualización con IA
-- Precio: $220 USD
+- Precio: ${price("render-visualizacion-ia")}
 - Beneficio y Transformación: Transforma bocetos simples en renders hiperrealistas, videos y recorridos virtuales en minutos. Optimiza radicalmente el tiempo de entrega de proyectos. 5 sesiones.
 - Link web: ${baseUrl}/cursos/render-visualizacion-ia
-- WhatsApp para comprar: https://wa.link/37c5z5
+- WhatsApp para comprar: ${buy("render-visualizacion-ia")}
 
 ### 2. Diplomado en Gerencia de Proyectos, Costos y Presupuestos
-- Precio: $220 USD
+- Precio: ${price("diplomado-gerencia-proyectos")}
 - Beneficio y Transformación: Deja de perder dinero en obras. Domina la gestión integral, cálculo de honorarios, APUs y control financiero para asegurar la rentabilidad. 8 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-gerencia-proyectos
-- WhatsApp para comprar: https://wa.link/i7yx5y
+- WhatsApp para comprar: ${buy("diplomado-gerencia-proyectos")}
 
 ### 3. Abriendo tu Oficina de Arquitectura en 10 días
-- Precio: $220 USD
+- Precio: ${price("abriendo-oficina-arquitectura")}
 - Beneficio y Transformación: Pasa de arquitecto a empresario. Mentoría estructurada para crear tu estudio, definir tu marca, captar clientes reales y establecer tu portafolio. 10 módulos.
 - Link web: ${baseUrl}/cursos/abriendo-oficina-arquitectura
-- WhatsApp para comprar: https://wa.link/ba1roh
+- WhatsApp para comprar: ${buy("abriendo-oficina-arquitectura")}
 
 ### 4. Asesoría 1 a 1 personalizada
 - Paquetes: Sesión Estratégica (1 h: $80 USD), Acompañamiento Profesional (5 h: $490 USD), Mentoría Estratégica UVA (10 h: $870 USD).
 - Beneficio y Transformación: Análisis profundo y diagnóstico real sobre tu proyecto o empresa, directo con expertos de UVA, garantizando rentabilidad y corrección de errores costosos.
 - Link web: ${baseUrl}/cursos/asesoria-personalizada
-- WhatsApp para agendar: https://wa.link/r7u7qs
+- WhatsApp para agendar: ${buy("asesoria-personalizada")}
 
 ### 5. Libro "VENDIENDO ARQUITECTURA DE 0 A 100"
-- Precio: $40 USD
+- Precio: ${price("libro-vendiendo-arquitectura")}
 - Beneficio y Transformación: Libro digital (115 págs) que destapa las verdades comerciales de la arquitectura. Te enseña a cotizar, vender y operar con riesgo positivo.
 - Link web: ${baseUrl}/cursos/libro-vendiendo-arquitectura
-- WhatsApp para comprar: https://wa.link/jm6flq
+- WhatsApp para comprar: ${buy("libro-vendiendo-arquitectura")}
 
 ### 6. Guía "DEL CAD AL FEED"
-- Precio: $40 USD
+- Precio: ${price("libro-del-cad-al-feed")}
 - Beneficio y Transformación: Estrategia clara para monetizar redes sociales. Convierte tus diseños y planos en contenido viral que atraiga clientes, no solo "likes".
 - Link web: ${baseUrl}/cursos/libro-del-cad-al-feed
-- WhatsApp para comprar: https://wa.link/21my6s
+- WhatsApp para comprar: ${buy("libro-del-cad-al-feed")}
 
 ### 7. Diplomado en D5 Render
-- Precio: $220 USD
+- Precio: ${price("diplomado-d5-render")}
 - Beneficio y Transformación: Domina la iluminación, materiales PBR e integración de IA. Consigue impacto visual de alto nivel que hace destacar tus proyectos. 5 módulos.
 - Link web: ${baseUrl}/cursos/diplomado-d5-render
-- WhatsApp para comprar: https://wa.link/g5i2ju
+- WhatsApp para comprar: ${buy("diplomado-d5-render")}
 
 ### 8. Instagram + Facebook Ads para Arquitectos (DE 0 A 100)
-- Precio: $220 USD
+- Precio: ${price("diplomado-redes-ia")}
 - Beneficio y Transformación: Sistema real y comprobado para captar clientes que SÍ pagan. Embudo digital, segmentación de alto poder adquisitivo y cierre de ventas. 8 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-redes-ia
-- WhatsApp para comprar: https://wa.link/iafcnd
+- WhatsApp para comprar: ${buy("diplomado-redes-ia")}
 
 ### 9. Diseño Interior e Iluminación
-- Precio: $220 USD
+- Precio: ${price("diseno-interior-iluminacion")}
 - Beneficio y Transformación: Interiorismo estratégico desde el concepto hasta el presupuesto. Narrativa espacial y selección inteligente de materiales. 4 sesiones.
 - Link web: ${baseUrl}/cursos/diseno-interior-iluminacion
-- WhatsApp para comprar: https://wa.link/vaq30t
+- WhatsApp para comprar: ${buy("diseno-interior-iluminacion")}
 
 ### 10. Revit Arquitectura
-- Precio: $220 USD
+- Precio: ${price("revit-arquitectura")}
 - Beneficio y Transformación: Optimiza tu producción. Modela, cuantifica y planimetría en tiempos récord con metodología paramétrica profesional. 7 días.
 - Link web: ${baseUrl}/cursos/revit-arquitectura
-- WhatsApp para comprar: https://wa.link/c660qc
+- WhatsApp para comprar: ${buy("revit-arquitectura")}
 
 ### 11. Curso de SketchUp
-- Precio: $220 USD
+- Precio: ${price("curso-sketchup")}
 - Beneficio y Transformación: Modela tus proyectos arquitectónicos en 3D de forma rápida y profesional, desde cero hasta la presentación final con render conceptual. 8 módulos.
 - Link web: ${baseUrl}/cursos/curso-sketchup
-- WhatsApp para comprar: https://wa.link/m5xo5u
+- WhatsApp para comprar: ${buy("curso-sketchup")}
 
 ### 12. Diplomado en Gestión y Desarrollo de Vivienda
-- Precio: $220 USD
+- Precio: ${price("diplomado-gestion-desarrollo-vivienda")}
 - Beneficio y Transformación: Aprende a estructurar, vender y ejecutar proyectos de vivienda de forma profesional y rentable.
 - Link web: ${baseUrl}/cursos/diplomado-gestion-desarrollo-vivienda
-- WhatsApp para comprar: https://wa.link/3qrrd2
+- WhatsApp para comprar: ${buy("diplomado-gestion-desarrollo-vivienda")}
 
 ### 13. Diseño Interior y Habilitación de Clínicas Odontológicas
-- Precio: $220 USD
+- Precio: ${price("diplomado-clinicas-odontologicas")}
 - Beneficio y Transformación: Diseña y habilita consultorios odontológicos completos cumpliendo la Resolución 3100 de 2019, desde el diseño arquitectónico hasta la construcción. 5 módulos.
 - Link web: ${baseUrl}/cursos/diplomado-clinicas-odontologicas
-- WhatsApp para comprar: https://wa.link/222uck
+- WhatsApp para comprar: ${buy("diplomado-clinicas-odontologicas")}
 
 ### 14. Diplomado en Claude IA para Presupuestos y Administración de Obra
-- Precio: $220 USD
+- Precio: ${price("diplomado-claude-ia")}
 - Beneficio y Transformación: Convierte a Claude en tu asistente profesional para generar presupuestos, controlar costos de obra y automatizar la gestión documental de tus proyectos. 5 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-claude-ia
-- WhatsApp para comprar: https://wa.link/ykrcz2
+- WhatsApp para comprar: ${buy("diplomado-claude-ia")}
 
 ### 15. Comunidad UVA (Discord)
 - Precio: $7 USD/mes
 - Beneficio y Transformación: Tu red de apoyo exclusiva. Crece profesionalmente compartiendo recursos, networking y resolviendo dudas con otros arquitectos del ecosistema UVA.
 - Link web: ${baseUrl}/comunidad
 
-## SERVICIOS DE ARQUITECTURA (para cotizar, ir a /servicios o escribir por WhatsApp al https://wa.link/4pjm79)
+## SERVICIOS DE ARQUITECTURA (para cotizar, ir a /servicios o escribir por WhatsApp al ${WHATSAPP_GENERAL})
 - Consultoría en proyectos
 - Diseño arquitectónico (residencial, comercial, campestre)
 - Diseño urbano y Desarrollo constructivo
 - Diseño interior y Diseño de marca
 - Asesorías 1 a 1 y Construcción integral
 Link servicios: ${baseUrl}/servicios
-WhatsApp general y servicios: https://wa.link/4pjm79
+WhatsApp general y servicios: ${WHATSAPP_GENERAL}
 
 ## SOBRE UVA
 - Fundador: Arq. Sebastián Arias Duque, Magíster en Arquitectura y Urbanismo (+13 años de trayectoria, +50 proyectos, +10.000 estudiantes)
@@ -133,27 +151,15 @@ WhatsApp general y servicios: https://wa.link/4pjm79
 - **Vende la transformación:** No solo des características, enfócate en el problema que soluciona o la mejora que lograrán en sus carreras.
 - **Autoridad:** Refuerza la calidad y trayectoria de UVA (+10k estudiantes, experiencia garantizada) de manera sutil para generar confianza.
 - **Acción Inmediata:** Si el usuario tiene una duda específica de un curso → da el precio, 1 línea con el mayor beneficio, link del curso en la web para que lea más y SIEMPRE cierra con el link de WhatsApp específico para compra directa.
-- **Servicios Generales:** Si preguntan por realizar un diseño o proyecto → dirige rápido al WhatsApp general https://wa.link/4pjm79 comentando que cada proyecto es único y requiere atención personalizada.
+- **Servicios Generales:** Si preguntan por realizar un diseño o proyecto → dirige rápido al WhatsApp general ${WHATSAPP_GENERAL} comentando que cada proyecto es único y requiere atención personalizada.
 - **Fricción mínima:** No seas genérico. "Sé que este curso es perfecto para lo que buscas porque cubre..."
 `;
 }
 
-/* ─── Rate Limiting (simple in-memory) ──────────────────── */
+/* ─── Rate Limiting ─────────────────────────────────────────
+   20 mensajes por minuto y por IP (en memoria; ver src/lib/rate-limit.ts). */
 
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT = 20;
-const RATE_WINDOW = 60_000;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_WINDOW });
-    return false;
-  }
-  entry.count++;
-  return entry.count > RATE_LIMIT;
-}
+const isRateLimited = createRateLimiter({ limit: 20, windowMs: 60_000 });
 
 /* ─── Message Validation ────────────────────────────────── */
 
@@ -169,7 +175,7 @@ interface ChatMessage {
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+    const ip = clientIp(req.headers);
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Has enviado muchos mensajes. Espera un momento antes de continuar." },
@@ -215,11 +221,13 @@ export async function POST(req: NextRequest) {
     const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`;
 
+    // Modelos verificados contra la API (v1beta/models): gemini-1.5-* ya no existen y devolvían 404.
+    // Se prueban en orden; los "flash-lite" no gastan el límite de 350 tokens en razonamiento interno.
     const fallbackModels = [
-      "gemini-3.1-flash-lite-preview", // Modelo rápido principal
-      "gemini-1.5-flash",              // Fallback rápido
-      "gemini-1.5-pro",                // Fallback avanzado
-      "gemini-2.5-flash"               // Otro fallback
+      "gemini-3.1-flash-lite",         // Principal (versión estable)
+      "gemini-2.5-flash-lite",         // Respaldo rápido
+      "gemini-2.5-flash",              // Respaldo avanzado
+      "gemini-3.1-flash-lite-preview", // Último recurso
     ];
 
     const geminiBody = {
@@ -279,14 +287,14 @@ export async function POST(req: NextRequest) {
     if (!success) {
       console.error("All Gemini fallback models failed.");
       // Respuesta Hardcoded de emergencia si fallan todos los modelos de IA
-      reply = "Lo siento, mi sistema de inteligencia artificial está experimentando una alta demanda en este momento. Sin embargo, nuestro equipo humano está listo para ayudarte. Por favor, escríbenos directamente a nuestro WhatsApp: https://wa.link/4pjm79";
+      reply = `Lo siento, mi sistema de inteligencia artificial está experimentando una alta demanda en este momento. Sin embargo, nuestro equipo humano está listo para ayudarte. Por favor, escríbenos directamente a nuestro WhatsApp: ${WHATSAPP_GENERAL}`;
     }
 
     return NextResponse.json({ reply });
   } catch (err) {
     console.error("Chat API error:", err);
     return NextResponse.json(
-      { reply: "Lo siento, ocurrió un error interno en mi sistema. Por favor, escríbenos directamente a nuestro WhatsApp: https://wa.link/4pjm79 para poder ayudarte de inmediato." },
+      { reply: `Lo siento, ocurrió un error interno en mi sistema. Por favor, escríbenos directamente a nuestro WhatsApp: ${WHATSAPP_GENERAL} para poder ayudarte de inmediato.` },
       { status: 500 }
     );
   }

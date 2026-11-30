@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { courses } from "@/lib/data/courses";
-import LandingPageViviendaClient from "@/components/landing-page-vivienda-client";
+import { landings } from "@/lib/data/landings";
+import CourseLanding from "@/components/course-landing";
 import JsonLd from "@/components/json-ld";
 import { buildCourseMetadata, buildCourseJsonLd } from "@/lib/seo";
 
@@ -20,7 +21,7 @@ export default async function DiplomadoViviendaPage() {
     <>
       <JsonLd data={buildCourseJsonLd(course, SLUG)} />
       <Suspense fallback={<div className="pt-32 text-center text-white">Cargando...</div>}>
-        <LandingPageViviendaClient course={course} />
+        <CourseLanding course={course} data={landings[SLUG]} />
       </Suspense>
     </>
   );

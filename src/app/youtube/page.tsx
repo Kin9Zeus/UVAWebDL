@@ -1,5 +1,4 @@
 import YouTubeLatest from "@/components/youtube-latest";
-import Image from "next/image";
 import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";

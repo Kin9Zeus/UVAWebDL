@@ -1,5 +1,6 @@
 import { courses } from "@/lib/data/courses";
-import LandingPageClaudeClient from "@/components/landing-page-claude-client";
+import { landings } from "@/lib/data/landings";
+import CourseLanding from "@/components/course-landing";
 import JsonLd from "@/components/json-ld";
 import { buildCourseMetadata, buildCourseJsonLd } from "@/lib/seo";
 
@@ -18,7 +19,7 @@ export default async function ClaudePage() {
   return (
     <>
       <JsonLd data={buildCourseJsonLd(course, SLUG)} />
-      <LandingPageClaudeClient course={course} />
+      <CourseLanding course={course} data={landings[SLUG]} />
     </>
   );
 }

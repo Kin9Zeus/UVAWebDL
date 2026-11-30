@@ -3,27 +3,24 @@
 import * as gtm from '@/lib/analytics/gtm';
 import * as pixel from '@/lib/analytics/meta-pixel';
 
+// Eventos estándar de Meta; el resto (VideoPlay, SocialClick, Click…) se envía como evento personalizado.
+const STANDARD_EVENTS = [
+  'ViewContent', 'Search', 'AddToCart', 'AddToWishlist',
+  'InitiateCheckout', 'AddPaymentInfo', 'Purchase', 'Lead',
+  'CompleteRegistration',
+];
+
 export const useAnalytics = () => {
-  const trackEvent = (eventName: string, properties?: Record<string, any>) => {
-    // Generate a unique event ID for deduplication if not provided
-    const eventID = properties?.eventID || crypto.randomUUID();
-    
-    // Track in GTM
-    gtm.trackEvent(eventName, { ...properties, eventID });
+  const trackEvent = (eventName: string, properties?: Record<string, unknown>) => {
+    // ID único para deduplicar el evento entre Pixel y servidor (CAPI) si no viene uno.
+    const eventID = typeof properties?.eventID === 'string' ? properties.eventID : crypto.randomUUID();
 
-    // Track in Meta Pixel
-    // We map common events to standard Meta events if possible, or use Custom
-    const standardEvents = [
-      'ViewContent', 'Search', 'AddToCart', 'AddToWishlist', 
-      'InitiateCheckout', 'AddPaymentInfo', 'Purchase', 'Lead', 
-      'CompleteRegistration'
-    ];
+    // eventID viaja aparte (opción del Pixel); no debe ir también como dato personalizado.
+    const { eventID: _ignored, ...data } = properties ?? {};
+    void _ignored;
 
-    if (standardEvents.includes(eventName)) {
-      pixel.event(eventName, properties, eventID);
-    } else {
-      pixel.event(eventName, properties, eventID); // Custom event
-    }
+    gtm.trackEvent(eventName, { ...data, eventID });
+    pixel.event(eventName, data, eventID, !STANDARD_EVENTS.includes(eventName));
 
     return eventID;
   };

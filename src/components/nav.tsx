@@ -15,9 +15,10 @@ const NAV_LINKS = [
 ];
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const open = openPath === pathname; // se cierra solo al cambiar de ruta
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -25,11 +26,6 @@ export default function Nav() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -96,7 +92,7 @@ export default function Nav() {
         {/* Mobile Menu Button */}
         <button
           className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-lg border border-[var(--neutral-200)] bg-white/80 transition-colors hover:bg-[var(--neutral-100)]"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpenPath(open ? null : pathname)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
         >

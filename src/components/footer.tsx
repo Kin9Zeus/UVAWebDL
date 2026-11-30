@@ -3,6 +3,7 @@
 import { useAnalytics } from '@/hooks/use-analytics';
 import Image from 'next/image';
 import Link from 'next/link';
+import { resetConsent } from '@/lib/analytics/consent';
 
 const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/";
 const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/";
@@ -150,6 +151,13 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-6 flex flex-col items-center justify-center gap-4 text-xs text-white/30 pb-6 md:pb-0 text-center">
           <p>© {new Date().getFullYear()} UVA — Unidad Vectorial de Arquitectura. Todos los derechos reservados.</p>
+          <button
+            type="button"
+            onClick={resetConsent}
+            className="underline underline-offset-2 hover:text-white/60 transition-colors"
+          >
+            Gestionar cookies
+          </button>
           <p className="flex items-center justify-center gap-1.5">
             Developed by{" "}
             <a
