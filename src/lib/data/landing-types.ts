@@ -28,6 +28,8 @@ export type LandingData = {
     badgeText?: string;
     /** Clases del recuadro "Ahorras…"; por defecto verde. */
     savingsClass?: string;
+    /** Sombra del botón principal del hero si no es el color de acento al 50%. */
+    ctaShadowClass?: string;
   };
   /** Banner superior: "shimmer" (degradado animado) o "flat" (color liso). */
   bannerStyle?: "shimmer" | "flat";
@@ -73,6 +75,8 @@ export type LandingData = {
     /** Título de la lista; por defecto "¿Qué incluye?". */
     includesTitle?: string;
     includes: string[];
+    /** Nota bajo el botón de compra; por defecto el aviso de acceso por correo. */
+    note?: ReactNode;
     anchor: number;
     buttonLabel: string;
   };

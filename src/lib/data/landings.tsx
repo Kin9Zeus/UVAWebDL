@@ -479,4 +479,94 @@ export const landings: Record<string, LandingData> = {
     ],
     stickyTo: "pricing",
   },
+  "diplomado-gestion-desarrollo-vivienda": {
+    theme: {
+      accent: "#f3c609",
+      dark: "#d4ac00",
+      light: "#f3c609",
+      glow2Class: "bg-blue-600/20",
+      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
+      ctaShadowClass: "shadow-[0_0_40px_rgba(119,145,255,0.5)]",
+    },
+    bannerStyle: "flat",
+    h1Class: "text-4xl md:text-6xl lg:text-7xl",
+    h1: (
+      <>
+        DIPLOMADO EN <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          DESARROLLO DE VIVIENDA
+        </span>
+      </>
+    ),
+    hero: (
+      <>
+        De la captación del cliente a la entrega del proyecto. <br />
+        Aprende a estructurar, vender y ejecutar proyectos de vivienda de forma profesional y rentable.
+      </>
+    ),
+    proof: {
+      eyebrow: "Prueba Social",
+      heading: (
+        <>
+          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+        </>
+      ),
+      text: 'Mira cómo aplicamos esta metodología en cuentas reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      stats: [
+        { value: "+10k", label: "Seguidores Ganados" },
+        { value: "100%", label: "Estrategia Probada" },
+      ],
+    },
+    video: { poster: "/Humanizar/diplomado_vivienda.jpeg", src: "/Humanizar/diplomado_vivienda.mov" },
+    pain: {
+      heading: "¿Te identificas con esto?",
+      cards: [
+        { title: "Pocos Seguidores", desc: "Publicas constantemente pero tu cuenta no crece y nadie interactúa con tu contenido.", icon: "📉" },
+        { title: "Sin Ventas", desc: "Tienes likes pero no clientes. No sabes cómo convertir seguidores en contratos reales.", icon: "🚫" },
+        { title: "Falta de Tiempo", desc: "Te toma horas crear un solo post y no tienes un sistema eficiente de creación de contenido.", icon: "⏳" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Experiencias Reales",
+      heading: (
+        <>
+          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+        </>
+      ),
+      text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
+      images: WHATSAPP_TESTIMONIALS,
+    },
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includesTitle: "¿QUÉ INCLUYE?",
+      includes: [
+        "Plantillas y formatos de trabajo",
+        "Contratos y actas de entrega",
+        "Certificación",
+        "Grupo de mentorías (6 meses)",
+        "Clases en vivo + grabaciones",
+      ],
+      note: (
+        <div className="space-y-2 mt-4">
+          <p className="text-sm text-center text-gray-400">🤓 Más de 10.000 estudiantes ya han tomado nuestros cursos</p>
+          <p className="text-sm text-center text-gray-400">✅ Garantía del 100% si no cumple tus expectativas</p>
+        </div>
+      ),
+      anchor: 280,
+      buttonLabel: "Comprar Ahora",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+    ],
+    stickyTo: "pricing",
+  },
 };

@@ -116,7 +116,7 @@ export default function CourseLanding({ course, data }: Props) {
           </p>
 
           <div className="pt-8 flex flex-col md:flex-row justify-center items-center gap-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <a href="#pricing" className="group relative bg-[var(--accent)] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[var(--accent-dark)] transition-all hover:scale-105 shadow-[0_0_40px_rgba(var(--accent-rgb),0.5)] overflow-hidden">
+            <a href="#pricing" className={`group relative bg-[var(--accent)] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[var(--accent-dark)] transition-all hover:scale-105 ${theme.ctaShadowClass ?? "shadow-[0_0_40px_rgba(var(--accent-rgb),0.5)]"} overflow-hidden`}>
               <span className="relative z-10 flex items-center gap-2">
                 {data.heroCta ?? "SÍ, QUIERO ACCEDER AHORA"}
                 <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -349,9 +349,11 @@ export default function CourseLanding({ course, data }: Props) {
                   Más Información
                 </a>
               )}
-              <p className="text-xs text-center text-gray-500">
-                *Acceso inmediato enviado a tu correo electrónico.
-              </p>
+              {data.pricing.note ?? (
+                <p className="text-xs text-center text-gray-500">
+                  *Acceso inmediato enviado a tu correo electrónico.
+                </p>
+              )}
             </div>
 
             {/* Guarantee Badge */}
