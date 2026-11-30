@@ -138,8 +138,9 @@ export default function RootLayout({
               name: "Colombia",
             },
             sameAs: [
+              "https://www.instagram.com/uvarq/",
               "https://www.instagram.com/uvarquitectura/",
-              "https://www.youtube.com/@uvarquitectura",
+              "https://www.youtube.com/@uvarq",
               "https://www.tiktok.com/@uvarquitectura",
             ],
             contactPoint: {

@@ -62,8 +62,8 @@ UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fu
 
 **Sitio web:** ${BASE_URL}
 **Contacto WhatsApp:** ${WHATSAPP_GENERAL}
-**Instagram:** https://www.instagram.com/uvarquitectura/
-**YouTube:** https://www.youtube.com/@uvarquitectura
+**Instagram:** https://www.instagram.com/uvarq/
+**YouTube:** https://www.youtube.com/@uvarq
 
 ${catalog}
 ## Servicios de Arquitectura
@@ -83,14 +83,14 @@ UVA ofrece servicios profesionales de arquitectura en Colombia:
 ## Podcast
 
 **Píldora UVA** — Podcast sobre arquitectura, diseño, productividad y negocios.
-- YouTube: https://www.youtube.com/@uvarquitectura
+- YouTube: https://www.youtube.com/@uvarq
 - Spotify: disponible como "Píldora UVA"
 
 ## Contacto
 
 - **WhatsApp general:** ${WHATSAPP_GENERAL}
 - **Web de contacto:** ${BASE_URL}/contacto
-- **Instagram:** https://www.instagram.com/uvarquitectura/
+- **Instagram:** https://www.instagram.com/uvarq/
 `;
 
 writeFileSync(new URL("../public/llms.txt", import.meta.url), text, "utf8");
