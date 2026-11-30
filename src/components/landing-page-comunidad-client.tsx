@@ -149,7 +149,7 @@ export default function LandingPageComunidadClient() {
                 <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                    <div className="w-16 h-1 bg-[#444] rounded-full"></div>
                 </div>
-                <video onPlay={onVideoPlay} 
+                <video preload="none" onPlay={onVideoPlay} 
                   controls 
                   className="w-full h-auto aspect-[9/16] object-cover"
                   poster="/Humanizar/UVADiscordImg.jpeg" 
@@ -208,7 +208,7 @@ export default function LandingPageComunidadClient() {
           <div className="grid md:grid-cols-2 gap-8 mb-16">
             <div className="space-y-4">
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video onPlay={onVideoPlay} 
+                <video preload="none" onPlay={onVideoPlay} 
                   autoPlay 
                   loop 
                   muted 
@@ -224,7 +224,7 @@ export default function LandingPageComunidadClient() {
             </div>
             <div className="space-y-4">
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video onPlay={onVideoPlay} 
+                <video preload="none" onPlay={onVideoPlay} 
                   autoPlay 
                   loop 
                   muted 

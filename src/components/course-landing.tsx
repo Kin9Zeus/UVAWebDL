@@ -148,6 +148,7 @@ export default function CourseLanding({ course, data }: Props) {
                 data.video && (
                   <video
                     controls
+                    preload="none"
                     className="w-full h-auto aspect-[9/16] object-cover"
                     poster={data.video.poster}
                     onPlay={handleVideoPlay}

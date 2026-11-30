@@ -102,7 +102,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
                 <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                    <div className="w-16 h-1 bg-[#444] rounded-full"></div>
                 </div>
-                <video onPlay={onVideoPlay} 
+                <video preload="none" onPlay={onVideoPlay} 
                   controls 
                   className="w-full h-auto aspect-[9/16] object-cover"
                   poster="/Humanizar/asesoria_1a1.jpeg" 
