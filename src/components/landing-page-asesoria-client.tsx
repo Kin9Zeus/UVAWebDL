@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useLandingTracking } from "@/hooks/use-landing-tracking";
 import { Course } from "@/lib/data/courses";
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 export default function LandingPageAsesoriaClient({ course }: Props) {
   const [showSticky, setShowSticky] = useState(false);
+  const { onCheckout, onVideoPlay } = useLandingTracking(course);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,7 +20,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappLink = "https://wa.link/zqb5rk";
+  const whatsappLink = course.whatsappLink ?? "https://wa.link/zqb5rk";
 
   return (
     <div className="min-h-screen bg-[#111] text-white font-sans selection:bg-[#f3c609] selection:text-white overflow-x-hidden">
@@ -56,7 +58,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
           </p>
           
           <div className="pt-8 flex flex-col md:flex-row justify-center items-center gap-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="group relative bg-[#f3c609] text-black text-xl font-black px-10 py-5 rounded-full hover:bg-[#d4ac00] transition-all hover:scale-105 shadow-[0_0_40px_rgba(243,198,9,0.5)] overflow-hidden">
+            <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="group relative bg-[#f3c609] text-black text-xl font-black px-10 py-5 rounded-full hover:bg-[#d4ac00] transition-all hover:scale-105 shadow-[0_0_40px_rgba(243,198,9,0.5)] overflow-hidden">
               <span className="relative z-10 flex items-center gap-2">
                 COMPRAR AHORA
                 <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -100,7 +102,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
                 <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                    <div className="w-16 h-1 bg-[#444] rounded-full"></div>
                 </div>
-                <video 
+                <video onPlay={onVideoPlay} 
                   controls 
                   className="w-full h-auto aspect-[9/16] object-cover"
                   poster="/Humanizar/asesoria_1a1.jpeg" 
@@ -152,7 +154,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
                  ))}
                </ul>
 
-               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#333] hover:bg-[#f3c609] hover:text-black text-white text-center font-bold py-4 rounded-xl transition-all">
+               <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#333] hover:bg-[#f3c609] hover:text-black text-white text-center font-bold py-4 rounded-xl transition-all">
                  Agendar Sesión
                </a>
             </div>
@@ -192,7 +194,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
                  ))}
                </ul>
 
-               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#f3c609] hover:bg-[#d4ac00] text-black text-center font-bold py-4 rounded-xl transition-all shadow-lg">
+               <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#f3c609] hover:bg-[#d4ac00] text-black text-center font-bold py-4 rounded-xl transition-all shadow-lg">
                  Agendar Acompañamiento
                </a>
             </div>
@@ -229,7 +231,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
                  ))}
                </ul>
 
-               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#333] hover:bg-[#f3c609] hover:text-black text-white text-center font-bold py-4 rounded-xl transition-all">
+               <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="block w-full bg-[#333] hover:bg-[#f3c609] hover:text-black text-white text-center font-bold py-4 rounded-xl transition-all">
                  Agendar Mentoría
                </a>
             </div>
@@ -245,7 +247,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
             <p className="text-xs text-gray-400">Desde</p>
             <p className="text-lg font-bold text-white">$80 USD</p>
           </div>
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="bg-[#f3c609] text-black font-bold px-6 py-3 rounded-full text-sm hover:bg-[#d4ac00]">
+          <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="bg-[#f3c609] text-black font-bold px-6 py-3 rounded-full text-sm hover:bg-[#d4ac00]">
             Comprar ahora
           </a>
         </div>

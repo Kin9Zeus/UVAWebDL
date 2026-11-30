@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useLandingTracking } from "@/hooks/use-landing-tracking";
 import { Course } from "@/lib/data/courses";
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 export default function LandingPageLibroClient({ course }: Props) {
   const [showSticky, setShowSticky] = useState(false);
+  const { onCheckout, onVideoPlay } = useLandingTracking(course);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,7 +100,7 @@ export default function LandingPageLibroClient({ course }: Props) {
                 <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                    <div className="w-16 h-1 bg-[#444] rounded-full"></div>
                 </div>
-                <video 
+                <video onPlay={onVideoPlay} 
                   controls 
                   className="w-full h-auto aspect-[9/16] object-cover"
                   poster="/Humanizar/Vendiendo_Arquitectura_de_0_a_100.PNG" 
@@ -191,7 +193,7 @@ export default function LandingPageLibroClient({ course }: Props) {
              <div className="max-w-md mx-auto space-y-6">
                {course.whatsappLink ? (
                   <a 
-                    href={course.whatsappLink}
+                    href={course.whatsappLink} onClick={onCheckout}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#f24ac5] px-5 py-3 text-white font-bold text-center hover:bg-[#d13ba8] transition-colors"

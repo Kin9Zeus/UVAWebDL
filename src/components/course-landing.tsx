@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import type { Course } from "@/lib/data/courses";
 import type { LandingData } from "@/lib/data/landing-types";
-import { useAnalytics } from "@/hooks/use-analytics";
+import { useLandingTracking } from "@/hooks/use-landing-tracking";
 
 interface Props {
   course: Course;
@@ -24,8 +24,7 @@ function hexToRgb(hex: string): string {
  */
 export default function CourseLanding({ course, data }: Props) {
   const [showSticky, setShowSticky] = useState(false);
-  const { trackEvent } = useAnalytics();
-  const viewedFor = useRef<string | null>(null);
+  const { onCheckout: handleInitiateCheckout, onVideoPlay: handleVideoPlay } = useLandingTracking(course);
 
   const { theme } = data;
   const link = course.whatsappLink;
@@ -41,33 +40,6 @@ export default function CourseLanding({ course, data }: Props) {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // ViewContent una sola vez por curso (trackEvent cambia en cada render y StrictMode duplica efectos).
-  useEffect(() => {
-    if (viewedFor.current === course.id) return;
-    viewedFor.current = course.id;
-    trackEvent("ViewContent", {
-      content_name: course.title,
-      content_ids: [course.id],
-      content_type: "product",
-      value: course.price,
-      currency: "USD",
-    });
-  }, [course.id, course.price, course.title, trackEvent]);
-
-  const handleInitiateCheckout = () => {
-    trackEvent("InitiateCheckout", {
-      content_name: course.title,
-      content_ids: [course.id],
-      content_type: "product",
-      value: course.price,
-      currency: "USD",
-    });
-  };
-
-  const handleVideoPlay = () => {
-    trackEvent("VideoPlay", { content_name: course.title, content_ids: [course.id] });
-  };
 
   const vars = {
     "--accent": theme.accent,

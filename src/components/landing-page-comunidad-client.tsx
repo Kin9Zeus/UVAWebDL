@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useLandingTracking } from "@/hooks/use-landing-tracking";
+import { courses } from "@/lib/data/courses";
 import Image from "next/image";
 
 const BeforeAfter = ({ before, after, title }: { before: string, after: string, title: string }) => {
@@ -51,6 +53,8 @@ const BeforeAfter = ({ before, after, title }: { before: string, after: string, 
 };
 
 export default function LandingPageComunidadClient() {
+  const course = courses.find((c) => c.id === "comunidad-discord")!;
+  const { onCheckout, onVideoPlay } = useLandingTracking(course);
   const [showSticky, setShowSticky] = useState(false);
 
   useEffect(() => {
@@ -61,7 +65,7 @@ export default function LandingPageComunidadClient() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappLink = "https://wa.link/ytb29o";
+  const whatsappLink = course.whatsappLink ?? "https://wa.link/ytb29o";
   const discordColor = "#5865F2"; // Discord Blurple
   const discordColorLight = "#7983F5"; // Lighter shade
 
@@ -101,7 +105,7 @@ export default function LandingPageComunidadClient() {
           </p>
           
           <div className="pt-8 flex flex-col md:flex-row justify-center items-center gap-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="group relative bg-[#5865F2] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[#4752C4] transition-all hover:scale-105 shadow-[0_0_40px_rgba(88,101,242,0.5)] overflow-hidden">
+            <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="group relative bg-[#5865F2] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[#4752C4] transition-all hover:scale-105 shadow-[0_0_40px_rgba(88,101,242,0.5)] overflow-hidden">
               <span className="relative z-10 flex items-center gap-2">
                 UNIRME AHORA
                 <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -145,7 +149,7 @@ export default function LandingPageComunidadClient() {
                 <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                    <div className="w-16 h-1 bg-[#444] rounded-full"></div>
                 </div>
-                <video 
+                <video onPlay={onVideoPlay} 
                   controls 
                   className="w-full h-auto aspect-[9/16] object-cover"
                   poster="/Humanizar/UVADiscordImg.jpeg" 
@@ -204,7 +208,7 @@ export default function LandingPageComunidadClient() {
           <div className="grid md:grid-cols-2 gap-8 mb-16">
             <div className="space-y-4">
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video 
+                <video onPlay={onVideoPlay} 
                   autoPlay 
                   loop 
                   muted 
@@ -220,7 +224,7 @@ export default function LandingPageComunidadClient() {
             </div>
             <div className="space-y-4">
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video 
+                <video onPlay={onVideoPlay} 
                   autoPlay 
                   loop 
                   muted 
@@ -298,7 +302,7 @@ export default function LandingPageComunidadClient() {
 
              <div className="max-w-md mx-auto space-y-6">
                 <a 
-                  href={whatsappLink}
+                  href={whatsappLink} onClick={onCheckout}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block mt-4 w-full rounded-full bg-[#5865F2] px-5 py-3 text-white font-bold text-center hover:bg-[#4752C4] transition-colors shadow-lg shadow-[#5865F2]/20"
@@ -326,7 +330,7 @@ export default function LandingPageComunidadClient() {
             <p className="text-xs text-gray-400">Suscripción mensual</p>
             <p className="text-lg font-bold text-white">$7 USD</p>
           </div>
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="bg-[#5865F2] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[#4752C4]">
+          <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="bg-[#5865F2] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[#4752C4]">
             Unirme
           </a>
         </div>
