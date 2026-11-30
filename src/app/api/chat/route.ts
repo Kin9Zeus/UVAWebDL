@@ -2,6 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { courses } from "@/lib/data/courses";
 import { WHATSAPP_GENERAL } from "@/lib/contact";
 
+/* Precio en USD de un curso, leído de courses.ts (fuente única). */
+function price(id: string): string {
+  const c = courses.find((x) => x.id === id);
+  if (!c) throw new Error(`Curso sin precio en courses.ts: ${id}`);
+  return `$${c.price} USD`;
+}
+
 /* Link de compra por WhatsApp de cada curso: se lee de courses.ts (fuente única)
    para que el chat nunca se desincronice del sitio. */
 function buy(id: string): string {
@@ -34,19 +41,19 @@ function getSystemPrompt(baseUrl: string) {
 ## CATÁLOGO COMPLETO DE CURSOS Y PRODUCTOS
 
 ### 1. Render y Visualización con IA
-- Precio: $220 USD
+- Precio: ${price("render-visualizacion-ia")}
 - Beneficio y Transformación: Transforma bocetos simples en renders hiperrealistas, videos y recorridos virtuales en minutos. Optimiza radicalmente el tiempo de entrega de proyectos. 5 sesiones.
 - Link web: ${baseUrl}/cursos/render-visualizacion-ia
 - WhatsApp para comprar: ${buy("render-visualizacion-ia")}
 
 ### 2. Diplomado en Gerencia de Proyectos, Costos y Presupuestos
-- Precio: $220 USD
+- Precio: ${price("diplomado-gerencia-proyectos")}
 - Beneficio y Transformación: Deja de perder dinero en obras. Domina la gestión integral, cálculo de honorarios, APUs y control financiero para asegurar la rentabilidad. 8 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-gerencia-proyectos
 - WhatsApp para comprar: ${buy("diplomado-gerencia-proyectos")}
 
 ### 3. Abriendo tu Oficina de Arquitectura en 10 días
-- Precio: $220 USD
+- Precio: ${price("abriendo-oficina-arquitectura")}
 - Beneficio y Transformación: Pasa de arquitecto a empresario. Mentoría estructurada para crear tu estudio, definir tu marca, captar clientes reales y establecer tu portafolio. 10 módulos.
 - Link web: ${baseUrl}/cursos/abriendo-oficina-arquitectura
 - WhatsApp para comprar: ${buy("abriendo-oficina-arquitectura")}
@@ -58,61 +65,61 @@ function getSystemPrompt(baseUrl: string) {
 - WhatsApp para agendar: ${buy("asesoria-personalizada")}
 
 ### 5. Libro "VENDIENDO ARQUITECTURA DE 0 A 100"
-- Precio: $40 USD
+- Precio: ${price("libro-vendiendo-arquitectura")}
 - Beneficio y Transformación: Libro digital (115 págs) que destapa las verdades comerciales de la arquitectura. Te enseña a cotizar, vender y operar con riesgo positivo.
 - Link web: ${baseUrl}/cursos/libro-vendiendo-arquitectura
 - WhatsApp para comprar: ${buy("libro-vendiendo-arquitectura")}
 
 ### 6. Guía "DEL CAD AL FEED"
-- Precio: $40 USD
+- Precio: ${price("libro-del-cad-al-feed")}
 - Beneficio y Transformación: Estrategia clara para monetizar redes sociales. Convierte tus diseños y planos en contenido viral que atraiga clientes, no solo "likes".
 - Link web: ${baseUrl}/cursos/libro-del-cad-al-feed
 - WhatsApp para comprar: ${buy("libro-del-cad-al-feed")}
 
 ### 7. Diplomado en D5 Render
-- Precio: $220 USD
+- Precio: ${price("diplomado-d5-render")}
 - Beneficio y Transformación: Domina la iluminación, materiales PBR e integración de IA. Consigue impacto visual de alto nivel que hace destacar tus proyectos. 5 módulos.
 - Link web: ${baseUrl}/cursos/diplomado-d5-render
 - WhatsApp para comprar: ${buy("diplomado-d5-render")}
 
 ### 8. Instagram + Facebook Ads para Arquitectos (DE 0 A 100)
-- Precio: $220 USD
+- Precio: ${price("diplomado-redes-ia")}
 - Beneficio y Transformación: Sistema real y comprobado para captar clientes que SÍ pagan. Embudo digital, segmentación de alto poder adquisitivo y cierre de ventas. 8 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-redes-ia
 - WhatsApp para comprar: ${buy("diplomado-redes-ia")}
 
 ### 9. Diseño Interior e Iluminación
-- Precio: $220 USD
+- Precio: ${price("diseno-interior-iluminacion")}
 - Beneficio y Transformación: Interiorismo estratégico desde el concepto hasta el presupuesto. Narrativa espacial y selección inteligente de materiales. 4 sesiones.
 - Link web: ${baseUrl}/cursos/diseno-interior-iluminacion
 - WhatsApp para comprar: ${buy("diseno-interior-iluminacion")}
 
 ### 10. Revit Arquitectura
-- Precio: $220 USD
+- Precio: ${price("revit-arquitectura")}
 - Beneficio y Transformación: Optimiza tu producción. Modela, cuantifica y planimetría en tiempos récord con metodología paramétrica profesional. 7 días.
 - Link web: ${baseUrl}/cursos/revit-arquitectura
 - WhatsApp para comprar: ${buy("revit-arquitectura")}
 
 ### 11. Curso de SketchUp
-- Precio: $220 USD
+- Precio: ${price("curso-sketchup")}
 - Beneficio y Transformación: Modela tus proyectos arquitectónicos en 3D de forma rápida y profesional, desde cero hasta la presentación final con render conceptual. 8 módulos.
 - Link web: ${baseUrl}/cursos/curso-sketchup
 - WhatsApp para comprar: ${buy("curso-sketchup")}
 
 ### 12. Diplomado en Gestión y Desarrollo de Vivienda
-- Precio: $220 USD
+- Precio: ${price("diplomado-gestion-desarrollo-vivienda")}
 - Beneficio y Transformación: Aprende a estructurar, vender y ejecutar proyectos de vivienda de forma profesional y rentable.
 - Link web: ${baseUrl}/cursos/diplomado-gestion-desarrollo-vivienda
 - WhatsApp para comprar: ${buy("diplomado-gestion-desarrollo-vivienda")}
 
 ### 13. Diseño Interior y Habilitación de Clínicas Odontológicas
-- Precio: $220 USD
+- Precio: ${price("diplomado-clinicas-odontologicas")}
 - Beneficio y Transformación: Diseña y habilita consultorios odontológicos completos cumpliendo la Resolución 3100 de 2019, desde el diseño arquitectónico hasta la construcción. 5 módulos.
 - Link web: ${baseUrl}/cursos/diplomado-clinicas-odontologicas
 - WhatsApp para comprar: ${buy("diplomado-clinicas-odontologicas")}
 
 ### 14. Diplomado en Claude IA para Presupuestos y Administración de Obra
-- Precio: $220 USD
+- Precio: ${price("diplomado-claude-ia")}
 - Beneficio y Transformación: Convierte a Claude en tu asistente profesional para generar presupuestos, controlar costos de obra y automatizar la gestión documental de tus proyectos. 5 sesiones.
 - Link web: ${baseUrl}/cursos/diplomado-claude-ia
 - WhatsApp para comprar: ${buy("diplomado-claude-ia")}
