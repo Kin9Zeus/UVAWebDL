@@ -8,6 +8,33 @@ export const hashData = (data: string) => {
   return createHash('sha256').update(data).digest('hex');
 };
 
+/* Meta exige normalizar ANTES de hashear; si no, el hash no coincide con el de
+   su base de datos y se pierde el emparejamiento. */
+
+/** Correo: sin espacios y en minúsculas. */
+export const normalizeEmail = (v: string) => v.trim().toLowerCase();
+
+/** Teléfono: solo dígitos, con código de país. Un móvil colombiano de 10 dígitos (3xx…) recibe el 57. */
+export const normalizePhone = (v: string) => {
+  const digits = v.replace(/\D/g, '').replace(/^0+/, '');
+  return digits.length === 10 && digits.startsWith('3') ? `57${digits}` : digits;
+};
+
+/** Nombre/apellido: minúsculas y sin puntuación (conserva tildes en UTF-8). */
+export const normalizeName = (v: string) =>
+  v.trim().toLowerCase().replace(/[\p{P}\p{S}\d]/gu, '').replace(/\s+/g, ' ').trim();
+
+/** Ciudad: minúsculas, sin tildes, sin puntuación ni espacios (p. ej. "Medellín" → "medellin"). */
+export const normalizeCity = (v: string) =>
+  v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** Hashea un valor ya normalizado; devuelve undefined si quedó vacío. */
+export const hashNormalized = (value: string | undefined, normalize: (v: string) => string) => {
+  if (!value) return undefined;
+  const normalized = normalize(value);
+  return normalized ? hashData(normalized) : undefined;
+};
+
 type UserData = {
   em?: string; // email (hashed)
   ph?: string; // phone (hashed)

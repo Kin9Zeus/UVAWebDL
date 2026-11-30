@@ -3,6 +3,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
+import { useAnalytics } from "@/hooks/use-analytics";
+import { getConsent } from "@/lib/analytics/consent";
 
 const SERVICES = [
   { id: "consultoria", name: "Consultoría en proyectos", desc: "Acompañamiento técnico y estratégico para definir alcance, tiempos y costos.", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> },
@@ -15,6 +17,7 @@ const SERVICES = [
 ];
 
 export default function ServiciosPage() {
+  const { trackEvent } = useAnalytics();
   const [selected, setSelected] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [ok, setOk] = useState(false);
@@ -35,13 +38,23 @@ export default function ServiciosPage() {
     if (!selected) { setError("Selecciona un servicio."); return; }
     setSending(true); setError(null); setOk(false);
     try {
+      // Un mismo eventID en el Pixel (navegador) y en CAPI (servidor) permite a Meta deduplicar el Lead.
+      const eventID = crypto.randomUUID();
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service: selected, ...form, budget: Number(form.budget) }),
+        body: JSON.stringify({
+          service: selected,
+          ...form,
+          budget: Number(form.budget),
+          eventID,
+          marketingConsent: getConsent() === "granted",
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "No se pudo enviar");
+      // Solo datos no personales: nunca correo, teléfono ni nombre hacia el Pixel o el dataLayer.
+      trackEvent("Lead", { content_name: selected, content_category: "Service Lead", eventID });
       setOk(true);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "No se pudo enviar";
