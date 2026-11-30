@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { courses } from "@/lib/data/courses";
 import { WHATSAPP_GENERAL } from "@/lib/contact";
+import { createRateLimiter, clientIp } from "@/lib/rate-limit";
 
 /* Precio en USD de un curso, leído de courses.ts (fuente única). */
 function price(id: string): string {
@@ -155,22 +156,10 @@ WhatsApp general y servicios: ${WHATSAPP_GENERAL}
 `;
 }
 
-/* ─── Rate Limiting (simple in-memory) ──────────────────── */
+/* ─── Rate Limiting ─────────────────────────────────────────
+   20 mensajes por minuto y por IP (en memoria; ver src/lib/rate-limit.ts). */
 
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT = 20;
-const RATE_WINDOW = 60_000;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-  if (!entry || now > entry.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_WINDOW });
-    return false;
-  }
-  entry.count++;
-  return entry.count > RATE_LIMIT;
-}
+const isRateLimited = createRateLimiter({ limit: 20, windowMs: 60_000 });
 
 /* ─── Message Validation ────────────────────────────────── */
 
@@ -186,7 +175,7 @@ interface ChatMessage {
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+    const ip = clientIp(req.headers);
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Has enviado muchos mensajes. Espera un momento antes de continuar." },
@@ -232,11 +221,13 @@ export async function POST(req: NextRequest) {
     const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`;
 
+    // Modelos verificados contra la API (v1beta/models): gemini-1.5-* ya no existen y devolvían 404.
+    // Se prueban en orden; los "flash-lite" no gastan el límite de 350 tokens en razonamiento interno.
     const fallbackModels = [
-      "gemini-3.1-flash-lite-preview", // Modelo rápido principal
-      "gemini-1.5-flash",              // Fallback rápido
-      "gemini-1.5-pro",                // Fallback avanzado
-      "gemini-2.5-flash"               // Otro fallback
+      "gemini-3.1-flash-lite",         // Principal (versión estable)
+      "gemini-2.5-flash-lite",         // Respaldo rápido
+      "gemini-2.5-flash",              // Respaldo avanzado
+      "gemini-3.1-flash-lite-preview", // Último recurso
     ];
 
     const geminiBody = {
