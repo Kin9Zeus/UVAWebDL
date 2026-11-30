@@ -96,6 +96,7 @@ export const metadata: Metadata = {
 
 import ChatWidget from "@/components/chat-widget";
 import JsonLd from "@/components/json-ld";
+import { WHATSAPP_GENERAL } from "@/lib/contact";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
@@ -144,7 +145,7 @@ export default function RootLayout({
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer service",
-              url: "https://wa.link/4pjm79",
+              url: WHATSAPP_GENERAL,
               availableLanguage: "Spanish",
             },
           }}
