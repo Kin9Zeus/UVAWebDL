@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`landings con layout propio > asesoria-personalizada: enlace de compra vigente y huella 1`] = `"41312596a5933d49"`;
+
+exports[`landings con layout propio > comunidad-discord: enlace de compra vigente y huella 1`] = `"b50f7ab25e7f6f1b"`;
+
+exports[`landings con layout propio > libro-del-cad-al-feed: enlace de compra vigente y huella 1`] = `"8c17c7a6c8cc8d9b"`;
+
+exports[`landings con layout propio > libro-vendiendo-arquitectura: enlace de compra vigente y huella 1`] = `"c4d80c2af6d0fd6d"`;
+
+exports[`landings migradas a CourseLanding > abriendo-oficina-arquitectura: huella del HTML 1`] = `"b07d83e1c37340ed"`;
+
+exports[`landings migradas a CourseLanding > curso-sketchup: huella del HTML 1`] = `"4008cbb5eefcc66e"`;
+
+exports[`landings migradas a CourseLanding > diplomado-claude-ia: huella del HTML 1`] = `"36fbd22b1dff5bf2"`;
+
+exports[`landings migradas a CourseLanding > diplomado-clinicas-odontologicas: huella del HTML 1`] = `"0779fdec857effbc"`;
+
+exports[`landings migradas a CourseLanding > diplomado-d5-render: huella del HTML 1`] = `"ab1ab55f28a95841"`;
+
+exports[`landings migradas a CourseLanding > diplomado-gerencia-proyectos: huella del HTML 1`] = `"5578a60be1b3505b"`;
+
+exports[`landings migradas a CourseLanding > diplomado-gestion-desarrollo-vivienda: huella del HTML 1`] = `"76b40f4bad2096d2"`;
+
+exports[`landings migradas a CourseLanding > diplomado-redes-ia: huella del HTML 1`] = `"019b0d570035aa0f"`;
+
+exports[`landings migradas a CourseLanding > diseno-interior-iluminacion: huella del HTML 1`] = `"2eb4bf417fafc063"`;
+
+exports[`landings migradas a CourseLanding > render-visualizacion-ia: huella del HTML 1`] = `"d40de15edd8918b6"`;
+
+exports[`landings migradas a CourseLanding > revit-arquitectura: huella del HTML 1`] = `"833edfb9efaed283"`;
