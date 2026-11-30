@@ -486,7 +486,6 @@ export const landings: Record<string, LandingData> = {
       light: "#f3c609",
       glow2Class: "bg-blue-600/20",
       videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-      ctaShadowClass: "shadow-[0_0_40px_rgba(119,145,255,0.5)]",
     },
     bannerStyle: "flat",
     h1Class: "text-4xl md:text-6xl lg:text-7xl",
@@ -511,19 +510,19 @@ export const landings: Record<string, LandingData> = {
           No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
         </>
       ),
-      text: 'Mira cómo aplicamos esta metodología en cuentas reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
       stats: [
-        { value: "+10k", label: "Seguidores Ganados" },
-        { value: "100%", label: "Estrategia Probada" },
+        { value: "5 Módulos", label: "Del cliente a la entrega" },
+        { value: "6 meses", label: "Grupo de mentorías" },
       ],
     },
     video: { poster: "/Humanizar/diplomado_vivienda.jpeg", src: "/Humanizar/diplomado_vivienda.mov" },
     pain: {
       heading: "¿Te identificas con esto?",
       cards: [
-        { title: "Pocos Seguidores", desc: "Publicas constantemente pero tu cuenta no crece y nadie interactúa con tu contenido.", icon: "📉" },
-        { title: "Sin Ventas", desc: "Tienes likes pero no clientes. No sabes cómo convertir seguidores en contratos reales.", icon: "🚫" },
-        { title: "Falta de Tiempo", desc: "Te toma horas crear un solo post y no tienes un sistema eficiente de creación de contenido.", icon: "⏳" },
+        { title: "Clientes que no cierran", desc: "Te cuesta captar clientes de vivienda y convertir las consultas en contratos firmados.", icon: "📉" },
+        { title: "Costos fuera de control", desc: "Sin un presupuesto y un modelo de contratación claros, la rentabilidad del proyecto se pierde.", icon: "💸" },
+        { title: "Obras sin seguimiento", desc: "Falta un proceso para coordinar diseños técnicos, ejecución y cierre sin sobrecostos.", icon: "⏳" },
       ],
     },
     testimonials: {
