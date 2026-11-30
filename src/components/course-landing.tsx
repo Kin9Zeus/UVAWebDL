@@ -395,7 +395,7 @@ export default function CourseLanding({ course, data }: Props) {
           </div>
           {data.stickyTo === "pricing" ? (
             <a href="#pricing" className="bg-[var(--accent)] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]">
-              Inscribirme
+              {data.stickyLabel ?? "Inscribirme"}
             </a>
           ) : (
             <a
@@ -405,7 +405,7 @@ export default function CourseLanding({ course, data }: Props) {
               onClick={link ? handleInitiateCheckout : undefined}
               className="bg-[var(--accent)] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]"
             >
-              Inscribirme
+              {data.stickyLabel ?? "Inscribirme"}
             </a>
           )}
         </div>

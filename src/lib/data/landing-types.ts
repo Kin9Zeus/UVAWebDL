@@ -83,6 +83,8 @@ export type LandingData = {
 
   faq: { q: string; a: string }[];
 
+  /** Texto del botón del CTA fijo móvil; por defecto "Inscribirme". */
+  stickyLabel?: string;
   /** "pricing" si el CTA fijo móvil lleva a la sección de precio en vez de a WhatsApp. */
   stickyTo?: "pricing";
 };

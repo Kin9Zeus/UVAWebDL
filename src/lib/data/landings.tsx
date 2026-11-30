@@ -646,4 +646,93 @@ export const landings: Record<string, LandingData> = {
     ],
     stickyTo: "pricing",
   },
+  "diplomado-claude-ia": {
+    theme: {
+      accent: "#d97757",
+      dark: "#c26143",
+      light: "#f29f83",
+      bannerDark: "#a35338",
+      titleVia: "#f09678",
+      glow2Class: "bg-orange-900/20",
+      savingsClass: "text-[var(--title-via)] bg-[var(--title-via)]/10",
+    },
+    h1Class: "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
+    h1: (
+      <>
+        DIPLOMADO EN CLAUDE IA PARA <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)] break-words">
+          PRESUPUESTOS Y ADMINISTRACIÓN DE OBRA
+        </span>
+      </>
+    ),
+    hero: (
+      <>
+        ¿Sigues perdiendo horas haciendo presupuestos, redactando documentos y administrando obras de forma manual? <br />
+        Aprende a convertir a Claude en tu asistente profesional.
+      </>
+    ),
+    heroCta: "COMPRAR AHORA",
+    proof: {
+      eyebrow: "El Asistente Perfecto",
+      heading: (
+        <>
+          Trabaja más rápido, con mayor precisión y sin <span className="text-white border-b-4 border-[var(--accent)]">empezar de cero</span>
+        </>
+      ),
+      text: "Aprende a usar Claude en tu trabajo real, sin tecnicismos y con resultados desde la primera clase. Deja que la IA haga el trabajo pesado por ti.",
+      stats: [
+        { value: "5 Sesiones", label: "Virtuales en vivo", valueClass: "text-xl" },
+        { value: "Prompts", label: "Biblioteca exclusiva", valueClass: "text-xl" },
+        { value: "Certificado", label: "10 horas certificadas", valueClass: "text-xl" },
+        { value: "Grabado", label: "Acceso por 3 meses", valueClass: "text-xl" },
+      ],
+    },
+    video: { poster: "/Humanizar/portada_video.jpeg", src: "/Humanizar/claude_video.MOV" },
+    pain: {
+      heading: "¿Qué vas a lograr?",
+      cards: [
+        { title: "Presupuestos Inteligentes", desc: "Genera, analiza y optimiza presupuestos de obra automáticamente utilizando el poder analítico de Claude.", icon: "💰" },
+        { title: "Administración Eficiente", desc: "Lleva el control de costos y estimaciones en tiempo real sin perderte en hojas de cálculo complejas.", icon: "🏗️" },
+        { title: "Gestión Automatizada", desc: "Redacta contratos, actas, correos y documentos formales en segundos, manteniendo un tono profesional.", icon: "📋" },
+      ],
+    },
+    syllabus: {
+      eyebrow: "EL MAPA DE RUTA",
+      title: "Temario Detallado",
+      after: (
+        <div className="mt-16 bg-[#222] p-8 rounded-2xl border border-[#333] text-center">
+          <span className="text-[var(--accent-light)] text-sm font-bold uppercase tracking-widest mb-2 block">Quién imparte</span>
+          <h3 className="text-2xl font-bold text-white">Aleck Martínez</h3>
+          <p className="text-[var(--accent)] font-bold mt-1 mb-4">Ingeniero de Software y director de Desarrollo en UVA</p>
+          <p className="text-gray-400 max-w-2xl mx-auto">Experto en implementación de Inteligencia Artificial para el sector de la construcción y diseño. Aprenderás a dominar la herramienta sin tecnicismos innecesarios, enfocado al 100% en la productividad.</p>
+        </div>
+      ),
+    },
+    pricing: {
+      heading: (
+        <>
+          AUTOMATIZA TU <br /> <span className="text-[var(--accent)]">EMPRESA HOY</span>
+        </>
+      ),
+      text: "Adquiere la ventaja competitiva definitiva. Trabaja más inteligente, no más duro.",
+      includesTitle: "¿QUÉ INCLUYE?",
+      includes: [
+        "Certificado de 10 horas",
+        "Biblioteca exclusiva de prompts",
+        "Plantillas listas para usar",
+        "Casos reales del sector constructor",
+        "Acceso a comunidad privada de apoyo",
+        "Virtual en vivo + grabaciones por 3 meses",
+      ],
+      anchor: 350,
+      buttonLabel: "COMPRAR AHORA",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos sobre Inteligencia Artificial?", a: "No, el diplomado está diseñado para llevarte desde cero hasta la implementación profesional sin usar tecnicismos." },
+      { q: "¿Debo pagar una suscripción a Claude para hacer el curso?", a: "Te enseñaremos cómo utilizar Claude en sus versiones disponibles. Explicaremos los beneficios de la versión PRO, pero podrás aplicar los conocimientos base de inmediato." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso para las clases en vivo y materiales." },
+      { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses para repasar todo el contenido a tu propio ritmo." },
+    ],
+    stickyLabel: "COMPRAR AHORA",
+  },
 };
