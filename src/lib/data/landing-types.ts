@@ -1,0 +1,74 @@
+import type { ReactNode } from "react";
+
+/**
+ * Datos de una landing de curso (plantilla CourseLanding).
+ * Los textos con formato (h1, subtítulos…) son ReactNode para conservar <br/> y <span> tal cual.
+ * Cada campo `...Class` es una clase Tailwind COMPLETA y literal: Tailwind solo genera
+ * las clases que aparecen escritas en el código, así que no se pueden construir por partes.
+ */
+export type LandingData = {
+  theme: {
+    /** Color principal (hex). Se expone como --accent y --accent-rgb. */
+    accent: string;
+    /** Variante oscura: hover de botones y extremos del degradado del banner. */
+    dark: string;
+    /** Variante clara: textos secundarios y centro del degradado del título. */
+    light: string;
+    /** Extremos del degradado del banner si no es `dark`. */
+    bannerDark?: string;
+    /** Centro del degradado del título si no es `light`. */
+    titleVia?: string;
+    /** Segundo resplandor del hero, p. ej. "bg-blue-900/20". */
+    glow2Class: string;
+    /** Sombra del marco del video; por defecto, el color de acento al 30%. */
+    videoShadowClass?: string;
+    /** Los textos secundarios (etiquetas, flechas, ✓) usan `light` en vez de `accent`. */
+    lightAccents?: boolean;
+  };
+  /** Banner superior: "shimmer" (degradado animado) o "flat" (color liso). */
+  bannerStyle?: "shimmer" | "flat";
+  /** Texto del banner si difiere del estándar. */
+  bannerText?: string;
+  badge?: string;
+  /** Clases de tamaño del <h1> si difieren de las estándar. */
+  h1Class?: string;
+  h1: ReactNode;
+  hero: ReactNode;
+  heroCta?: string;
+
+  proof: {
+    eyebrow: string;
+    heading: ReactNode;
+    text: string;
+    stats: { value: string; label: string; valueClass?: string }[];
+  };
+  video: { poster: string; src: string };
+
+  pain: {
+    heading: string;
+    cards: { title: string; desc: string; icon: string }[];
+  };
+
+  /** Carrusel de capturas de WhatsApp (familia con testimonios). */
+  testimonials?: {
+    eyebrow: string;
+    heading: ReactNode;
+    text: string;
+    images: string[];
+  };
+
+  syllabus: { eyebrow: string; title: string };
+
+  pricing: {
+    heading: ReactNode;
+    text: string;
+    includes: string[];
+    anchor: number;
+    buttonLabel: string;
+  };
+
+  faq: { q: string; a: string }[];
+
+  /** "pricing" si el CTA fijo móvil lleva a la sección de precio en vez de a WhatsApp. */
+  stickyTo?: "pricing";
+};
