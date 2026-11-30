@@ -138,9 +138,11 @@ export default function CourseLanding({ course, data }: Props) {
             <div className="space-y-4">
               <h3 className="text-[var(--accent-badge)] font-bold tracking-widest uppercase text-sm">{data.proof.eyebrow}</h3>
               <h2 className="text-4xl font-bold leading-tight">{data.proof.heading}</h2>
-              <p className="text-gray-400 text-lg">
-                {data.proof.text}
-              </p>
+              {data.proof.body ?? (
+                <p className="text-gray-400 text-lg">
+                  {data.proof.text}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -158,15 +160,26 @@ export default function CourseLanding({ course, data }: Props) {
               <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
                 <div className="w-16 h-1 bg-[#444] rounded-full"></div>
               </div>
-              <video
-                controls
-                className="w-full h-auto aspect-[9/16] object-cover"
-                poster={data.video.poster}
-                onPlay={handleVideoPlay}
-              >
-                <source src={data.video.src} type="video/quicktime" />
-                <source src={data.video.src} type="video/mp4" />
-              </video>
+              {data.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={data.image.src}
+                  alt={data.image.alt}
+                  className="w-full h-auto aspect-[9/16] object-cover"
+                />
+              ) : (
+                data.video && (
+                  <video
+                    controls
+                    className="w-full h-auto aspect-[9/16] object-cover"
+                    poster={data.video.poster}
+                    onPlay={handleVideoPlay}
+                  >
+                    <source src={data.video.src} type="video/quicktime" />
+                    <source src={data.video.src} type="video/mp4" />
+                  </video>
+                )
+              )}
             </div>
           </div>
         </div>

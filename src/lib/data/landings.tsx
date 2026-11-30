@@ -226,4 +226,79 @@ export const landings: Record<string, LandingData> = {
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses para repasar todo el contenido." },
     ],
   },
+  "diseno-interior-iluminacion": {
+    theme: {
+      accent: "#9b5de5",
+      dark: "#7209b7",
+      light: "#e0aaff",
+      glow2Class: "bg-purple-900/20",
+    },
+    h1: (
+      <>
+        CURSO: <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          DISEÑO INTERIOR
+        </span> <br />
+        E ILUMINACIÓN
+      </>
+    ),
+    hero: "Para: principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.",
+    proof: {
+      eyebrow: "Docente Experta",
+      heading: (
+        <>
+          Aprende de <span className="text-white border-b-4 border-[var(--accent)]">Diana Buitrago</span>
+        </>
+      ),
+      body: (
+        <div className="text-gray-400 text-lg space-y-4">
+          <p className="font-semibold text-white">Arquitecta y Diseñadora de Interiores.</p>
+          <p>
+            Experiencia en proyectos Comerciales, Residenciales de Lujo y de Hospitalidad en EE. UU.
+            Previamente Lead Interior Designer en Sire Design, contribuyendo a proyectos residenciales de alto nivel que fueron presentados en Divided by Design de HGTV.
+          </p>
+          <p className="text-[0.75rem] text-gray-500 italic pt-2 border-t border-[#333]">
+            Todos los programas de televisión, empresas y cadenas mencionados son propiedad de sus respectivos dueños.
+          </p>
+        </div>
+      ),
+      stats: [
+        { value: "Online", label: "Modalidad En Vivo" },
+        { value: "100%", label: "Práctico y Profesional" },
+      ],
+    },
+    image: { src: "/Humanizar/Diseño_Interior_e_Iluminacion.jpeg", alt: "Diseño Interior e Iluminación" },
+    pain: {
+      heading: "¿Qué vas a lograr?",
+      cards: [
+        { title: "Comprensión Profunda", desc: "Entenderás el interiorismo como profesión y lenguaje propio, más allá de la decoración.", icon: "🧠" },
+        { title: "Conceptos Sólidos", desc: "Capacidad de crear conceptos con intención, coherencia y profundidad para tus proyectos.", icon: "💡" },
+        { title: "Gestión Profesional", desc: "Entenderás el funcionamiento profesional del diseño interior y la gestión básica de clientes.", icon: "💼" },
+      ],
+    },
+    syllabus: { eyebrow: "CALENDARIO DEL CURSO", title: "Temario Detallado" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includes: [
+        "Acceso a las sesiones en vivo",
+        "Plantillas y Material de Trabajo",
+        "Acceso a la comunidad privada UVA",
+        "Soporte directo para dudas",
+        "Certificado de finalización",
+      ],
+      anchor: 320,
+      buttonLabel: "COMPRAR AHORA",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para principiantes, profesionales y empíricos." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+      { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por si no puedes asistir en vivo." },
+    ],
+  },
 };

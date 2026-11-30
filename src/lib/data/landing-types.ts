@@ -43,10 +43,14 @@ export type LandingData = {
   proof: {
     eyebrow: string;
     heading: ReactNode;
-    text: string;
+    text?: string;
+    /** Sustituye al párrafo `text` cuando hace falta más estructura (p. ej. bio de docente). */
+    body?: ReactNode;
     stats: { value: string; label: string; valueClass?: string }[];
   };
-  video: { poster: string; src: string };
+  /** Video vertical del hero; o `image` si el curso usa una imagen en su lugar. */
+  video?: { poster: string; src: string };
+  image?: { src: string; alt: string };
 
   pain: {
     heading: string;
