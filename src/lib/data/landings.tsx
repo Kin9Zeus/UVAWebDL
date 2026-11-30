@@ -140,4 +140,90 @@ export const landings: Record<string, LandingData> = {
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses por si no puedes asistir en vivo o deseas repasar." },
     ],
   },
+  "diplomado-clinicas-odontologicas": {
+    theme: {
+      accent: "#0d9488",
+      dark: "#0f766e",
+      light: "#2dd4bf",
+      badgeText: "#5eead4",
+      glow2Class: "bg-teal-900/20",
+      savingsClass: "text-[var(--accent-light)] bg-[var(--accent-light)]/10",
+    },
+    h1Class: "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
+    h1: (
+      <>
+        DIPLOMADO EN DISEÑO DE <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)] break-words">
+          CLÍNICAS ODONTOLÓGICAS
+        </span>
+      </>
+    ),
+    hero: (
+      <>
+        ¿Tienes problemas porque no sabes diseñar tu proyecto, ni presupuestarlo y tampoco habilitarlo con la Resolución 3100 de 2019? <br />
+        Este Diplomado es la solución definitiva para ti.
+      </>
+    ),
+    proof: {
+      eyebrow: "El Diplomado Ideal",
+      heading: (
+        <>
+          Domina el Diseño y la <span className="text-white border-b-4 border-[var(--accent)]">Habilitación</span>
+        </>
+      ),
+      text: "Al finalizar tendrás la capacidad de desarrollar proyectos odontológicos completos, desde el diseño interior hasta la habilitación normativa.",
+      stats: [
+        { value: "5 Sesiones", label: "Virtuales en vivo", valueClass: "text-xl" },
+        { value: "Res. 3100", label: "Normativa aplicada", valueClass: "text-xl" },
+        { value: "Certificado", label: "De finalización", valueClass: "text-xl" },
+        { value: "Plantillas", label: "Formatos profesionales", valueClass: "text-xl" },
+      ],
+    },
+    video: {
+      poster: "/Humanizar/portada_para_diplomado_diseño_y_habilitacion_de_clinicas_odontologicas_en_academia.jpeg",
+      src: "/Humanizar/video_diseño_odontologico.mov",
+    },
+    pain: {
+      heading: "¿Qué vas a lograr?",
+      cards: [
+        { title: "Dominio Normativo", desc: "Comprenderás y aplicarás la Resolución 3100 de 2019 para habilitar clínicas sin errores ni reprocesos.", icon: "🏥" },
+        { title: "Diseño Estratégico", desc: "Crearás espacios que cumplan con los estándares médicos y brinden la mejor experiencia al paciente.", icon: "📐" },
+        { title: "Control Financiero", desc: "Aprenderás a presupuestar, planear y controlar los costos de obra de manera profesional.", icon: "💰" },
+      ],
+    },
+    syllabus: {
+      eyebrow: "EL MAPA DE RUTA",
+      title: "Temario Detallado",
+      after: (
+        <div className="mt-12 text-center">
+          <p className="text-gray-400 text-lg">
+            👨‍🏫 Imparte: <span className="text-white font-bold">Arq. Sebastián Arias Duque</span>
+          </p>
+        </div>
+      ),
+    },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable en el sector salud.",
+      includes: [
+        "5 sesiones virtuales en vivo",
+        "Grabaciones disponibles por 3 meses",
+        "Plantillas profesionales y formatos",
+        "Mentoría grupal y casos reales",
+        "Certificado de finalización",
+      ],
+      anchor: 250,
+      buttonLabel: "COMPRAR AHORA",
+    },
+    faq: [
+      { q: "¿Para quién es este diplomado?", a: "Para Odontólogos, Arquitectos, Diseñadores, Ingenieros, Constructores y principiantes interesados en clínicas odontológicas." },
+      { q: "¿Necesito conocimientos previos sobre normativa?", a: "No, el diplomado cubre desde cero la normativa y habilitación bajo la Resolución 3100 de 2019." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses para repasar todo el contenido." },
+    ],
+  },
 };

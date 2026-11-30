@@ -72,6 +72,7 @@ export default function CourseLanding({ course, data }: Props) {
     "--accent-soft": theme.lightAccents ? theme.light : theme.accent,
     "--banner-dark": theme.bannerDark ?? theme.dark,
     "--title-via": theme.titleVia ?? theme.light,
+    "--accent-badge": theme.badgeText ?? theme.light,
   } as CSSProperties;
 
   return (
@@ -101,7 +102,7 @@ export default function CourseLanding({ course, data }: Props) {
         <div className={`absolute bottom-1/4 right-1/4 w-80 h-80 ${theme.glow2Class} rounded-full blur-[100px] -z-10`}></div>
 
         <div className="max-w-5xl mx-auto space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 bg-[#222] border border-[var(--accent)]/30 rounded-full px-4 py-1 text-[var(--accent-light)] text-sm font-medium animate-fade-in">
+          <div className="inline-flex items-center gap-2 bg-[#222] border border-[var(--accent)]/30 rounded-full px-4 py-1 text-[var(--accent-badge)] text-sm font-medium animate-fade-in">
             <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
             {data.badge ?? "Certificación Profesional UVA"}
           </div>
@@ -135,7 +136,7 @@ export default function CourseLanding({ course, data }: Props) {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="order-2 md:order-1 space-y-8">
             <div className="space-y-4">
-              <h3 className="text-[var(--accent-light)] font-bold tracking-widest uppercase text-sm">{data.proof.eyebrow}</h3>
+              <h3 className="text-[var(--accent-badge)] font-bold tracking-widest uppercase text-sm">{data.proof.eyebrow}</h3>
               <h2 className="text-4xl font-bold leading-tight">{data.proof.heading}</h2>
               <p className="text-gray-400 text-lg">
                 {data.proof.text}
@@ -269,6 +270,7 @@ export default function CourseLanding({ course, data }: Props) {
               </details>
             ))}
           </div>
+          {data.syllabus.after}
         </div>
       </section>
 
@@ -310,7 +312,7 @@ export default function CourseLanding({ course, data }: Props) {
                 <span className="text-6xl md:text-7xl font-black text-white tracking-tighter">${course.price}</span>
                 <span className="text-xl font-bold text-[var(--accent)]">USD</span>
               </div>
-              <p className="text-green-500 font-medium bg-green-500/10 inline-block px-3 py-1 rounded-full text-sm">
+              <p className={`${theme.savingsClass ?? "text-green-500 bg-green-500/10"} font-medium inline-block px-3 py-1 rounded-full text-sm`}>
                 Ahorras ${data.pricing.anchor - course.price} USD hoy
               </p>
             </div>

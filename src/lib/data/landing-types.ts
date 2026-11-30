@@ -24,6 +24,10 @@ export type LandingData = {
     videoShadowClass?: string;
     /** Los textos secundarios (etiquetas, flechas, ✓) usan `light` en vez de `accent`. */
     lightAccents?: boolean;
+    /** Color del distintivo del hero y del título de prueba social, si no es `light`. */
+    badgeText?: string;
+    /** Clases del recuadro "Ahorras…"; por defecto verde. */
+    savingsClass?: string;
   };
   /** Banner superior: "shimmer" (degradado animado) o "flat" (color liso). */
   bannerStyle?: "shimmer" | "flat";
@@ -57,7 +61,7 @@ export type LandingData = {
     images: string[];
   };
 
-  syllabus: { eyebrow: string; title: string };
+  syllabus: { eyebrow: string; title: string; /** Contenido bajo el temario (p. ej. quién imparte). */ after?: ReactNode };
 
   pricing: {
     heading: ReactNode;
