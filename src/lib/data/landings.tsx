@@ -4,6 +4,21 @@ import type { LandingData } from "./landing-types";
  * Contenido de cada landing de curso, indexado por `course.id` (ver courses.ts).
  * Lo que es común a todas vive en src/components/course-landing.tsx.
  */
+/** Capturas reales de WhatsApp usadas como testimonios (comunes a las landings con carrusel). */
+const WHATSAPP_TESTIMONIALS = [
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.54 (1).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.54.jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (1).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (2).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (3).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (4).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (5).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55 (6).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.55.jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.56 (1).jpeg",
+  "/Humanizar/WhatsApp Image 2026-01-27 at 22.46.56.jpeg",
+];
+
 export const landings: Record<string, LandingData> = {
   "revit-arquitectura": {
     theme: {
@@ -300,5 +315,84 @@ export const landings: Record<string, LandingData> = {
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por si no puedes asistir en vivo." },
     ],
+  },
+  "abriendo-oficina-arquitectura": {
+    theme: {
+      accent: "#5d85b4",
+      dark: "#4a6d94",
+      light: "#8ab4e0",
+      glow2Class: "bg-blue-900/20",
+      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
+      lightAccents: true,
+    },
+    bannerStyle: "flat",
+    h1Class: "text-4xl md:text-6xl lg:text-7xl",
+    h1: (
+      <>
+        ABRE TU OFICINA DE <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          ARQUITECTURA
+        </span> <br />
+        EN 10 DÍAS
+      </>
+    ),
+    hero: "Mentoría grupal para arquitectos que quieren abrir su estudio de forma estructurada, acompañada y con visión empresarial.",
+    proof: {
+      eyebrow: "Prueba Social",
+      heading: (
+        <>
+          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+        </>
+      ),
+      text: 'Mira cómo aplicamos esta metodología en estudios reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      stats: [
+        { value: "+50", label: "Estudios Lanzados" },
+        { value: "100%", label: "Metodología Práctica" },
+      ],
+    },
+    video: { poster: "/Humanizar/abriendo_oficina.jpeg", src: "/Humanizar/abriendo_oficina.mov" },
+    pain: {
+      heading: "¿Te identificas con esto?",
+      cards: [
+        { title: "Desorden Administrativo", desc: "Sientes que improvisas cada día y no tienes procesos claros para gestionar tu estudio.", icon: "📉" },
+        { title: "Dificultad para Cobrar", desc: "No sabes cómo valorar tu trabajo correctamente y terminas cobrando menos de lo que mereces.", icon: "💸" },
+        { title: "Falta de Estrategia", desc: "No tienes un plan claro para atraer clientes y dependes solo del 'boca a boca'.", icon: "🎯" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Experiencias Reales",
+      heading: (
+        <>
+          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+        </>
+      ),
+      text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
+      images: WHATSAPP_TESTIMONIALS,
+    },
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includes: [
+        "Acceso de por vida al contenido",
+        "Plantillas y documentos editables",
+        "Acceso a la comunidad privada UVA",
+        "Soporte directo para dudas",
+        "Certificado de finalización",
+      ],
+      anchor: 280,
+      buttonLabel: "Comprar Ahora",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+    ],
+    stickyTo: "pricing",
   },
 };
