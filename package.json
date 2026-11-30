@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "llms": "node --env-file-if-exists=.env scripts/generate-llms.mts"
   },
   "dependencies": {
     "mongoose": "^8.19.2",

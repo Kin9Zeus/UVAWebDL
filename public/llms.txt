@@ -2,88 +2,114 @@
 
 > Plataforma profesional de arquitectura, diseño y educación en Colombia. +13 años de experiencia, +10,000 estudiantes formados, +50 proyectos ejecutados.
 
+<!-- Archivo generado por scripts/generate-llms.mts (npm run llms). No editar a mano. -->
+
 ## Sobre UVA
 
 UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fundada por el arquitecto Sebastián Arias Duque. Ofrece formación profesional online para arquitectos y diseñadores, servicios de diseño y consultoría arquitectónica, y produce contenido educativo a través de su podcast "Píldora UVA".
 
 **Sitio web:** https://www.uvarq.com
-**Contacto WhatsApp:** https://wa.link/4pjm79
+**Contacto WhatsApp:** https://wa.me/+573118552276
 **Instagram:** https://www.instagram.com/uvarquitectura/
 **YouTube:** https://www.youtube.com/@uvarquitectura
 
-## Catálogo de Cursos y Diplomados
+## Cursos y Diplomados
 
-### 1. Diplomado en Autodesk Revit — Arquitectura desde Cero
-- **Precio:** $150 USD
-- **Duración:** 7 sesiones, 14 horas (En Vivo)
-- **Nivel:** Básico
-- **URL:** https://www.uvarq.com/cursos/revit-arquitectura
-- **Descripción:** Aprende a dibujar, modelar y cuantificar tus proyectos de 0 a 100. Incluye biblioteca de familias y grupo de mentorías.
-
-### 2. Render y Visualización Arquitectónica con IA
+### 1. Diplomado en Gestión y Desarrollo de Vivienda
 - **Precio:** $220 USD
-- **Sesiones:** 5 sesiones en vivo
+- **Nivel:** Intermedio
+- **URL:** https://www.uvarq.com/cursos/diplomado-gestion-desarrollo-vivienda
+- **Descripción:** De la captación del cliente a la entrega del proyecto. Aprende a estructurar, vender y ejecutar proyectos de vivienda de forma profesional y rentable.
+
+### 2. Render y Visualización con IA
+- **Precio:** $220 USD
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/render-visualizacion-ia
-- **Descripción:** Crea renders hiperrealistas, videos y recorridos virtuales en minutos usando inteligencia artificial.
+- **Descripción:** Aprende a crear renders hiperrealistas, videos y recorridos virtuales en minutos a partir de imágenes básicas, bocetos o fotografías crudas.
 
 ### 3. Diplomado en Gerencia de Proyectos, Costos y Presupuestos
-- **Precio:** $150 USD
-- **Sesiones:** 8 sesiones
+- **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/diplomado-gerencia-proyectos
-- **Descripción:** Gestión integral de obras: planificación, costos, contratación y cierre financiero.
+- **Descripción:** Domina la gestión integral de obras: planificación, costos, contratación y cierre financiero.
 
-### 4. Abriendo tu Oficina de Arquitectura en 10 Días
-- **Precio:** $150 USD
-- **Módulos:** 10 módulos de mentoría grupal
+### 4. Abriendo tu oficina de Arquitectura en 10 días
+- **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/abriendo-oficina-arquitectura
-- **Descripción:** Mentoría para arquitectos que quieren abrir su estudio de forma estructurada y con visión empresarial.
+- **Descripción:** Mentoría grupal diseñada para arquitectos que quieren abrir su estudio de forma estructurada, acompañada y con visión empresarial.
 
-### 5. Diplomado en D5 Render — Visualización Arquitectónica
-- **Precio:** $150 USD
-- **Módulos:** 5 módulos
+### 5. Diplomado en D5 Render
+- **Precio:** $220 USD
 - **Nivel:** Avanzado
 - **URL:** https://www.uvarq.com/cursos/diplomado-d5-render
-- **Descripción:** Renderizado arquitectónico con D5: iluminación, materiales PBR, integración con IA y postproducción.
+- **Descripción:** Curso intensivo de renderizado arquitectónico. Domina la iluminación, materiales PBR, integración con IA y postproducción.
 
-### 6. Instagram + Facebook Ads para Arquitectos (De 0 a 100)
-- **Precio:** $120 USD
-- **Sesiones:** 8 sesiones
+### 6. Instagram + Facebook Ads para Arquitectos, Diseñadores y Constructores (DE 0 A 100)
+- **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/diplomado-redes-ia
-- **Descripción:** Convierte redes sociales en clientes reales. Contenido estratégico, algoritmo y ventas de servicios.
+- **Descripción:** Convierte redes sociales en clientes reales y proyectos pagos. Aprende a crear contenido estratégico, dominar el algoritmo y vender servicios de arquitectura.
 
 ### 7. Diseño Interior e Iluminación
 - **Precio:** $220 USD
-- **Sesiones:** 4 sesiones
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/diseno-interior-iluminacion
-- **Descripción:** Desde la historia y concepto del diseño interior hasta la iluminación y gestión profesional de proyectos.
+- **Descripción:** Curso completo para principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.
 
-### 8. Asesoría Personalizada 1 a 1
-- **Precio:** Desde $80 USD (paquetes de 1h, 5h, 10h)
+### 8. Revit Arquitectura
+- **Precio:** $220 USD
+- **Nivel:** Básico
+- **URL:** https://www.uvarq.com/cursos/revit-arquitectura
+- **Descripción:** Curso completo de Revit Arquitectura. Aprende desde los fundamentos hasta la documentación y planos, optimizando tus tiempos de trabajo.
+
+### 9. Curso de SketchUp
+- **Precio:** $220 USD
+- **Nivel:** Básico
+- **URL:** https://www.uvarq.com/cursos/curso-sketchup
+- **Descripción:** Modelado Arquitectónico desde Cero. Aprende a modelar tus proyectos en 3D de una manera rápida y sencilla.
+
+### 10. Diseño Interior y Habilitación de Clínicas Odontológicas
+- **Precio:** $220 USD
+- **Nivel:** Intermedio
+- **URL:** https://www.uvarq.com/cursos/diplomado-clinicas-odontologicas
+- **Descripción:** Aprende a desarrollar proyectos odontológicos completos, desde el diseño hasta la habilitación con la Resolución 3100 de 2019.
+
+### 11. Diplomado en Claude IA para Presupuestos y Administración de Obra
+- **Precio:** $220 USD
+- **Nivel:** Intermedio
+- **URL:** https://www.uvarq.com/cursos/diplomado-claude-ia
+- **Descripción:** Aprende a convertir a Claude en tu asistente profesional para trabajar más rápido, con mayor precisión y sin empezar de cero.
+
+## Libros y Guías
+
+### 12. VENDIENDO ARQUITECTURA DE 0 A 100
+- **Precio:** $40 USD
+- **Nivel:** Básico
+- **URL:** https://www.uvarq.com/cursos/libro-vendiendo-arquitectura
+- **Descripción:** De arquitecto técnico a profesional rentable. Estrategias y métodos para vender y realizar mejor tus proyectos. Libro digital de 115 páginas.
+
+### 13. DEL CAD AL FEED
+- **Precio:** $40 USD
+- **Nivel:** Básico
+- **URL:** https://www.uvarq.com/cursos/libro-del-cad-al-feed
+- **Descripción:** Guía digital práctica que te enseña cómo pasar del diseño al contenido y del contenido a las ventas.
+
+## Asesorías y Mentorías
+
+### 14. Asesoría 1 a 1 personalizada para tu empresa
+- **Precio:** Desde $80 USD (paquetes de 1h, 5h y 10h)
 - **Nivel:** Avanzado
 - **URL:** https://www.uvarq.com/cursos/asesoria-personalizada
-- **Descripción:** Acompañamiento estratégico para proyectos y empresas de arquitectura, diseño y construcción.
+- **Descripción:** Acompañamiento estratégico para proyectos y empresas de arquitectura, diseño y construcción. Enfocado en presupuesto, estructura arquitectónica y control económico.
 
-### 9. Libro: Vendiendo Arquitectura de 0 a 100
-- **Precio:** $40 USD
-- **Formato:** Libro digital (115 páginas)
-- **URL:** https://www.uvarq.com/cursos/libro-vendiendo-arquitectura
-- **Descripción:** Estrategias y métodos para vender y realizar mejor proyectos de arquitectura.
+## Comunidad
 
-### 10. Libro: Del CAD al Feed
-- **Precio:** $40 USD
-- **Formato:** Guía digital
-- **URL:** https://www.uvarq.com/cursos/libro-del-cad-al-feed
-- **Descripción:** Guía práctica para pasar del diseño al contenido y del contenido a las ventas.
-
-### 11. Comunidad UVA en Discord
-- **Precio:** $7 USD/mes
+### 15. Comunidad UVA
+- **Precio:** $7USD/mes
+- **Nivel:** Básico
 - **URL:** https://www.uvarq.com/comunidad
-- **Descripción:** Comunidad exclusiva en Discord para arquitectos. Networking, recursos y mentorías.
+- **Descripción:** Únete a nuestra comunidad exclusiva en Discord. Conecta con otros arquitectos, comparte recursos y crece profesionalmente.
 
 ## Servicios de Arquitectura
 
@@ -107,6 +133,6 @@ UVA ofrece servicios profesionales de arquitectura en Colombia:
 
 ## Contacto
 
-- **WhatsApp general:** https://wa.link/4pjm79
+- **WhatsApp general:** https://wa.me/+573118552276
 - **Web de contacto:** https://www.uvarq.com/contacto
 - **Instagram:** https://www.instagram.com/uvarquitectura/
