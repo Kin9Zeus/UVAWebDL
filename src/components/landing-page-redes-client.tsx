@@ -285,9 +285,9 @@ export default function LandingPageRedesClient({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#7791ff] px-5 py-3 text-white font-bold text-center hover:bg-[#5a75e6] transition-colors"

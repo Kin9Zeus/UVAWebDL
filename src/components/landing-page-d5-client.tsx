@@ -304,9 +304,9 @@ export default function LandingPageD5Client({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handlePurchaseClick}

@@ -221,9 +221,9 @@ export default function LandingPageDisenoInteriorClient({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#9b5de5] px-5 py-3 text-white font-bold text-center hover:bg-[#7209b7] transition-colors"
@@ -286,9 +286,9 @@ export default function LandingPageDisenoInteriorClient({ course }: Props) {
             <p className="text-lg font-bold text-white">${course.price} USD</p>
           </div>
           <a 
-            href={course.hotmartLink || "#pricing"} 
-            target={course.hotmartLink ? "_blank" : "_self"}
-            rel={course.hotmartLink ? "noopener noreferrer" : ""}
+            href={course.whatsappLink || "#pricing"} 
+            target={course.whatsappLink ? "_blank" : "_self"}
+            rel={course.whatsappLink ? "noopener noreferrer" : ""}
             className="bg-[#9b5de5] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[#7209b7]"
           >
             Inscribirme

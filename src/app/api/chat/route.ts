@@ -5,7 +5,7 @@ import { WHATSAPP_GENERAL } from "@/lib/contact";
 /* Link de compra por WhatsApp de cada curso: se lee de courses.ts (fuente única)
    para que el chat nunca se desincronice del sitio. */
 function buy(id: string): string {
-  const link = courses.find((c) => c.id === id)?.hotmartLink;
+  const link = courses.find((c) => c.id === id)?.whatsappLink;
   if (!link) throw new Error(`Curso sin link de compra en courses.ts: ${id}`);
   return link;
 }

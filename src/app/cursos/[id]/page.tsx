@@ -85,9 +85,9 @@ export default async function CursoDetallePage({ params }: Props) {
             <p className="text-sm text-neutral-600">Precio</p>
             <p className="text-2xl font-semibold text-[var(--color-tertiary)]">${"" + course.price} USD</p>
             
-            {course.hotmartLink ? (
+            {course.whatsappLink ? (
                 <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block text-center mt-4 w-full rounded-full bg-yellow-500 px-5 py-3 text-black font-bold hover:bg-yellow-400 transition-colors"

@@ -261,9 +261,9 @@ export default function LandingPageIAClient({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleInitiateCheckout}
@@ -304,10 +304,10 @@ export default function LandingPageIAClient({ course }: Props) {
             <p className="text-lg font-bold text-white">${course.price} USD</p>
           </div>
           <a 
-            href={course.hotmartLink || "#pricing"} 
-            target={course.hotmartLink ? "_blank" : "_self"}
-            rel={course.hotmartLink ? "noopener noreferrer" : ""}
-            onClick={course.hotmartLink ? handleInitiateCheckout : undefined}
+            href={course.whatsappLink || "#pricing"} 
+            target={course.whatsappLink ? "_blank" : "_self"}
+            rel={course.whatsappLink ? "noopener noreferrer" : ""}
+            onClick={course.whatsappLink ? handleInitiateCheckout : undefined}
             className="bg-[#efff00] text-black font-bold px-6 py-3 rounded-full text-sm hover:bg-[#d4e600]"
           >
             Inscribirme

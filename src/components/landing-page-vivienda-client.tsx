@@ -285,9 +285,9 @@ export default function LandingPageViviendaClient({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#f3c609] px-5 py-3 text-white font-bold text-center hover:bg-[#d4ac00] transition-colors"

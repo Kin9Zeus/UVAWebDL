@@ -189,9 +189,9 @@ export default function LandingPageLibroClient({ course }: Props) {
              </div>
 
              <div className="max-w-md mx-auto space-y-6">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#f24ac5] px-5 py-3 text-white font-bold text-center hover:bg-[#d13ba8] transition-colors"

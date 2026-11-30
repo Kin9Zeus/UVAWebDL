@@ -285,9 +285,9 @@ export default function LandingPageOficinaClient({ course }: Props) {
              </div>
 
              <div className="space-y-4">
-               {course.hotmartLink ? (
+               {course.whatsappLink ? (
                   <a 
-                    href={course.hotmartLink}
+                    href={course.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-4 w-full rounded-full bg-[#5d85b4] px-5 py-3 text-white font-bold text-center hover:bg-[#4a6d94] transition-colors"
