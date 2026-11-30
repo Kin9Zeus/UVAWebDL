@@ -31,6 +31,7 @@ export default function ServiciosPage() {
     budget: 150000000,
     timeline: "3-6 meses",
     contactMethod: "email",
+    website: "", // señuelo anti-bots
   });
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -132,6 +133,17 @@ export default function ServiciosPage() {
               <h2 className="text-lg font-semibold text-[var(--foreground)]">Cuéntanos sobre tu proyecto</h2>
             </div>
             <form onSubmit={onSubmit} className="grid gap-4">
+              {/* Señuelo anti-bots: oculto para personas y lectores de pantalla */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                className="absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input label="Nombre completo" value={form.name} onChange={(e)=>setForm({...form, name:e.target.value})} />
                 <Input label="Correo" type="email" value={form.email} onChange={(e)=>setForm({...form, email:e.target.value})} />
@@ -174,7 +186,7 @@ export default function ServiciosPage() {
               <div className="flex">
                 <Button loading={sending} type="submit" className="btn-primary text-white">Enviar solicitud</Button>
               </div>
-              <p className="text-xs text-[var(--neutral-400)]">Protegemos tus datos conforme a la Ley 1581 de 2012 (Colombia).</p>
+              <p className="text-xs text-[var(--neutral-400)]">Protegemos tus datos conforme a la Ley 1581 de 2012 (Colombia). Al enviar la solicitud, tus datos de contacto se comparten cifrados con Meta para medir el rendimiento de nuestras campañas.</p>
             </form>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { dbConnect } from "@/lib/db";
+import { createRateLimiter, clientIp } from "@/lib/rate-limit";
 import Lead from "@/models/Lead";
 import {
   sendServerEvent,
@@ -21,18 +22,22 @@ import {
 const CAPI_REQUIRES_CONSENT = false;
 
 const LeadSchema = z.object({
-  service: z.string().min(2),
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  city: z.string().optional(),
-  message: z.string().optional(),
-  budget: z.number().optional(),
-  timeline: z.string().optional(),
-  contactMethod: z.string().optional(),
-  eventID: z.string().optional(), // Mismo ID que el Pixel del navegador, para deduplicar
+  service: z.string().min(2).max(60),
+  name: z.string().min(2).max(100),
+  email: z.string().email().max(200),
+  phone: z.string().max(30).optional(),
+  city: z.string().max(80).optional(),
+  message: z.string().max(2000).optional(),
+  budget: z.number().min(0).max(10_000_000_000).optional(),
+  timeline: z.string().max(40).optional(),
+  contactMethod: z.string().max(40).optional(),
+  eventID: z.string().max(100).optional(), // Mismo ID que el Pixel del navegador, para deduplicar
   marketingConsent: z.boolean().optional(), // ¿Aceptó el banner de cookies? (no se guarda en Mongo)
+  website: z.string().max(200).optional(), // Señuelo anti-bots: las personas no lo ven ni lo rellenan
 });
+
+/** 5 solicitudes por IP cada 10 minutos (en memoria; ver src/lib/rate-limit.ts). */
+const isRateLimited = createRateLimiter({ limit: 5, windowMs: 10 * 60_000 });
 
 /** Lee una cookie del header `cookie` (p. ej. _fbp / _fbc que pone el Pixel). */
 function readCookie(header: string | null, name: string): string | undefined {
@@ -43,7 +48,13 @@ function readCookie(header: string | null, name: string): string | undefined {
 
 export async function POST(req: Request) {
   try {
-    await dbConnect();
+    if (isRateLimited(clientIp(req.headers))) {
+      return NextResponse.json(
+        { error: "Has enviado varias solicitudes seguidas. Intenta de nuevo en unos minutos." },
+        { status: 429 }
+      );
+    }
+
     const payload = await req.json();
     const parsed = LeadSchema.safeParse(payload);
 
@@ -51,8 +62,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Datos inválidos" }, { status: 400 });
     }
 
-    const { marketingConsent, ...leadData } = parsed.data;
-    const doc = await Lead.create(leadData);
+    // Un bot rellenó el campo señuelo: se responde "ok" sin guardar ni enviar nada.
+    if (parsed.data.website) {
+      return NextResponse.json({ ok: true });
+    }
+
+    await dbConnect(); // después de validar, para no abrir la base con datos inválidos
+
+    const { marketingConsent, website: _website, ...leadData } = parsed.data;
+    void _website;
+    await Lead.create(leadData);
 
     if (!CAPI_REQUIRES_CONSENT || marketingConsent) {
       const nameParts = leadData.name.trim().split(/\s+/);
@@ -85,7 +104,7 @@ export async function POST(req: Request) {
       }).catch((err) => console.error("CAPI Error", err));
     }
 
-    return NextResponse.json({ ok: true, id: doc._id });
+    return NextResponse.json({ ok: true });
   } catch (e) {
     console.error(e);
     return NextResponse.json({ error: "Error en el servidor" }, { status: 500 });
