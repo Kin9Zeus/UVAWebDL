@@ -395,4 +395,88 @@ export const landings: Record<string, LandingData> = {
     ],
     stickyTo: "pricing",
   },
+  "diplomado-redes-ia": {
+    theme: {
+      accent: "#7791ff",
+      dark: "#5a75e6",
+      light: "#a3b1ff",
+      glow2Class: "bg-blue-600/20",
+      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
+      lightAccents: true,
+    },
+    bannerStyle: "flat",
+    h1Class: "text-4xl md:text-6xl lg:text-7xl",
+    h1: (
+      <>
+        CURSO: <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          Instagram + Facebook Ads
+        </span>
+      </>
+    ),
+    hero: (
+      <>
+        Para Arquitectos, Diseñadores y Constructores (DE 0 A 100).<br />
+        Convierte redes sociales en clientes reales y proyectos pagos. Modalidad: En vivo + grabaciones.
+      </>
+    ),
+    proof: {
+      eyebrow: "Prueba Social",
+      heading: (
+        <>
+          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+        </>
+      ),
+      text: 'Mira cómo aplicamos esta metodología en cuentas reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      stats: [
+        { value: "+10k", label: "Seguidores Ganados" },
+        { value: "100%", label: "Estrategia Probada" },
+      ],
+    },
+    video: { poster: "/Humanizar/diplomado_redes_v2.jpeg", src: "/Humanizar/diplomado_redes_v2.mov" },
+    pain: {
+      heading: "¿Te identificas con esto?",
+      cards: [
+        { title: "Pocos Seguidores", desc: "Publicas constantemente pero tu cuenta no crece y nadie interactúa con tu contenido.", icon: "📉" },
+        { title: "Sin Ventas", desc: "Tienes likes pero no clientes. No sabes cómo convertir seguidores en contratos reales.", icon: "🚫" },
+        { title: "Falta de Tiempo", desc: "Te toma horas crear un solo post y no tienes un sistema eficiente de creación de contenido.", icon: "⏳" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Experiencias Reales",
+      heading: (
+        <>
+          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+        </>
+      ),
+      text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
+      images: WHATSAPP_TESTIMONIALS,
+    },
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includesTitle: "BONUS INCLUIDOS:",
+      includes: [
+        "20 horas certificadas",
+        "Material de trabajo listo para aplicar",
+        "Grabaciones de todas las sesiones",
+        "Grupo privado de mentoría",
+        "Estrategias enfocadas en arquitectura y construcción",
+      ],
+      anchor: 280,
+      buttonLabel: "Comprar Ahora",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+    ],
+    stickyTo: "pricing",
+  },
 };

@@ -70,6 +70,8 @@ export type LandingData = {
   pricing: {
     heading: ReactNode;
     text: string;
+    /** Título de la lista; por defecto "¿Qué incluye?". */
+    includesTitle?: string;
     includes: string[];
     anchor: number;
     buttonLabel: string;

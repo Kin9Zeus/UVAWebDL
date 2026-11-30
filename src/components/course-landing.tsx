@@ -302,7 +302,7 @@ export default function CourseLanding({ course, data }: Props) {
             </p>
 
             <div className="space-y-4">
-              <h3 className="font-bold text-white uppercase tracking-wider">¿Qué incluye?</h3>
+              <h3 className="font-bold text-white uppercase tracking-wider">{data.pricing.includesTitle ?? "¿Qué incluye?"}</h3>
               <ul className="space-y-3">
                 {data.pricing.includes.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-gray-300">
