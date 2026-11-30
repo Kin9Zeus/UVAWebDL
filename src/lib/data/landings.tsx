@@ -820,4 +820,89 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "COMPRAR AHORA",
     },
   },
+  "diplomado-gerencia-proyectos": {
+    // Paleta unificada con el resto de landings: antes mezclaba yellow-400/500, punto y ✓ verdes y un botón en otro tono.
+    theme: {
+      accent: "#eab308",
+      dark: "#fde047",
+      light: "#facc15",
+      titleVia: "#fef08a",
+      glow2Class: "bg-purple-900/20",
+      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
+      onAccent: "black",
+    },
+    bannerStyle: "flat",
+    h1: (
+      <>
+        DIPLOMADO EN <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          GERENCIA DE PROYECTOS
+        </span>
+      </>
+    ),
+    hero: (
+      <>
+        Domina la gestión integral de obras, desde la <strong className="text-white bg-yellow-600/20 px-1">PLANIFICACIÓN</strong> estratégica y costos hasta la contratación y cierre financiero.
+      </>
+    ),
+    proof: {
+      eyebrow: "Prueba Social",
+      heading: (
+        <>
+          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+        </>
+      ),
+      text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
+      stats: [
+        { value: "+50", label: "Proyectos Gestionados" },
+        { value: "100%", label: "Metodología Práctica" },
+      ],
+    },
+    video: {
+      poster: "/Gerenciadeproyectos.jpg",
+      src: "/Humanizar/Diplomado_en_Gerencia_de_Proyectos_Costos_y_Presupuestos.MOV",
+    },
+    pain: {
+      heading: "¿Te identificas con esto?",
+      cards: [
+        { title: "Descontrol Financiero", desc: "El presupuesto no alcanza y terminas poniendo dinero de tu bolsillo para terminar la obra.", icon: "💸" },
+        { title: "Retrasos Interminables", desc: "Las obras se alargan indefinidamente y los costos indirectos devoran toda tu utilidad.", icon: "⏳" },
+        { title: "Honorarios Bajos", desc: "No sabes cobrar por tu gestión administrativa y terminas regalando tu trabajo profesional.", icon: "📉" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Experiencias Reales",
+      heading: (
+        <>
+          Nuestros estudiantes <span className="text-[var(--accent-light)]">facturan</span>
+        </>
+      ),
+      text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
+      images: WHATSAPP_TESTIMONIALS,
+    },
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
+    pricing: {
+      heading: (
+        <>
+          INVIERTE EN TU <br /> <span className="text-[var(--accent-light)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
+      includes: [
+        "Acceso de por vida al contenido",
+        "Plantillas de contratos y presupuestos",
+        "Acceso a la comunidad privada UVA",
+        "Soporte directo para dudas",
+        "Certificado de finalización",
+      ],
+      anchor: 250,
+      buttonLabel: "COMPRAR AHORA",
+    },
+    faq: [
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado va desde conceptos básicos hasta avanzados." },
+      { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
+      { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
+      { q: "¿Puedo ver las clases desde el celular?", a: "Sí, nuestra plataforma es 100% responsiva." },
+    ],
+  },
 };
