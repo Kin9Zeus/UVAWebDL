@@ -30,6 +30,11 @@ export default function CourseLanding({ course, data }: Props) {
   const { theme } = data;
   const link = course.whatsappLink;
   const flatBanner = data.bannerStyle === "flat";
+  // Texto sobre el color de acento: blanco, o negro si el acento es muy claro (p. ej. amarillo).
+  const onBlack = theme.onAccent === "black";
+  const onAccent = onBlack ? "text-black" : "text-white";
+  const selectionOn = onBlack ? "selection:text-black" : "selection:text-white";
+  const openOn = onBlack ? "group-open:text-black" : "group-open:text-white";
 
   useEffect(() => {
     const handleScroll = () => setShowSticky(window.scrollY > 600);
@@ -77,7 +82,7 @@ export default function CourseLanding({ course, data }: Props) {
 
   return (
     <div
-      className="min-h-screen bg-[#111] text-white font-sans selection:bg-[var(--accent)] selection:text-white overflow-x-hidden"
+      className={`min-h-screen bg-[#111] text-white font-sans selection:bg-[var(--accent)] ${selectionOn} overflow-x-hidden`}
       style={vars}
     >
       {/* Background Texture */}
@@ -85,7 +90,7 @@ export default function CourseLanding({ course, data }: Props) {
 
       {/* Top Urgent Banner */}
       {flatBanner ? (
-        <div className="bg-[var(--accent)] text-white text-xs md:text-sm font-bold text-center py-2 sticky top-0 z-50 shadow-lg">
+        <div className={`bg-[var(--accent)] ${onAccent} text-xs md:text-sm font-bold text-center py-2 sticky top-0 z-50 shadow-lg`}>
           {data.bannerText ?? STANDARD_BANNER}
         </div>
       ) : (
@@ -116,7 +121,7 @@ export default function CourseLanding({ course, data }: Props) {
           </p>
 
           <div className="pt-8 flex flex-col md:flex-row justify-center items-center gap-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <a href="#pricing" className={`group relative bg-[var(--accent)] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[var(--accent-dark)] transition-all hover:scale-105 ${theme.ctaShadowClass ?? "shadow-[0_0_40px_rgba(var(--accent-rgb),0.5)]"} overflow-hidden`}>
+            <a href="#pricing" className={`group relative bg-[var(--accent)] ${onAccent} text-xl font-black px-10 py-5 rounded-full hover:bg-[var(--accent-dark)] transition-all hover:scale-105 ${theme.ctaShadowClass ?? "shadow-[0_0_40px_rgba(var(--accent-rgb),0.5)]"} overflow-hidden`}>
               <span className="relative z-10 flex items-center gap-2">
                 {data.heroCta ?? "SÍ, QUIERO ACCEDER AHORA"}
                 <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -266,7 +271,7 @@ export default function CourseLanding({ course, data }: Props) {
               <details key={idx} className="group bg-[#222] rounded-xl overflow-hidden border border-[#333] open:border-[var(--accent)]/50 transition-all">
                 <summary className="flex items-center justify-between p-6 cursor-pointer list-none select-none hover:bg-[#2a2a2a] transition-colors">
                   <div className="flex items-center gap-4">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#333] text-[var(--accent-soft)] font-bold group-open:bg-[var(--accent)] group-open:text-white transition-colors">
+                    <span className={`flex items-center justify-center w-10 h-10 rounded-full bg-[#333] text-[var(--accent-soft)] font-bold group-open:bg-[var(--accent)] ${openOn} transition-colors`}>
                       {idx + 1}
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-white">{session.title}</h3>
@@ -286,6 +291,8 @@ export default function CourseLanding({ course, data }: Props) {
           {data.syllabus.after}
         </div>
       </section>
+
+      {data.afterSyllabus}
 
       {/* Pricing / Offer Section */}
       <section id="pricing" className="py-24 px-4 relative overflow-hidden">
@@ -315,7 +322,7 @@ export default function CourseLanding({ course, data }: Props) {
           </div>
 
           <div className="bg-[#1a1a1a] border border-[var(--accent)]/30 rounded-3xl p-8 md:p-12 shadow-2xl relative">
-            <div className="absolute top-0 right-0 bg-[var(--accent)] text-white text-xs font-bold px-4 py-2 rounded-bl-xl rounded-tr-xl">
+            <div className={`absolute top-0 right-0 bg-[var(--accent)] ${onAccent} text-xs font-bold px-4 py-2 rounded-bl-xl rounded-tr-xl`}>
               OFERTA ESPECIAL
             </div>
 
@@ -337,14 +344,14 @@ export default function CourseLanding({ course, data }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleInitiateCheckout}
-                  className="block mt-4 w-full rounded-full bg-[var(--accent)] px-5 py-3 text-white font-bold text-center hover:bg-[var(--accent-dark)] transition-colors"
+                  className={`block mt-4 w-full rounded-full bg-[var(--accent)] px-5 py-3 ${onAccent} font-bold text-center hover:bg-[var(--accent-dark)] transition-colors`}
                 >
                   {data.pricing.buttonLabel}
                 </a>
               ) : (
                 <a
                   href="/contacto"
-                  className="block mt-4 w-full rounded-full bg-[var(--accent)] px-5 py-3 text-white text-center font-bold hover:opacity-90 transition-opacity"
+                  className={`block mt-4 w-full rounded-full bg-[var(--accent)] px-5 py-3 ${onAccent} text-center font-bold hover:opacity-90 transition-opacity`}
                 >
                   Más Información
                 </a>
@@ -368,23 +375,27 @@ export default function CourseLanding({ course, data }: Props) {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 bg-[#111]">
-        <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Preguntas Frecuentes</h2>
-          <div className="space-y-4">
-            {data.faq.map((faq, i) => (
-              <details key={i} className="group border-b border-[#333] pb-4">
-                <summary className="flex justify-between items-center cursor-pointer list-none text-lg font-medium hover:text-[var(--accent-soft)] transition-colors">
-                  {faq.q}
-                  <span className="text-[var(--accent)] text-xl group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="mt-4 text-gray-400 text-sm leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {data.faq && (
+        <>
+          {/* FAQ Section */}
+          <section className="py-20 bg-[#111]">
+            <div className="max-w-3xl mx-auto px-4">
+              <h2 className="text-3xl font-bold text-center mb-12">Preguntas Frecuentes</h2>
+              <div className="space-y-4">
+                {data.faq?.map((faq, i) => (
+                  <details key={i} className="group border-b border-[#333] pb-4">
+                    <summary className="flex justify-between items-center cursor-pointer list-none text-lg font-medium hover:text-[var(--accent-soft)] transition-colors">
+                      {faq.q}
+                      <span className="text-[var(--accent)] text-xl group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p className="mt-4 text-gray-400 text-sm leading-relaxed">{faq.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Sticky Bottom CTA (Mobile/Tablet) */}
       <div className={`fixed bottom-0 left-0 right-0 bg-[#222] border-t border-[var(--accent)]/30 p-4 z-50 transform transition-transform duration-300 md:hidden ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}>
@@ -394,7 +405,7 @@ export default function CourseLanding({ course, data }: Props) {
             <p className="text-lg font-bold text-white">${course.price} USD</p>
           </div>
           {data.stickyTo === "pricing" ? (
-            <a href="#pricing" className="bg-[var(--accent)] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]">
+            <a href="#pricing" className={`bg-[var(--accent)] ${onAccent} font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]`}>
               {data.stickyLabel ?? "Inscribirme"}
             </a>
           ) : (
@@ -403,7 +414,7 @@ export default function CourseLanding({ course, data }: Props) {
               target={link ? "_blank" : "_self"}
               rel={link ? "noopener noreferrer" : ""}
               onClick={link ? handleInitiateCheckout : undefined}
-              className="bg-[var(--accent)] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]"
+              className={`bg-[var(--accent)] ${onAccent} font-bold px-6 py-3 rounded-full text-sm hover:bg-[var(--accent-dark)]`}
             >
               {data.stickyLabel ?? "Inscribirme"}
             </a>

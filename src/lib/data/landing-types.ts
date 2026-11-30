@@ -28,6 +28,8 @@ export type LandingData = {
     badgeText?: string;
     /** Clases del recuadro "Ahorras…"; por defecto verde. */
     savingsClass?: string;
+    /** Color del texto sobre el acento (botones, banner plano, etiqueta); por defecto blanco. */
+    onAccent?: "black";
     /** Sombra del botón principal del hero si no es el color de acento al 50%. */
     ctaShadowClass?: string;
   };
@@ -81,7 +83,11 @@ export type LandingData = {
     buttonLabel: string;
   };
 
-  faq: { q: string; a: string }[];
+  /** Sin FAQ si se omite. */
+  faq?: { q: string; a: string }[];
+
+  /** Sección completa entre el temario y el precio (p. ej. instructores). */
+  afterSyllabus?: ReactNode;
 
   /** Texto del botón del CTA fijo móvil; por defecto "Inscribirme". */
   stickyLabel?: string;

@@ -735,4 +735,89 @@ export const landings: Record<string, LandingData> = {
     ],
     stickyLabel: "COMPRAR AHORA",
   },
+  "render-visualizacion-ia": {
+    theme: {
+      accent: "#efff00",
+      dark: "#d4e600",
+      light: "#ffff80",
+      badgeText: "#efff00",
+      glow2Class: "bg-purple-900/20",
+      onAccent: "black",
+    },
+    bannerStyle: "flat",
+    badge: "Curso en Vivo",
+    h1: (
+      <>
+        RENDER Y <br className="hidden md:block" />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
+          VISUALIZACIÓN CON IA
+        </span>
+      </>
+    ),
+    hero: "Aprende a crear renders hiperrealistas, videos y recorridos virtuales en minutos a partir de imágenes básicas, bocetos o fotografías crudas.",
+    proof: {
+      eyebrow: "Innovación",
+      heading: (
+        <>
+          El futuro de la <span className="text-white border-b-4 border-[var(--accent)]">Arquitectura</span> es hoy
+        </>
+      ),
+      body: (
+        <p className="text-gray-400 text-lg whitespace-pre-line">
+          Gemini con Nano banana + Veo, OpenAI con Chat GPT + Sora, y hasta Kling, todo de 0 a 100. Entrena tu IA favorita con algoritmos y aplica IA al flujo real de arquitectura para optimizar tu tiempo y resultados. Deja de copiar y pegar prompts que no se adaptan a lo que buscas.
+        </p>
+      ),
+      stats: [
+        { value: "10h", label: "Duración (5 sesiones)" },
+        { value: "En Vivo", label: "Modalidad por Zoom" },
+      ],
+    },
+    video: { poster: "/Humanizar/portada_video_render_ia.jpeg", src: "/Humanizar/video_render_ia_v2.mov" },
+    pain: {
+      heading: "¿Qué vas a lograr?",
+      cards: [
+        { title: "Velocidad Extrema", desc: "Crea renders y recorridos en minutos, no en días. Optimiza tu flujo de trabajo.", icon: "⚡" },
+        { title: "Hiperrealismo", desc: "Obtén resultados de calidad fotográfica a partir de bocetos simples o fotos crudas.", icon: "📸" },
+        { title: "Innovación Total", desc: "Domina herramientas de vanguardia y destaca en el mercado arquitectónico.", icon: "🚀" },
+      ],
+    },
+    syllabus: { eyebrow: "TEMARIO DEL CURSO", title: "Lo que vas a aprender" },
+    afterSyllabus: (
+      <section className="py-20 bg-[#161616]">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12">Quiénes imparten</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-[#222] p-6 rounded-xl border border-[#333] text-center">
+              <h3 className="text-xl font-bold text-white">Sebastián Arias</h3>
+              <p className="text-[var(--accent)] text-sm font-bold mb-4">Arquitecto – CEO UVA</p>
+              <p className="text-gray-400">IA aplicada a arquitectura real.</p>
+            </div>
+            <div className="bg-[#222] p-6 rounded-xl border border-[#333] text-center">
+              <h3 className="text-xl font-bold text-white">Aleck Martínez</h3>
+              <p className="text-[var(--accent)] text-sm font-bold mb-4">Ingeniero de Software – Especialista en IA</p>
+              <p className="text-gray-400">Modelos generativos y entrenamiento de algoritmos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    ),
+    pricing: {
+      heading: (
+        <>
+          TRANSFORMA TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
+        </>
+      ),
+      text: "Únete a la revolución de la IA en arquitectura y lleva tus proyectos al siguiente nivel.",
+      includesTitle: "Bonos Incluidos:",
+      includes: [
+        "AI-ARCH TOOLKIT: Guía con flujos de trabajo paso a paso",
+        "Prompt Library Arquitectónica: Diccionario optimizado",
+        "Checklist profesional para validar renders",
+        "Guía de herramientas IA y configuración",
+        "Micro-portafolio final: Proyecto propio transformado",
+      ],
+      anchor: 500,
+      buttonLabel: "COMPRAR AHORA",
+    },
+  },
 };
