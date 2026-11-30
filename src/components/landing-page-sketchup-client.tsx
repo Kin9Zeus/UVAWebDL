@@ -267,7 +267,7 @@ export default function LandingPageSketchupClient({ course }: Props) {
             {[
               { q: "¿Necesito conocimientos previos?", a: "No, el curso comienza desde los fundamentos básicos de SketchUp y modelado 3D." },
               { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
-              { q: "¿El pago es seguro?", a: "Sí, utilizamos plataformas de pago seguras y encriptadas." },
+              { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
               { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses por si no puedes asistir en vivo o deseas repasar." }
             ].map((faq, i) => (
               <details key={i} className="group border-b border-[#333] pb-4">

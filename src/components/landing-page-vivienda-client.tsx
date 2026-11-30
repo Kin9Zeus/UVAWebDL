@@ -333,7 +333,7 @@ export default function LandingPageViviendaClient({ course }: Props) {
               { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
               { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
               { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
-              { q: "¿El pago es seguro?", a: "Sí, utilizamos MercadoPago, la plataforma más segura de Latinoamérica." }
+              { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." }
             ].map((faq, i) => (
               <details key={i} className="group border-b border-[#333] pb-4">
                 <summary className="flex justify-between items-center cursor-pointer list-none text-lg font-medium hover:text-[#f3c609] transition-colors">
