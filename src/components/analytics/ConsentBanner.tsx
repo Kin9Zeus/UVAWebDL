@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Button from '@/components/ui/button';
+import { setConsent } from '@/lib/analytics/consent';
 
 export default function ConsentBanner() {
   const [isVisible, setIsVisible] = useState(false);
@@ -24,9 +25,9 @@ export default function ConsentBanner() {
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem('cookie_consent', 'granted');
+    setConsent('granted'); // activa el Pixel de Meta sin recargar
     setIsVisible(false);
-    
+
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('consent', 'update', {
         'ad_storage': 'granted',
@@ -40,9 +41,8 @@ export default function ConsentBanner() {
   };
 
   const handleReject = () => {
-    localStorage.setItem('cookie_consent', 'denied');
+    setConsent('denied'); // Google ya parte de "denied"; el Pixel de Meta no se carga
     setIsVisible(false);
-     // No update needed as default is denied, or explicitly set denied
   };
 
   if (!isVisible) return null;
