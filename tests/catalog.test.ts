@@ -67,3 +67,14 @@ describe("prompt del chat", () => {
     expect(prompt).not.toContain("4pjm79");
   });
 });
+
+describe("páginas legales", () => {
+  it("existen /privacidad y /terminos y están en el sitemap", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    const urls = sitemap().map((e) => e.url);
+    for (const route of ["privacidad", "terminos"]) {
+      expect(hasRoute(route), route).toBe(true);
+      expect(urls.some((u) => u.endsWith(`/${route}`)), `sitemap: ${route}`).toBe(true);
+    }
+  });
+});

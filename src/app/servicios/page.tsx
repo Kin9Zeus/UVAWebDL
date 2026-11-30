@@ -186,7 +186,7 @@ export default function ServiciosPage() {
               <div className="flex">
                 <Button loading={sending} type="submit" className="btn-primary text-white">Enviar solicitud</Button>
               </div>
-              <p className="text-xs text-[var(--neutral-400)]">Protegemos tus datos conforme a la Ley 1581 de 2012 (Colombia). Al enviar la solicitud, tus datos de contacto se comparten cifrados con Meta para medir el rendimiento de nuestras campañas.</p>
+              <p className="text-xs text-[var(--neutral-400)]">Protegemos tus datos conforme a la Ley 1581 de 2012 (Colombia). Al enviar la solicitud, tus datos de contacto se comparten cifrados con Meta para medir el rendimiento de nuestras campañas. Consulta nuestra <a href="/privacidad" className="underline">política de privacidad</a>.</p>
             </form>
           </div>
         </div>

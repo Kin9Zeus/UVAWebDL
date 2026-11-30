@@ -151,6 +151,13 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-6 flex flex-col items-center justify-center gap-4 text-xs text-white/30 pb-6 md:pb-0 text-center">
           <p>© {new Date().getFullYear()} UVA — Unidad Vectorial de Arquitectura. Todos los derechos reservados.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacidad" className="underline underline-offset-2 hover:text-white/60 transition-colors">
+              Política de privacidad
+            </Link>
+            <Link href="/terminos" className="underline underline-offset-2 hover:text-white/60 transition-colors">
+              Términos de uso
+            </Link>
           <button
             type="button"
             onClick={resetConsent}
@@ -158,6 +165,7 @@ export default function Footer() {
           >
             Gestionar cookies
           </button>
+          </div>
           <p className="flex items-center justify-center gap-1.5">
             Developed by{" "}
             <a
