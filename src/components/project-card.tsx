@@ -90,11 +90,13 @@ function Lightbox({
       </button>
 
       {/* Image */}
-      <div className="relative z-10 max-w-[90vw] max-h-[80vh] animate-scale-in flex items-center justify-center">
-        <img
+      <div className="relative z-10 w-[90vw] h-[80vh] animate-scale-in">
+        <Image
           src={images[current]}
           alt={`${projectName} — imagen ${current + 1}`}
-          className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+          fill
+          sizes="90vw"
+          className="object-contain rounded-lg"
           draggable={false}
         />
       </div>
@@ -114,14 +116,14 @@ function Lightbox({
           <button
             key={src}
             onClick={() => setCurrent(i)}
-            className={`shrink-0 w-10 h-10 rounded-md overflow-hidden border-2 transition-all duration-300 ${
+            className={`relative shrink-0 w-10 h-10 rounded-md overflow-hidden border-2 transition-all duration-300 ${
               i === current
                 ? "border-[var(--color-accent)] opacity-100 scale-110"
                 : "border-transparent opacity-50 hover:opacity-80"
             }`}
             aria-label={`Ver imagen ${i + 1}`}
           >
-            <img src={src} alt="" className="w-full h-full object-cover" />
+            <Image src={src} alt="" fill sizes="40px" className="object-cover" />
           </button>
         ))}
       </div>
@@ -278,8 +280,8 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
               >
                 <div className="flex -space-x-2">
                   {galleryImages.slice(INITIAL_GALLERY_COUNT, INITIAL_GALLERY_COUNT + 3).map((src) => (
-                    <div key={src} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[var(--surface-warm)]">
-                      <img src={src} alt="" className="w-full h-full object-cover" />
+                    <div key={src} className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-[var(--surface-warm)]">
+                      <Image src={src} alt="" fill sizes="32px" className="object-cover" />
                     </div>
                   ))}
                 </div>
