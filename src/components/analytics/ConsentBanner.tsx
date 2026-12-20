@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import Button from '@/components/ui/button';
 import { getConsent, setConsent, subscribeConsent } from '@/lib/analytics/consent';
 
@@ -24,7 +25,8 @@ export default function ConsentBanner() {
       <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row">
         <div className="text-sm text-gray-600">
           <p>
-            Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias mediante el análisis de sus hábitos de navegación.
+            Utilizamos cookies propias y de terceros para mejorar nuestros servicios y mostrarle publicidad relacionada con sus preferencias mediante el análisis de sus hábitos de navegación.{' '}
+            <Link href="/privacidad" className="underline">Más información</Link>.
           </p>
         </div>
         <div className="flex gap-4">
