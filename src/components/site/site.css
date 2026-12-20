@@ -207,7 +207,7 @@
   min-width: 0;
 }
 .st-foot__tx {
-  margin-top: 1.4rem;
+  margin-top: 1.8rem;
   max-width: 34ch;
   opacity: 0.72;
 }
@@ -1529,12 +1529,6 @@
 }
 .st-ep:hover .st-ep__go {
   transform: rotate(-35deg) scale(1.1);
-}
-.st-yt__lab {
-  margin: 1.6rem 0 1rem;
-  font-weight: 700;
-  font-size: 0.95rem;
-  opacity: 0.75;
 }
 .st-yt__grid {
   display: grid;

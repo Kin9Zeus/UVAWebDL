@@ -26,7 +26,7 @@ export default async function YouTubeLatest({ handle = (process.env["YOUTUBE_CHA
 
   return (
     <div className="st-yt">
-      <p className="st-yt__lab">Últimos videos de YouTube</p>
+      <p className="ac-sr">Últimos videos de YouTube</p>
       <div className="st-yt__grid">
         {toRender.map((v) => (
           <div key={v.id} className="st-yt__v">

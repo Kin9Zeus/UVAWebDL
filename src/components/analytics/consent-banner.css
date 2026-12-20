@@ -77,6 +77,13 @@
   outline: 3px solid #0b0b0c;
   outline-offset: 3px;
 }
+@media (max-width: 360px) {
+  .uva-consent__tx {
+    padding-right: 3.4rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
 @media (max-width: 480px) {
   .uva-consent__btns button {
     flex: 1;
