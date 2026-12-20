@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { displayFont } from "@/components/academy/font";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 
@@ -27,5 +26,5 @@ export default function ComunidadLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className={displayFont.variable}>{children}</div>;
+  return <>{children}</>;
 }

@@ -539,7 +539,7 @@ export function Section({
   className = "",
   aurora = false,
 }: {
-  tone?: "ink" | "ink2" | "paper" | "accent";
+  tone?: "ink" | "ink2" | "paper" | "accent" | "cream" | "white" | "green" | "cobalt" | "tomato";
   id?: string;
   children: ReactNode;
   className?: string;

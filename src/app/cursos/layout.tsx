@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import { courses } from "@/lib/data/courses";
-import { displayFont } from "@/components/academy/font";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 
@@ -41,9 +40,9 @@ export default function CursosLayout({
   };
 
   return (
-    <div className={displayFont.variable}>
+    <>
       <JsonLd data={courseItemList} />
       {children}
-    </div>
+    </>
   );
 }
