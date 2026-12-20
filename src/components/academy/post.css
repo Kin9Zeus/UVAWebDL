@@ -1,0 +1,265 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   UVA · estilo "cartel" (capa sobre academy.css)
+   Lo que se aprendió de los carteles de referencia, convertido en reglas:
+   · titulares en cajas planas, de esquina casi recta, una por línea, con trazo rojo fino;
+     las líneas se solapan un poco, se escalonan a izquierda y derecha y los conectores
+     ("de", "en") van en una caja más pequeña que cuelga del extremo de la línea anterior;
+   · variantes de caja: crema con texto negro, rosada con texto rojo, amarilla con texto magenta;
+   · campos de color plano y saturado (cobalto, tomate, verde) alternados con crema y negro;
+   · trazos a mano en rojo sobre fondo blanco, recortes tipo pegatina y rótulos en caja.
+   Todo vive bajo `.ac`; se carga después de academy.css, así que solo redefine lo necesario.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.ac {
+  --cream: #fdf0d2;
+  --cream-2: #fff8e8;
+  --blush: #ffd9d0;
+  --sun: #fff200;
+  --red: #e5382b;
+  --red-ink: #cf2a1c;
+  --magenta: #c20f6c;
+  --green: #1d6b3a;
+  --green-2: #46b04a;
+  --tomato-bg: #d52c1c;
+  --font-d: var(--font-display), "Inter Tight", var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ─────────── Titulares: cajas planas, solapadas y escalonadas ─────────── */
+.ac .ac-hl {
+  word-spacing: 0.05em;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  gap: 0;
+}
+.ac .ac-hl > span + span {
+  margin-top: -0.05em;
+}
+.ac .ac-hl > span:nth-child(odd) .ac-line {
+  --rot: -0.45deg;
+}
+.ac .ac-hl > span:nth-child(even) .ac-line {
+  --rot: 0.4deg;
+  --ox: clamp(0px, 4.6vw, 4rem);
+}
+.ac .ac-hl--c > span .ac-line {
+  --ox: 0px;
+}
+.ac-line__bg {
+  background: var(--cream);
+  border-radius: 0.07em;
+  box-shadow: inset 0 0 0 0.05em var(--red);
+}
+.ac-line__tx {
+  padding: 0.035em 0.17em 0.1em;
+}
+
+/* La caja que se invierte (papel y acento) pierde el trazo rojo */
+.ac-sec--paper .ac-line:not(.ac-line--hot) .ac-line__bg,
+.ac-sec--accent .ac-line:not(.ac-line--hot) .ac-line__bg,
+.ac-line--hot .ac-line__bg,
+.ac-line--ink .ac-line__bg {
+  box-shadow: none;
+}
+
+/* En fondos claros la caja es blanca (sigue destacando con su trazo) */
+.ac-sec--cream .ac-line__bg,
+.ac-sec--white .ac-line__bg {
+  background: #fff;
+}
+.ac-sec--cream .ac-line--hot .ac-line__bg,
+.ac-sec--white .ac-line--hot .ac-line__bg {
+  background: var(--accent);
+}
+.ac-sec--cream .ac-line--ink .ac-line__bg,
+.ac-sec--white .ac-line--ink .ac-line__bg {
+  background: var(--ink);
+}
+
+/* Variantes de color */
+.ac-line--red .ac-line__tx {
+  color: var(--red-ink);
+}
+.ac-line--blush .ac-line__bg {
+  background: var(--blush);
+}
+.ac-line--blush .ac-line__tx {
+  color: var(--red-ink);
+}
+.ac-line--sun .ac-line__bg {
+  background: var(--sun);
+  box-shadow: none;
+}
+.ac-line--sun .ac-line__tx {
+  color: var(--magenta);
+}
+.ac-line--green .ac-line__bg {
+  background: var(--green-2);
+  box-shadow: none;
+}
+.ac-line--green .ac-line__tx {
+  color: var(--ink);
+}
+
+/* Conector pequeño que cuelga del extremo de la línea anterior */
+.ac .ac-hl--hang {
+  width: fit-content;
+  max-width: 100%;
+}
+.ac .ac-hl--hang.ac-hl--c {
+  margin-inline: auto;
+}
+.ac .ac-hl > .ac-hl__s {
+  align-self: flex-end;
+  margin-top: -0.1em;
+}
+.ac .ac-hl__s .ac-line {
+  --ox: 0px;
+  --rot: 1deg;
+}
+.ac .ac-line--s {
+  font-size: 0.6em;
+}
+
+/* Tamaños nuevos */
+.ac .ac-hl--xxl {
+  font-size: clamp(2.6rem, 0.5rem + 5.4vw, 6.6rem);
+}
+.ac .ac-hl--sm {
+  font-size: clamp(1.3rem, 0.95rem + 1.5vw, 2.1rem);
+}
+
+/* ─────────── Campos de color plano ─────────── */
+.ac-sec--cream {
+  background: var(--cream);
+  color: var(--ink);
+  color-scheme: light;
+}
+.ac-sec--white {
+  background: #fff;
+  color: var(--ink);
+  color-scheme: light;
+}
+.ac-sec--green {
+  background: var(--green);
+  color: #fff;
+}
+.ac-sec--cobalt {
+  background: var(--cobalt);
+  color: #fff;
+}
+.ac-sec--tomato {
+  background: var(--tomato-bg);
+  color: #fff;
+}
+
+/* Botones sobre fondos claros */
+.ac-btn--cream {
+  --bg: var(--cream);
+  --fg: var(--ink);
+}
+.ac-btn--red {
+  --bg: var(--tomato-bg);
+  --fg: #fff;
+}
+.ac-sec--cream .ac-btn:not(.ac-btn--ghost):not(.ac-btn--ink):not(.ac-btn--red),
+.ac-sec--white .ac-btn:not(.ac-btn--ghost):not(.ac-btn--ink):not(.ac-btn--red) {
+  box-shadow: 0 0.38rem 0 var(--ink);
+}
+
+/* ─────────── Trazo a mano en rojo (se dibuja al entrar en pantalla) ─────────── */
+.st-lasso {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
+}
+.st-lasso svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.st-lasso path {
+  fill: none;
+  stroke: var(--lasso, var(--red));
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.st-lasso[data-r="arm"] path {
+  stroke-dashoffset: 1;
+}
+.st-lasso[data-r="in"] path {
+  transition: stroke-dashoffset 1.3s var(--ease) 0.35s;
+}
+
+/* ─────────── Recorte tipo pegatina + rótulo en caja ─────────── */
+.st-stk {
+  position: relative;
+  transform: rotate(var(--r, -2deg));
+}
+.st-sticker {
+  position: relative;
+  overflow: hidden;
+  border: clamp(0.3rem, 0.6vw, 0.5rem) solid #fff;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0.55rem 0.55rem 0 var(--accent), 0 1.6rem 3rem rgba(0, 0, 0, 0.3);
+}
+.st-sticker img {
+  object-fit: cover;
+}
+.st-tag {
+  position: absolute;
+  z-index: 3;
+  display: inline-block;
+  padding: 0.2rem 0.65rem 0.3rem;
+  border-radius: 0.2rem;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--red);
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.15rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transform: rotate(var(--tr, 3deg));
+}
+.st-tag--sun {
+  background: var(--sun);
+  color: var(--magenta);
+  box-shadow: none;
+}
+
+/* ─────────── Detalles del hub con la barra nueva ─────────── */
+.ac .ach-bar {
+  top: var(--bar-h);
+}
+
+/* Inter Tight junta mucho las palabras con tracking negativo: se compensa con un poco de espacio */
+.ac h1,
+.ac h2,
+.ac h3,
+.ac h4,
+.ac-btn,
+.ac-pill,
+.ac-sw__c,
+.ac-stk b,
+.st-tag,
+.st-tile__tag,
+.st-sub,
+.st-svc__n,
+.st-ep__t {
+  word-spacing: 0.07em;
+}
+.ac h3 {
+  letter-spacing: -0.025em;
+}
+
+/* Contraste: sobre los campos de color saturado el texto secundario va a opacidad plena */
+.ach-card__desc,
+.ach-card__price small {
+  opacity: 1;
+}

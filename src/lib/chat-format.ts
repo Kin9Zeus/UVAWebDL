@@ -9,7 +9,7 @@ function escapeHtml(text: string): string {
 }
 
 export function formatText(text: string): string {
-  const linkStyle = 'color:var(--color-secondary);text-decoration:underline;word-break:break-all;';
+  const linkStyle = 'color:#2b3bff;text-decoration:underline;word-break:break-all;';
   return escapeHtml(text)
     // 1. Convert markdown links [text](url) → clickable anchor
     .replace(

@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import "./academy.css";
+import "./post.css";
 import {
   addCursor,
   addMagnet,
@@ -267,7 +268,12 @@ export function Reveal({
 
 /* ───────────────────────── Titular con etiquetas de marcador ───────────────────────── */
 
-export type HeadlineLine = string | { t: string; k?: "hot" | "white" | "ink" };
+/**
+ * Una línea del titular. `k` elige el color de la caja (por defecto crema con trazo rojo, como en
+ * los carteles de referencia) y `s` la hace pequeña: sirve para conectores ("de", "en") que
+ * cuelgan del extremo de la línea anterior.
+ */
+export type HeadlineLine = string | { t: string; k?: "hot" | "white" | "ink" | "red" | "blush" | "sun" | "green"; s?: boolean };
 
 export function Headline({
   lines,
@@ -280,19 +286,21 @@ export function Headline({
   as?: "h1" | "h2" | "h3";
   align?: "left" | "center";
   className?: string;
-  size?: "xl" | "lg" | "md";
+  size?: "xxl" | "xl" | "lg" | "md" | "sm";
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useReveal(ref);
   const Tag = as;
+  const hang = lines.some((ln) => typeof ln !== "string" && ln.s);
   return (
-    <Tag ref={ref} className={`ac-hl ac-hl--${size} ${align === "center" ? "ac-hl--c" : ""} ${className}`}>
+    <Tag ref={ref} className={`ac-hl ac-hl--${size} ${align === "center" ? "ac-hl--c" : ""}${hang ? " ac-hl--hang" : ""} ${className}`}>
       {lines.map((ln, i) => {
       const t = typeof ln === "string" ? ln : ln.t;
       const k = typeof ln === "string" ? undefined : ln.k;
+      const small = typeof ln === "string" ? false : !!ln.s;
       return (
-        <span key={i}>
-          <span className={`ac-line ${k ? `ac-line--${k}` : ""}`} style={{ "--i": i } as CSSVars}>
+        <span key={i} className={small ? "ac-hl__s" : undefined}>
+          <span className={`ac-line ${k ? `ac-line--${k}` : ""}${small ? " ac-line--s" : ""}`} style={{ "--i": i } as CSSVars}>
             <span className="ac-line__in ac-loop">
               <span className="ac-line__bg" aria-hidden="true" />
               <span className="ac-line__tx">{t}</span>

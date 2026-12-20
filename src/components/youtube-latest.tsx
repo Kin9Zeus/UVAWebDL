@@ -25,16 +25,17 @@ export default async function YouTubeLatest({ handle = (process.env["YOUTUBE_CHA
   const toRender = videos.length > 0 ? videos.slice(0, max) : FALLBACK_VIDEOS.slice(0, max);
 
   return (
-    <div>
-      <p className="text-sm text-neutral-500 mb-3">Últimos videos de YouTube</p>
-      <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
+    <div className="st-yt">
+      <p className="ac-sr">Últimos videos de YouTube</p>
+      <div className="st-yt__grid">
         {toRender.map((v) => (
-          <div key={v.id} className="group h-full rounded-xl overflow-hidden border border-neutral-200 bg-white">
+          <div key={v.id} className="st-yt__v">
             <iframe
-              className="aspect-video w-full transition-transform duration-300 group-hover:scale-[1.02]"
               src={`https://www.youtube.com/embed/${v.id}`}
               title={v.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
             />
           </div>
         ))}

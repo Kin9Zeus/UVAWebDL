@@ -1,13 +1,14 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 
 /**
- * Tipografía de display de la Academia (titulares, precios, etiquetas).
- * Se carga solo en las rutas de Academia (layouts de /cursos y /comunidad) y se
- * autoaloja con next/font, así que la CSP `font-src 'self'` la admite.
+ * Tipografía de display de todo el sitio (titulares, precios, etiquetas): una neo-grotesca
+ * apretada de peso alto, como la de los carteles de referencia. Se autoaloja con next/font,
+ * así que la CSP `font-src 'self'` la admite, y su variable `--font-display` se declara en el
+ * <body> del layout raíz para que llegue a todas las rutas.
  */
-export const displayFont = Plus_Jakarta_Sans({
+export const displayFont = Inter_Tight({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
