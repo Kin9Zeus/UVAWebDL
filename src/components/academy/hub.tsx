@@ -7,8 +7,9 @@ import type { Course } from "@/lib/data/courses";
 import { ACADEMIA_FAQ } from "@/lib/data/academia-faq";
 import { WHATSAPP_GENERAL } from "@/lib/contact";
 import { useAnalytics } from "@/hooks/use-analytics";
-import { AcademyShell, Aurora, CountUp, Headline, Magnetic, Marquee, MotionToggle, Reveal, SpinBadge, Squiggle } from "./kit";
+import { Aurora, CountUp, Headline, Magnetic, Marquee, Reveal, SpinBadge, Squiggle } from "./kit";
 import { Accordion, ArrowRight, Section } from "./landing-kit";
+import SiteShell from "@/components/site/shell";
 
 type CSSVars = CSSProperties & Record<`--${string}`, string | number | undefined>;
 
@@ -27,6 +28,16 @@ const GROUPS: Group[] = [
   { id: "libros", label: "Libros", one: "Libro", blurb: "Guías digitales para vender mejor tu arquitectura.", c: "#ff3da5", on: "#0b0b0c" },
   { id: "asesorias", label: "Asesorías", one: "Asesoría", blurb: "Sesiones 1 a 1 sobre tu proyecto o tu empresa.", c: "#c6ff3d", on: "#0b0b0c" },
   { id: "comunidad", label: "Comunidad", one: "Comunidad", blurb: "Una red de arquitectos en Discord.", c: "#14d1ff", on: "#0b0b0c" },
+];
+
+/** Los diplomados rotan de color como las piezas de un feed (el resto de grupos conserva el suyo). */
+const FEED_COLORS: { c: string; on: string }[] = [
+  { c: "#2b3bff", on: "#ffffff" },
+  { c: "#d52c1c", on: "#ffffff" },
+  { c: "#1d6b3a", on: "#ffffff" },
+  { c: "#ff3da5", on: "#0b0b0c" },
+  { c: "#14d1ff", on: "#0b0b0c" },
+  { c: "#c6ff3d", on: "#0b0b0c" },
 ];
 
 function groupOf(c: Course): Group {
@@ -99,7 +110,7 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
   const cta = (label: string) => trackEvent("Click", { category: "Academia CTA", label });
 
   return (
-    <AcademyShell>
+    <SiteShell>
       {/* Hero */}
       <section className="ac-sec ach-hero">
         <Aurora />
@@ -122,7 +133,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
                     <ArrowRight />
                   </a>
                 </Magnetic>
-                <MotionToggle />
               </div>
             </div>
             <div className="ach-stats">
@@ -203,7 +213,7 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
                     <Reveal key={c.id} v="up" d={(i % 4) * 80}>
                       <article
                         className={`ach-card ${touched ? "ach-card--pop" : ""}`}
-                        style={{ "--c": g.c, "--on-c": g.on, "--i": i % 6 } as CSSVars}
+                        style={{ "--c": g.id === "diplomados" ? FEED_COLORS[i % FEED_COLORS.length].c : g.c, "--on-c": g.id === "diplomados" ? FEED_COLORS[i % FEED_COLORS.length].on : g.on, "--i": i % 6 } as CSSVars}
                       >
                         <div className="ach-card__img">
                           <Image src={c.cover} alt={c.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1040px) 50vw, 25vw" />
@@ -284,6 +294,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
         <Headline lines={["Preguntas frecuentes"]} size="lg" />
         <Accordion items={ACADEMIA_FAQ.map((f) => ({ t: f.q, text: f.a }))} />
       </Section>
-    </AcademyShell>
+    </SiteShell>
   );
 }
