@@ -117,7 +117,7 @@ export default function LandingPageAsesoriaClient({ course }: Props) {
             </div>
             <Reveal v="scale" d={120}>
               <PhonePlayer
-                video={{ poster: "/Humanizar/asesoria_1a1.jpeg", src: "/Humanizar/asesoria_1a1.mov" }}
+                video={{ poster: "/Humanizar/asesoria_1a1.jpeg", src: "/Humanizar/asesoria_1a1.mp4" }}
                 alt={course.title}
                 onPlay={onVideoPlay}
                 spinText="MIRA EL AVANCE • MIRA EL AVANCE • "

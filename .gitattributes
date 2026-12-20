@@ -1,2 +1,4 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-*.MP4 filter=lfs diff=lfs merge=lfs -text
+# Los videos se versionan como archivos normales: Railway no descarga objetos LFS
+# y el sitio serviria el puntero de texto en vez del video.
+*.mp4 binary
+*.MP4 binary

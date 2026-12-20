@@ -103,7 +103,7 @@ export default function LandingPageComunidadClient() {
             </div>
             <Reveal v="scale" d={120}>
               <PhonePlayer
-                video={{ poster: "/Humanizar/UVADiscordImg.jpeg", src: "/Humanizar/UVADiscordVideo.mov" }}
+                video={{ poster: "/Humanizar/UVADiscordImg.jpeg", src: "/Humanizar/UVADiscordVideo.mp4" }}
                 alt={course.title}
                 onPlay={onVideoPlay}
                 spinText="MIRA EL AVANCE • MIRA EL AVANCE • "
@@ -139,8 +139,7 @@ export default function LandingPageComunidadClient() {
                     label="Demostración: generación inteligente de un render"
                     onPlay={onVideoPlay}
                     sources={[
-                      { src: "/Humanizar/casa_explotando_render.mov", type: "video/quicktime" },
-                      { src: "/Humanizar/casa_explotando_render.mov", type: "video/mp4" },
+                      { src: "/Humanizar/casa_explotando_render.mp4", type: "video/mp4" },
                     ]}
                   />
                 </div>
@@ -157,8 +156,7 @@ export default function LandingPageComunidadClient() {
                     label="Demostración: animación dinámica de un interior"
                     onPlay={onVideoPlay}
                     sources={[
-                      { src: "/Humanizar/bouncy_scale_animation_living_room.mov", type: "video/quicktime" },
-                      { src: "/Humanizar/bouncy_scale_animation_living_room.mov", type: "video/mp4" },
+                      { src: "/Humanizar/bouncy_scale_animation_living_room.mp4", type: "video/mp4" },
                     ]}
                   />
                 </div>

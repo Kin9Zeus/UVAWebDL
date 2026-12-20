@@ -42,7 +42,7 @@ export const landings: Record<string, LandingData> = {
         { value: "100%", label: "Práctico y Profesional" },
       ],
     },
-    video: { poster: "/Humanizar/Revit_Arquitectura.jpeg", src: "/Humanizar/Revit_Arquitectura_Video.MOV" },
+    video: { poster: "/Humanizar/Revit_Arquitectura.jpeg", src: "/Humanizar/Revit_Arquitectura_Video.mp4" },
     pain: {
       heading: "¿Qué vas a lograr?",
       cards: [
@@ -100,7 +100,7 @@ export const landings: Record<string, LandingData> = {
         { value: "Grabado", label: "Por 3 meses", valueClass: "text-xl" },
       ],
     },
-    video: { poster: "/Humanizar/portada_para_video_curso_sketchup.jpeg", src: "/Humanizar/video_sketchup_curso.MOV" },
+    video: { poster: "/Humanizar/portada_para_video_curso_sketchup.jpeg", src: "/Humanizar/video_sketchup_curso.mp4" },
     pain: {
       heading: "¿Qué vas a lograr?",
       cards: [
@@ -160,7 +160,7 @@ export const landings: Record<string, LandingData> = {
     },
     video: {
       poster: "/Humanizar/portada_para_diplomado_diseño_y_habilitacion_de_clinicas_odontologicas_en_academia.jpeg",
-      src: "/Humanizar/video_diseño_odontologico.mov",
+      src: "/Humanizar/video_diseño_odontologico.mp4",
     },
     pain: {
       heading: "¿Qué vas a lograr?",
@@ -280,7 +280,7 @@ export const landings: Record<string, LandingData> = {
         { value: "100%", label: "Metodología Práctica" },
       ],
     },
-    video: { poster: "/Humanizar/abriendo_oficina.jpeg", src: "/Humanizar/abriendo_oficina.mov" },
+    video: { poster: "/Humanizar/abriendo_oficina.jpeg", src: "/Humanizar/abriendo_oficina.mp4" },
     pain: {
       heading: "¿Te identificas con esto?",
       cards: [
@@ -347,7 +347,7 @@ export const landings: Record<string, LandingData> = {
         { value: "100%", label: "Estrategia Probada" },
       ],
     },
-    video: { poster: "/Humanizar/diplomado_redes_v2.jpeg", src: "/Humanizar/diplomado_redes_v2.mov" },
+    video: { poster: "/Humanizar/diplomado_redes_v2.jpeg", src: "/Humanizar/diplomado_redes_v2.mp4" },
     pain: {
       heading: "¿Te identificas con esto?",
       cards: [
@@ -415,7 +415,7 @@ export const landings: Record<string, LandingData> = {
         { value: "6 meses", label: "Grupo de mentorías" },
       ],
     },
-    video: { poster: "/Humanizar/diplomado_vivienda.jpeg", src: "/Humanizar/diplomado_vivienda.mov" },
+    video: { poster: "/Humanizar/diplomado_vivienda.jpeg", src: "/Humanizar/diplomado_vivienda.mp4" },
     pain: {
       heading: "¿Te identificas con esto?",
       cards: [
@@ -482,7 +482,7 @@ export const landings: Record<string, LandingData> = {
         { value: "100%", label: "Metodología Práctica" },
       ],
     },
-    video: { poster: "/D5size.jpg", src: "/Humanizar/diplomado_d5.mov" },
+    video: { poster: "/D5size.jpg", src: "/Humanizar/diplomado_d5.mp4" },
     pain: {
       heading: "¿Te identificas con esto?",
       cards: [
@@ -552,7 +552,7 @@ export const landings: Record<string, LandingData> = {
         { value: "Grabado", label: "Acceso por 3 meses", valueClass: "text-xl" },
       ],
     },
-    video: { poster: "/Humanizar/portada_video.jpeg", src: "/Humanizar/claude_video.MOV" },
+    video: { poster: "/Humanizar/portada_video.jpeg", src: "/Humanizar/claude_video.mp4" },
     pain: {
       heading: "¿Qué vas a lograr?",
       cards: [
@@ -623,7 +623,7 @@ export const landings: Record<string, LandingData> = {
         { value: "En Vivo", label: "Modalidad por Zoom" },
       ],
     },
-    video: { poster: "/Humanizar/portada_video_render_ia.jpeg", src: "/Humanizar/video_render_ia_v2.mov" },
+    video: { poster: "/Humanizar/portada_video_render_ia.jpeg", src: "/Humanizar/video_render_ia_v2.mp4" },
     pain: {
       heading: "¿Qué vas a lograr?",
       cards: [
@@ -683,7 +683,7 @@ export const landings: Record<string, LandingData> = {
     },
     video: {
       poster: "/Gerenciadeproyectos.jpg",
-      src: "/Humanizar/Diplomado_en_Gerencia_de_Proyectos_Costos_y_Presupuestos.MOV",
+      src: "/Humanizar/Diplomado_en_Gerencia_de_Proyectos_Costos_y_Presupuestos.mp4",
     },
     pain: {
       heading: "¿Te identificas con esto?",

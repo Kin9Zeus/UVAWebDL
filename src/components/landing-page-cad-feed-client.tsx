@@ -25,7 +25,7 @@ const CONTENT: BookContent = {
       { value: "100%", label: "Estrategia real" },
     ],
   },
-  video: { poster: "/Humanizar/del_cad_al_feed.png", src: "/Humanizar/del_cad_al_feed.mov" },
+  video: { poster: "/Humanizar/del_cad_al_feed.png", src: "/Humanizar/del_cad_al_feed.mp4" },
   learn: [
     { title: "Instagram Pro", desc: "Cómo usar Instagram de forma profesional y no como un aficionado.", icon: "📱" },
     { title: "Reels con Alcance", desc: "Qué tipo de Reels generan alcance real y atraen miradas.", icon: "🎥" },
