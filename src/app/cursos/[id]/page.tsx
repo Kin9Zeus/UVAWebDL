@@ -17,7 +17,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const course = courses.find((c) => c.id === id);
-  if (!course) return { title: "Curso no encontrado" };
+  if (!course) return { title: "Programa no encontrado" };
   return buildCourseMetadata(course, id);
 }
 

@@ -10,7 +10,7 @@ const course = courses.find((c) => c.id === SLUG)!;
 export const metadata = buildCourseMetadata(
   course,
   SLUG,
-  "Abriendo tu Oficina de Arquitectura — Curso UVA"
+  "Diplomado: Abriendo tu Oficina de Arquitectura — UVA"
 );
 
 export default async function AbriendoOficinaArquitecturaPage() {

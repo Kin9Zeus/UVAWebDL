@@ -27,13 +27,13 @@ export const landings: Record<string, LandingData> = {
       dark: "#1a4a99",
       light: "#8ab2f2",
     },
-    headline: ["Curso:", { t: "Revit Arquitectura", k: "hot" }],
+    headline: ["Diplomado en", { t: "Revit Arquitectura", k: "hot" }],
     hero: "Aprende a dibujar, modelar y cuantificar tus proyectos de 0 a 100, optimizando tus tiempos de trabajo y tecnificando proyectos en alta calidad.",
     proof: {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          Más de <Mark>10k personas</Mark> han comprado nuestros cursos
+          Más de <Mark>10k personas</Mark> han comprado nuestros programas
         </>
       ),
       text: "Aprende con una metodología probada. No solo te enseñamos el software, te enseñamos a aplicarlo en flujos de trabajo reales.",
@@ -66,7 +66,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "COMPRAR AHORA",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso comienza desde los fundamentos básicos de Revit." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado comienza desde los fundamentos básicos de Revit." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por si no puedes asistir en vivo." },
@@ -78,7 +78,7 @@ export const landings: Record<string, LandingData> = {
       dark: "#c22023",
       light: "#ff8a8a",
     },
-    headline: ["Curso:", { t: "SketchUp", k: "hot" }],
+    headline: ["Diplomado en", { t: "SketchUp", k: "hot" }],
     hero: (
       <>
         ¿Tienes problemas para modelar tus proyectos en 3D y pierdes clientes por ello? <br />
@@ -86,7 +86,7 @@ export const landings: Record<string, LandingData> = {
       </>
     ),
     proof: {
-      eyebrow: "El Curso Ideal",
+      eyebrow: "El Diplomado Ideal",
       heading: (
         <>
           De 0 a 100 en <Mark>Modelado 3D</Mark>
@@ -124,7 +124,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "COMPRAR AHORA",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso comienza desde los fundamentos básicos de SketchUp y modelado 3D." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado comienza desde los fundamentos básicos de SketchUp y modelado 3D." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses por si no puedes asistir en vivo o deseas repasar." },
@@ -201,7 +201,7 @@ export const landings: Record<string, LandingData> = {
       dark: "#7209b7",
       light: "#e0aaff",
     },
-    headline: ["Curso:", { t: "Diseño interior", k: "hot" }, "e iluminación"],
+    headline: ["Diplomado en", { t: "diseño interior", k: "hot" }, "e iluminación"],
     hero: "Para: principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.",
     proof: {
       eyebrow: "Docente Experta",
@@ -238,7 +238,7 @@ export const landings: Record<string, LandingData> = {
         { title: "Gestión Profesional", desc: "Entenderás el funcionamiento profesional del diseño interior y la gestión básica de clientes.", icon: "💼" },
       ],
     },
-    syllabus: { eyebrow: "CALENDARIO DEL CURSO", title: "Temario Detallado" },
+    syllabus: { eyebrow: "CALENDARIO DEL DIPLOMADO", title: "Temario Detallado" },
     pricing: {
       heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
@@ -253,7 +253,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "COMPRAR AHORA",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para principiantes, profesionales y empíricos." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado está diseñado para principiantes, profesionales y empíricos." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por si no puedes asistir en vivo." },
@@ -265,7 +265,7 @@ export const landings: Record<string, LandingData> = {
       dark: "#4a6d94",
       light: "#8ab4e0",
     },
-    headline: ["Abre tu oficina de", { t: "arquitectura", k: "hot" }, "en 10 días"],
+    headline: ["Diplomado: abre tu oficina de", { t: "arquitectura", k: "hot" }, "en 10 días"],
     hero: "Mentoría grupal para arquitectos que quieren abrir su estudio de forma estructurada, acompañada y con visión empresarial.",
     proof: {
       eyebrow: "Prueba Social",
@@ -314,7 +314,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "Comprar Ahora",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado está diseñado para guiarte desde cero." },
       { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
@@ -327,7 +327,7 @@ export const landings: Record<string, LandingData> = {
       dark: "#5a75e6",
       light: "#a3b1ff",
     },
-    headline: ["Curso:", { t: "Instagram + Facebook Ads", k: "hot" }],
+    headline: ["Diplomado en", { t: "Instagram + Facebook Ads", k: "hot" }],
     hero: (
       <>
         Para Arquitectos, Diseñadores y Constructores (DE 0 A 100).<br />
@@ -382,7 +382,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "Comprar Ahora",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado está diseñado para guiarte desde cero." },
       { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
@@ -447,14 +447,14 @@ export const landings: Record<string, LandingData> = {
         "Clases en vivo + grabaciones",
       ],
       note: [
-        "🤓 Más de 10.000 estudiantes ya han tomado nuestros cursos",
+        "🤓 Más de 10.000 estudiantes ya han tomado nuestros programas",
         "✅ Garantía del 100% si no cumple tus expectativas",
       ],
       anchor: 280,
       buttonLabel: "Comprar Ahora",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso está diseñado para guiarte desde cero." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado está diseñado para guiarte desde cero." },
       { q: "¿Qué requisitos necesito?", a: "Solo ganas de aprender y compromiso para aplicar lo aprendido." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
@@ -467,7 +467,7 @@ export const landings: Record<string, LandingData> = {
       dark: "#4c1da3",
       light: "#a78bfa",
     },
-    headline: ["Curso intensivo de", { t: "D5 Render", k: "hot" }],
+    headline: ["Diplomado intensivo de", { t: "D5 Render", k: "hot" }],
     hero: "Modalidad: 100% virtual | Nivel: Principiante",
     proof: {
       eyebrow: "Prueba Social",
@@ -516,7 +516,7 @@ export const landings: Record<string, LandingData> = {
       buttonLabel: "Comprar Ahora",
     },
     faq: [
-      { q: "¿Necesito conocimientos previos?", a: "No, el curso va desde nivel principiante hasta avanzado." },
+      { q: "¿Necesito conocimientos previos?", a: "No, el diplomado va desde nivel principiante hasta avanzado." },
       { q: "¿Qué requisitos técnicos necesito?", a: "Una tarjeta gráfica dedicada (NVIDIA RTX recomendada) para ejecutar D5 Render." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso." },
       { q: "¿Cómo se realiza el pago?", a: "La compra se gestiona directamente por WhatsApp: un asesor de UVA te indica los medios de pago disponibles y confirma tu inscripción." },
@@ -589,7 +589,7 @@ export const landings: Record<string, LandingData> = {
     },
     faq: [
       { q: "¿Necesito conocimientos previos sobre Inteligencia Artificial?", a: "No, el diplomado está diseñado para llevarte desde cero hasta la implementación profesional sin usar tecnicismos." },
-      { q: "¿Debo pagar una suscripción a Claude para hacer el curso?", a: "Te enseñaremos cómo utilizar Claude en sus versiones disponibles. Explicaremos los beneficios de la versión PRO, pero podrás aplicar los conocimientos base de inmediato." },
+      { q: "¿Debo pagar una suscripción a Claude para hacer el diplomado?", a: "Te enseñaremos cómo utilizar Claude en sus versiones disponibles. Explicaremos los beneficios de la versión PRO, pero podrás aplicar los conocimientos base de inmediato." },
       { q: "¿Cómo accedo al contenido?", a: "Inmediatamente después del pago recibes un correo con tus credenciales de acceso para las clases en vivo y materiales." },
       { q: "¿Las clases quedan grabadas?", a: "Sí, tendrás acceso a las grabaciones por 3 meses para repasar todo el contenido a tu propio ritmo." },
     ],
@@ -601,8 +601,8 @@ export const landings: Record<string, LandingData> = {
       dark: "#d4e600",
       light: "#ffff80",
     },
-    badge: "Curso en Vivo",
-    headline: ["Render y", { t: "visualización con IA", k: "hot" }],
+    badge: "Diplomado en Vivo",
+    headline: ["Diplomado en render y", { t: "visualización con IA", k: "hot" }],
     hero: "Aprende a crear renders hiperrealistas, videos y recorridos virtuales en minutos a partir de imágenes básicas, bocetos o fotografías crudas.",
     proof: {
       eyebrow: "Innovación",
@@ -632,7 +632,7 @@ export const landings: Record<string, LandingData> = {
         { title: "Innovación Total", desc: "Domina herramientas de vanguardia y destaca en el mercado arquitectónico.", icon: "🚀" },
       ],
     },
-    syllabus: { eyebrow: "TEMARIO DEL CURSO", title: "Lo que vas a aprender" },
+    syllabus: { eyebrow: "TEMARIO DEL DIPLOMADO", title: "Lo que vas a aprender" },
     instructors: {
       title: "Quiénes imparten",
       people: [

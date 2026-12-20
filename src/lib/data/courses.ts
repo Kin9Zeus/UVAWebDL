@@ -95,7 +95,7 @@ export const courses: Course[] = [
   },
   {
     id: "render-visualizacion-ia",
-    title: "Render y Visualización con IA",
+    title: "Diplomado en Render y Visualización con IA",
     description: "Aprende a crear renders hiperrealistas, videos y recorridos virtuales en minutos a partir de imágenes básicas, bocetos o fotografías crudas.",
     price: 220,
     whatsappLink: "https://wa.link/12f318",
@@ -148,7 +148,7 @@ export const courses: Course[] = [
           "Cómo crear presentaciones comerciales impactantes",
           "Generación automática de láminas y portafolios",
           "Uso de IA para marketing arquitectónico",
-          "Preparación de proyecto final del curso"
+          "Preparación de proyecto final del diplomado"
         ]
       }
     ]
@@ -237,7 +237,7 @@ export const courses: Course[] = [
   },
   {
     id: "abriendo-oficina-arquitectura",
-    title: "Abriendo tu oficina de Arquitectura en 10 días",
+    title: "Diplomado: Abriendo tu oficina de Arquitectura en 10 días",
     description: "Mentoría grupal diseñada para arquitectos que quieren abrir su estudio de forma estructurada, acompañada y con visión empresarial.",
     price: 220,
     whatsappLink: "https://wa.link/cckgye",
@@ -438,7 +438,7 @@ export const courses: Course[] = [
   {
     id: "diplomado-d5-render",
     title: "Diplomado en D5 Render",
-    description: "Curso intensivo de renderizado arquitectónico. Domina la iluminación, materiales PBR, integración con IA y postproducción.",
+    description: "Diplomado intensivo de renderizado arquitectónico. Domina la iluminación, materiales PBR, integración con IA y postproducción.",
     price: 220,
     whatsappLink: "https://wa.link/vph1ml",
     rating: 5,
@@ -497,7 +497,7 @@ export const courses: Course[] = [
   },
   {
     id: "diplomado-redes-ia",
-    title: "Instagram + Facebook Ads para Arquitectos, Diseñadores y Constructores (DE 0 A 100)",
+    title: "Diplomado en Instagram + Facebook Ads para Arquitectos, Diseñadores y Constructores (DE 0 A 100)",
     description: "Convierte redes sociales en clientes reales y proyectos pagos. Aprende a crear contenido estratégico, dominar el algoritmo y vender servicios de arquitectura.",
     price: 220,
     whatsappLink: "https://wa.link/xhavn3",
@@ -583,8 +583,8 @@ export const courses: Course[] = [
   },
   {
     id: "diseno-interior-iluminacion",
-    title: "Diseño Interior e Iluminación",
-    description: "Curso completo para principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.",
+    title: "Diplomado en Diseño Interior e Iluminación",
+    description: "Diplomado completo para principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.",
     price: 220,
     whatsappLink: "https://wa.link/a5spdi",
     rating: 5,
@@ -650,8 +650,8 @@ export const courses: Course[] = [
   },
   {
     id: "revit-arquitectura",
-    title: "Revit Arquitectura",
-    description: "Curso completo de Revit Arquitectura. Aprende desde los fundamentos hasta la documentación y planos, optimizando tus tiempos de trabajo.",
+    title: "Diplomado en Revit Arquitectura",
+    description: "Diplomado completo de Revit Arquitectura. Aprende desde los fundamentos hasta la documentación y planos, optimizando tus tiempos de trabajo.",
     price: 220,
     whatsappLink: "https://wa.link/mv7clc",
     rating: 5,
@@ -716,7 +716,7 @@ export const courses: Course[] = [
   },
   {
     id: "curso-sketchup",
-    title: "Curso de SketchUp",
+    title: "Diplomado en SketchUp",
     description: "Modelado Arquitectónico desde Cero. Aprende a modelar tus proyectos en 3D de una manera rápida y sencilla.",
     price: 220,
     rating: 5,
@@ -765,7 +765,7 @@ export const courses: Course[] = [
   },
   {
     id: "diplomado-clinicas-odontologicas",
-    title: "Diseño Interior y Habilitación de Clínicas Odontológicas",
+    title: "Diplomado en Diseño Interior y Habilitación de Clínicas Odontológicas",
     description: "Aprende a desarrollar proyectos odontológicos completos, desde el diseño hasta la habilitación con la Resolución 3100 de 2019.",
     price: 220,
     rating: 5,

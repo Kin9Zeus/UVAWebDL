@@ -22,7 +22,7 @@ export default function Syllabus({ syllabus, isPurchased }: SyllabusProps) {
 
   return (
     <div className="mt-8">
-      <h3 className="font-medium text-lg text-[var(--color-tertiary)] mb-4">Temario del Curso</h3>
+      <h3 className="font-medium text-lg text-[var(--color-tertiary)] mb-4">Temario del Diplomado</h3>
       <div className="space-y-3">
         {syllabus.map((session, index) => {
           const isOpen = expandedIndex === index;

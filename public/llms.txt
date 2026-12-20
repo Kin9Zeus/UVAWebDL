@@ -13,7 +13,7 @@ UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fu
 **Instagram:** https://www.instagram.com/uvarq/
 **YouTube:** https://www.youtube.com/@uvarq
 
-## Cursos y Diplomados
+## Diplomados
 
 ### 1. Diplomado en Gestión y Desarrollo de Vivienda
 - **Precio:** $220 USD
@@ -21,7 +21,7 @@ UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fu
 - **URL:** https://www.uvarq.com/cursos/diplomado-gestion-desarrollo-vivienda
 - **Descripción:** De la captación del cliente a la entrega del proyecto. Aprende a estructurar, vender y ejecutar proyectos de vivienda de forma profesional y rentable.
 
-### 2. Render y Visualización con IA
+### 2. Diplomado en Render y Visualización con IA
 - **Precio:** $220 USD
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/render-visualizacion-ia
@@ -33,7 +33,7 @@ UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fu
 - **URL:** https://www.uvarq.com/cursos/diplomado-gerencia-proyectos
 - **Descripción:** Domina la gestión integral de obras: planificación, costos, contratación y cierre financiero.
 
-### 4. Abriendo tu oficina de Arquitectura en 10 días
+### 4. Diplomado: Abriendo tu oficina de Arquitectura en 10 días
 - **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/abriendo-oficina-arquitectura
@@ -43,33 +43,33 @@ UVA Arquitectura (Unidad Vectorial de Arquitectura) es una empresa colombiana fu
 - **Precio:** $220 USD
 - **Nivel:** Avanzado
 - **URL:** https://www.uvarq.com/cursos/diplomado-d5-render
-- **Descripción:** Curso intensivo de renderizado arquitectónico. Domina la iluminación, materiales PBR, integración con IA y postproducción.
+- **Descripción:** Diplomado intensivo de renderizado arquitectónico. Domina la iluminación, materiales PBR, integración con IA y postproducción.
 
-### 6. Instagram + Facebook Ads para Arquitectos, Diseñadores y Constructores (DE 0 A 100)
+### 6. Diplomado en Instagram + Facebook Ads para Arquitectos, Diseñadores y Constructores (DE 0 A 100)
 - **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/diplomado-redes-ia
 - **Descripción:** Convierte redes sociales en clientes reales y proyectos pagos. Aprende a crear contenido estratégico, dominar el algoritmo y vender servicios de arquitectura.
 
-### 7. Diseño Interior e Iluminación
+### 7. Diplomado en Diseño Interior e Iluminación
 - **Precio:** $220 USD
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/diseno-interior-iluminacion
-- **Descripción:** Curso completo para principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.
+- **Descripción:** Diplomado completo para principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.
 
-### 8. Revit Arquitectura
+### 8. Diplomado en Revit Arquitectura
 - **Precio:** $220 USD
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/revit-arquitectura
-- **Descripción:** Curso completo de Revit Arquitectura. Aprende desde los fundamentos hasta la documentación y planos, optimizando tus tiempos de trabajo.
+- **Descripción:** Diplomado completo de Revit Arquitectura. Aprende desde los fundamentos hasta la documentación y planos, optimizando tus tiempos de trabajo.
 
-### 9. Curso de SketchUp
+### 9. Diplomado en SketchUp
 - **Precio:** $220 USD
 - **Nivel:** Básico
 - **URL:** https://www.uvarq.com/cursos/curso-sketchup
 - **Descripción:** Modelado Arquitectónico desde Cero. Aprende a modelar tus proyectos en 3D de una manera rápida y sencilla.
 
-### 10. Diseño Interior y Habilitación de Clínicas Odontológicas
+### 10. Diplomado en Diseño Interior y Habilitación de Clínicas Odontológicas
 - **Precio:** $220 USD
 - **Nivel:** Intermedio
 - **URL:** https://www.uvarq.com/cursos/diplomado-clinicas-odontologicas

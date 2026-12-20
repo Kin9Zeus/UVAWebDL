@@ -42,7 +42,7 @@ const programs = courses.filter((c) => ![books, advice, community].some((g) => g
 
 let n = 0;
 const catalog = [
-  section("Cursos y Diplomados", programs, n),
+  section("Diplomados", programs, n),
   section("Libros y Guías", books, (n += programs.length)),
   section("Asesorías y Mentorías", advice, (n += books.length)),
   section("Comunidad", community, (n += advice.length)),
