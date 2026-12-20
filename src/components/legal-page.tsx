@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import SiteShell from "@/components/site/shell";
+import { Headline } from "@/components/academy/kit";
+import { splitLines } from "@/components/site/lines";
 
 /** Estructura común de las páginas legales (privacidad, términos). */
 export function LegalPage({
@@ -13,25 +16,25 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <section>
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-16 sm:py-20">
-        <p className="text-xs font-medium uppercase tracking-[0.15em] text-[var(--neutral-500)]">Información legal</p>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">{title}</h1>
-        <p className="mt-2 text-sm text-[var(--neutral-500)]">Última actualización: {updated}</p>
-        <p className="mt-6 text-[var(--neutral-600)] leading-relaxed">{intro}</p>
-        <div className="mt-10 space-y-10">{children}</div>
-      </div>
-    </section>
+    <SiteShell cursor={false}>
+      <section className="ac-sec ac-sec--cream st-legal">
+        <div className="ac-wrap st-legal__in">
+          <p className="ac-pill">Información legal</p>
+          <Headline as="h1" size="md" lines={splitLines(title, 24)} />
+          <p className="st-legal__upd">Última actualización: {updated}</p>
+          <p className="st-legal__intro">{intro}</p>
+          <div className="st-legal__body">{children}</div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }
 
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div>
-      <h2 className="text-xl font-semibold text-[var(--foreground)]">{title}</h2>
-      <div className="mt-3 space-y-3 text-[var(--neutral-600)] leading-relaxed [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5 [&_a]:underline [&_a]:text-[var(--color-secondary)]">
-        {children}
-      </div>
+    <div className="st-legal__sec">
+      <h2>{title}</h2>
+      <div className="st-legal__tx">{children}</div>
     </div>
   );
 }
