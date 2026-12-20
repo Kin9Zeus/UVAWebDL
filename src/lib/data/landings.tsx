@@ -1,4 +1,5 @@
 import type { LandingData } from "./landing-types";
+import { Hot, Mark } from "@/components/academy/marks";
 
 /**
  * Contenido de cada landing de curso, indexado por `course.id` (ver courses.ts).
@@ -25,22 +26,14 @@ export const landings: Record<string, LandingData> = {
       accent: "#2c77eb",
       dark: "#1a4a99",
       light: "#8ab2f2",
-      glow2Class: "bg-blue-900/20",
     },
-    h1: (
-      <>
-        CURSO: <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          REVIT ARQUITECTURA
-        </span>
-      </>
-    ),
+    headline: ["Curso:", { t: "Revit Arquitectura", k: "hot" }],
     hero: "Aprende a dibujar, modelar y cuantificar tus proyectos de 0 a 100, optimizando tus tiempos de trabajo y tecnificando proyectos en alta calidad.",
     proof: {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          Más de <span className="text-white border-b-4 border-[var(--accent)]">10k personas</span> han comprado nuestros cursos
+          Más de <Mark>10k personas</Mark> han comprado nuestros cursos
         </>
       ),
       text: "Aprende con una metodología probada. No solo te enseñamos el software, te enseñamos a aplicarlo en flujos de trabajo reales.",
@@ -60,11 +53,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Temario Detallado" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso a las sesiones en vivo",
@@ -88,18 +77,8 @@ export const landings: Record<string, LandingData> = {
       accent: "#e32d30",
       dark: "#c22023",
       light: "#ff8a8a",
-      bannerDark: "#8b1517",
-      titleVia: "#ff6b6b",
-      glow2Class: "bg-red-900/20",
     },
-    h1: (
-      <>
-        CURSO: <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          SKETCHUP
-        </span>
-      </>
-    ),
+    headline: ["Curso:", { t: "SketchUp", k: "hot" }],
     hero: (
       <>
         ¿Tienes problemas para modelar tus proyectos en 3D y pierdes clientes por ello? <br />
@@ -110,7 +89,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "El Curso Ideal",
       heading: (
         <>
-          De 0 a 100 en <span className="text-white border-b-4 border-[var(--accent)]">Modelado 3D</span>
+          De 0 a 100 en <Mark>Modelado 3D</Mark>
         </>
       ),
       text: "Aprende a modelar tus proyectos en 3D de una manera rápida y sencilla. Ideal para principiantes que buscan resultados profesionales.",
@@ -132,11 +111,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Temario Detallado" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso a las sesiones en vivo por 3 meses",
@@ -160,19 +135,8 @@ export const landings: Record<string, LandingData> = {
       accent: "#0d9488",
       dark: "#0f766e",
       light: "#2dd4bf",
-      badgeText: "#5eead4",
-      glow2Class: "bg-teal-900/20",
-      savingsClass: "text-[var(--accent-light)] bg-[var(--accent-light)]/10",
     },
-    h1Class: "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
-    h1: (
-      <>
-        DIPLOMADO EN DISEÑO DE <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)] break-words">
-          CLÍNICAS ODONTOLÓGICAS
-        </span>
-      </>
-    ),
+    headline: ["Diplomado en diseño de", { t: "clínicas odontológicas", k: "hot" }],
     hero: (
       <>
         ¿Tienes problemas porque no sabes diseñar tu proyecto, ni presupuestarlo y tampoco habilitarlo con la Resolución 3100 de 2019? <br />
@@ -183,7 +147,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "El Diplomado Ideal",
       heading: (
         <>
-          Domina el Diseño y la <span className="text-white border-b-4 border-[var(--accent)]">Habilitación</span>
+          Domina el Diseño y la <Mark>Habilitación</Mark>
         </>
       ),
       text: "Al finalizar tendrás la capacidad de desarrollar proyectos odontológicos completos, desde el diseño interior hasta la habilitación normativa.",
@@ -206,23 +170,13 @@ export const landings: Record<string, LandingData> = {
         { title: "Control Financiero", desc: "Aprenderás a presupuestar, planear y controlar los costos de obra de manera profesional.", icon: "💰" },
       ],
     },
-    syllabus: {
-      eyebrow: "EL MAPA DE RUTA",
-      title: "Temario Detallado",
-      after: (
-        <div className="mt-12 text-center">
-          <p className="text-gray-400 text-lg">
-            👨‍🏫 Imparte: <span className="text-white font-bold">Arq. Sebastián Arias Duque</span>
-          </p>
-        </div>
-      ),
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Temario Detallado" },
+    instructors: {
+      title: "Imparte",
+      people: [{ name: "Arq. Sebastián Arias Duque", role: "Arquitecto – CEO UVA" }],
     },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable en el sector salud.",
       includes: [
         "5 sesiones virtuales en vivo",
@@ -246,33 +200,26 @@ export const landings: Record<string, LandingData> = {
       accent: "#9b5de5",
       dark: "#7209b7",
       light: "#e0aaff",
-      glow2Class: "bg-purple-900/20",
     },
-    h1: (
-      <>
-        CURSO: <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          DISEÑO INTERIOR
-        </span> <br />
-        E ILUMINACIÓN
-      </>
-    ),
+    headline: ["Curso:", { t: "Diseño interior", k: "hot" }, "e iluminación"],
     hero: "Para: principiantes, profesionales y empíricos. Domina desde la historia y el concepto hasta la iluminación y la gestión profesional.",
     proof: {
       eyebrow: "Docente Experta",
       heading: (
         <>
-          Aprende de <span className="text-white border-b-4 border-[var(--accent)]">Diana Buitrago</span>
+          Aprende de <Mark>Diana Buitrago</Mark>
         </>
       ),
       body: (
-        <div className="text-gray-400 text-lg space-y-4">
-          <p className="font-semibold text-white">Arquitecta y Diseñadora de Interiores.</p>
+        <div className="ac-prose">
+          <p>
+            <strong>Arquitecta y Diseñadora de Interiores.</strong>
+          </p>
           <p>
             Experiencia en proyectos Comerciales, Residenciales de Lujo y de Hospitalidad en EE. UU.
             Previamente Lead Interior Designer en Sire Design, contribuyendo a proyectos residenciales de alto nivel que fueron presentados en Divided by Design de HGTV.
           </p>
-          <p className="text-[0.75rem] text-gray-500 italic pt-2 border-t border-[#333]">
+          <p className="ac-note">
             Todos los programas de televisión, empresas y cadenas mencionados son propiedad de sus respectivos dueños.
           </p>
         </div>
@@ -293,11 +240,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "CALENDARIO DEL CURSO", title: "Temario Detallado" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso a las sesiones en vivo",
@@ -321,27 +264,14 @@ export const landings: Record<string, LandingData> = {
       accent: "#5d85b4",
       dark: "#4a6d94",
       light: "#8ab4e0",
-      glow2Class: "bg-blue-900/20",
-      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-      lightAccents: true,
     },
-    bannerStyle: "flat",
-    h1Class: "text-4xl md:text-6xl lg:text-7xl",
-    h1: (
-      <>
-        ABRE TU OFICINA DE <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          ARQUITECTURA
-        </span> <br />
-        EN 10 DÍAS
-      </>
-    ),
+    headline: ["Abre tu oficina de", { t: "arquitectura", k: "hot" }, "en 10 días"],
     hero: "Mentoría grupal para arquitectos que quieren abrir su estudio de forma estructurada, acompañada y con visión empresarial.",
     proof: {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+          No es teoría, son <Mark>Resultados</Mark>
         </>
       ),
       text: 'Mira cómo aplicamos esta metodología en estudios reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
@@ -363,7 +293,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Experiencias Reales",
       heading: (
         <>
-          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+          Nuestros estudiantes <Hot>facturan</Hot>
         </>
       ),
       text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
@@ -371,11 +301,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso de por vida al contenido",
@@ -400,20 +326,8 @@ export const landings: Record<string, LandingData> = {
       accent: "#7791ff",
       dark: "#5a75e6",
       light: "#a3b1ff",
-      glow2Class: "bg-blue-600/20",
-      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-      lightAccents: true,
     },
-    bannerStyle: "flat",
-    h1Class: "text-4xl md:text-6xl lg:text-7xl",
-    h1: (
-      <>
-        CURSO: <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          Instagram + Facebook Ads
-        </span>
-      </>
-    ),
+    headline: ["Curso:", { t: "Instagram + Facebook Ads", k: "hot" }],
     hero: (
       <>
         Para Arquitectos, Diseñadores y Constructores (DE 0 A 100).<br />
@@ -424,7 +338,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+          No es teoría, son <Mark>Resultados</Mark>
         </>
       ),
       text: 'Mira cómo aplicamos esta metodología en cuentas reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
@@ -446,7 +360,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Experiencias Reales",
       heading: (
         <>
-          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+          Nuestros estudiantes <Hot>facturan</Hot>
         </>
       ),
       text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
@@ -454,11 +368,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includesTitle: "BONUS INCLUIDOS:",
       includes: [
@@ -484,19 +394,8 @@ export const landings: Record<string, LandingData> = {
       accent: "#f3c609",
       dark: "#d4ac00",
       light: "#f3c609",
-      glow2Class: "bg-blue-600/20",
-      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
     },
-    bannerStyle: "flat",
-    h1Class: "text-4xl md:text-6xl lg:text-7xl",
-    h1: (
-      <>
-        DIPLOMADO EN <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          DESARROLLO DE VIVIENDA
-        </span>
-      </>
-    ),
+    headline: ["Diplomado en", { t: "desarrollo de vivienda", k: "hot" }],
     hero: (
       <>
         De la captación del cliente a la entrega del proyecto. <br />
@@ -507,7 +406,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+          No es teoría, son <Mark>Resultados</Mark>
         </>
       ),
       text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
@@ -529,7 +428,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Experiencias Reales",
       heading: (
         <>
-          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+          Nuestros estudiantes <Hot>facturan</Hot>
         </>
       ),
       text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
@@ -537,11 +436,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includesTitle: "¿QUÉ INCLUYE?",
       includes: [
@@ -551,12 +446,10 @@ export const landings: Record<string, LandingData> = {
         "Grupo de mentorías (6 meses)",
         "Clases en vivo + grabaciones",
       ],
-      note: (
-        <div className="space-y-2 mt-4">
-          <p className="text-sm text-center text-gray-400">🤓 Más de 10.000 estudiantes ya han tomado nuestros cursos</p>
-          <p className="text-sm text-center text-gray-400">✅ Garantía del 100% si no cumple tus expectativas</p>
-        </div>
-      ),
+      note: [
+        "🤓 Más de 10.000 estudiantes ya han tomado nuestros cursos",
+        "✅ Garantía del 100% si no cumple tus expectativas",
+      ],
       anchor: 280,
       buttonLabel: "Comprar Ahora",
     },
@@ -573,25 +466,14 @@ export const landings: Record<string, LandingData> = {
       accent: "#5E24C8",
       dark: "#4c1da3",
       light: "#a78bfa",
-      glow2Class: "bg-purple-900/20",
-      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-      lightAccents: true,
     },
-    bannerStyle: "flat",
-    h1: (
-      <>
-        CURSO INTENSIVO DE <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          D5 RENDER
-        </span>
-      </>
-    ),
+    headline: ["Curso intensivo de", { t: "D5 Render", k: "hot" }],
     hero: "Modalidad: 100% virtual | Nivel: Principiante",
     proof: {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+          No es teoría, son <Mark>Resultados</Mark>
         </>
       ),
       text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
@@ -613,7 +495,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Experiencias Reales",
       heading: (
         <>
-          Nuestros estudiantes <span className="text-[var(--accent)]">facturan</span>
+          Nuestros estudiantes <Hot>facturan</Hot>
         </>
       ),
       text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
@@ -621,11 +503,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso de por vida al contenido",
@@ -650,20 +528,8 @@ export const landings: Record<string, LandingData> = {
       accent: "#d97757",
       dark: "#c26143",
       light: "#f29f83",
-      bannerDark: "#a35338",
-      titleVia: "#f09678",
-      glow2Class: "bg-orange-900/20",
-      savingsClass: "text-[var(--title-via)] bg-[var(--title-via)]/10",
     },
-    h1Class: "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
-    h1: (
-      <>
-        DIPLOMADO EN CLAUDE IA PARA <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)] break-words">
-          PRESUPUESTOS Y ADMINISTRACIÓN DE OBRA
-        </span>
-      </>
-    ),
+    headline: ["Diplomado en Claude IA para", { t: "presupuestos y administración de obra", k: "hot" }],
     hero: (
       <>
         ¿Sigues perdiendo horas haciendo presupuestos, redactando documentos y administrando obras de forma manual? <br />
@@ -675,7 +541,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "El Asistente Perfecto",
       heading: (
         <>
-          Trabaja más rápido, con mayor precisión y sin <span className="text-white border-b-4 border-[var(--accent)]">empezar de cero</span>
+          Trabaja más rápido, con mayor precisión y sin <Mark>empezar de cero</Mark>
         </>
       ),
       text: "Aprende a usar Claude en tu trabajo real, sin tecnicismos y con resultados desde la primera clase. Deja que la IA haga el trabajo pesado por ti.",
@@ -695,24 +561,19 @@ export const landings: Record<string, LandingData> = {
         { title: "Gestión Automatizada", desc: "Redacta contratos, actas, correos y documentos formales en segundos, manteniendo un tono profesional.", icon: "📋" },
       ],
     },
-    syllabus: {
-      eyebrow: "EL MAPA DE RUTA",
-      title: "Temario Detallado",
-      after: (
-        <div className="mt-16 bg-[#222] p-8 rounded-2xl border border-[#333] text-center">
-          <span className="text-[var(--accent-light)] text-sm font-bold uppercase tracking-widest mb-2 block">Quién imparte</span>
-          <h3 className="text-2xl font-bold text-white">Aleck Martínez</h3>
-          <p className="text-[var(--accent)] font-bold mt-1 mb-4">Ingeniero de Software y director de Desarrollo en UVA</p>
-          <p className="text-gray-400 max-w-2xl mx-auto">Experto en implementación de Inteligencia Artificial para el sector de la construcción y diseño. Aprenderás a dominar la herramienta sin tecnicismos innecesarios, enfocado al 100% en la productividad.</p>
-        </div>
-      ),
+    syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Temario Detallado" },
+    instructors: {
+      title: "Quién imparte",
+      people: [
+        {
+          name: "Aleck Martínez",
+          role: "Ingeniero de Software y director de Desarrollo en UVA",
+          bio: "Experto en implementación de Inteligencia Artificial para el sector de la construcción y diseño. Aprenderás a dominar la herramienta sin tecnicismos innecesarios, enfocado al 100% en la productividad.",
+        },
+      ],
     },
     pricing: {
-      heading: (
-        <>
-          AUTOMATIZA TU <br /> <span className="text-[var(--accent)]">EMPRESA HOY</span>
-        </>
-      ),
+      heading: ["Automatiza tu", { t: "empresa hoy", k: "hot" }],
       text: "Adquiere la ventaja competitiva definitiva. Trabaja más inteligente, no más duro.",
       includesTitle: "¿QUÉ INCLUYE?",
       includes: [
@@ -739,32 +600,23 @@ export const landings: Record<string, LandingData> = {
       accent: "#efff00",
       dark: "#d4e600",
       light: "#ffff80",
-      badgeText: "#efff00",
-      glow2Class: "bg-purple-900/20",
-      onAccent: "black",
     },
-    bannerStyle: "flat",
     badge: "Curso en Vivo",
-    h1: (
-      <>
-        RENDER Y <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          VISUALIZACIÓN CON IA
-        </span>
-      </>
-    ),
+    headline: ["Render y", { t: "visualización con IA", k: "hot" }],
     hero: "Aprende a crear renders hiperrealistas, videos y recorridos virtuales en minutos a partir de imágenes básicas, bocetos o fotografías crudas.",
     proof: {
       eyebrow: "Innovación",
       heading: (
         <>
-          El futuro de la <span className="text-white border-b-4 border-[var(--accent)]">Arquitectura</span> es hoy
+          El futuro de la <Mark>Arquitectura</Mark> es hoy
         </>
       ),
       body: (
-        <p className="text-gray-400 text-lg whitespace-pre-line">
+        <div className="ac-prose">
+          <p>
           Gemini con Nano banana + Veo, OpenAI con Chat GPT + Sora, y hasta Kling, todo de 0 a 100. Entrena tu IA favorita con algoritmos y aplica IA al flujo real de arquitectura para optimizar tu tiempo y resultados. Deja de copiar y pegar prompts que no se adaptan a lo que buscas.
-        </p>
+          </p>
+        </div>
       ),
       stats: [
         { value: "10h", label: "Duración (5 sesiones)" },
@@ -781,31 +633,15 @@ export const landings: Record<string, LandingData> = {
       ],
     },
     syllabus: { eyebrow: "TEMARIO DEL CURSO", title: "Lo que vas a aprender" },
-    afterSyllabus: (
-      <section className="py-20 bg-[#161616]">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Quiénes imparten</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-[#222] p-6 rounded-xl border border-[#333] text-center">
-              <h3 className="text-xl font-bold text-white">Sebastián Arias</h3>
-              <p className="text-[var(--accent)] text-sm font-bold mb-4">Arquitecto – CEO UVA</p>
-              <p className="text-gray-400">IA aplicada a arquitectura real.</p>
-            </div>
-            <div className="bg-[#222] p-6 rounded-xl border border-[#333] text-center">
-              <h3 className="text-xl font-bold text-white">Aleck Martínez</h3>
-              <p className="text-[var(--accent)] text-sm font-bold mb-4">Ingeniero de Software – Especialista en IA</p>
-              <p className="text-gray-400">Modelos generativos y entrenamiento de algoritmos.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    ),
+    instructors: {
+      title: "Quiénes imparten",
+      people: [
+        { name: "Sebastián Arias", role: "Arquitecto – CEO UVA", bio: "IA aplicada a arquitectura real." },
+        { name: "Aleck Martínez", role: "Ingeniero de Software – Especialista en IA", bio: "Modelos generativos y entrenamiento de algoritmos." },
+      ],
+    },
     pricing: {
-      heading: (
-        <>
-          TRANSFORMA TU <br /> <span className="text-[var(--accent)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Transforma tu", { t: "futuro profesional", k: "hot" }],
       text: "Únete a la revolución de la IA en arquitectura y lleva tus proyectos al siguiente nivel.",
       includesTitle: "Bonos Incluidos:",
       includes: [
@@ -825,30 +661,18 @@ export const landings: Record<string, LandingData> = {
       accent: "#eab308",
       dark: "#fde047",
       light: "#facc15",
-      titleVia: "#fef08a",
-      glow2Class: "bg-purple-900/20",
-      videoShadowClass: "shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-      onAccent: "black",
     },
-    bannerStyle: "flat",
-    h1: (
-      <>
-        DIPLOMADO EN <br className="hidden md:block" />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] via-[var(--title-via)] to-[var(--accent)]">
-          GERENCIA DE PROYECTOS
-        </span>
-      </>
-    ),
+    headline: ["Diplomado en", { t: "gerencia de proyectos", k: "hot" }],
     hero: (
       <>
-        Domina la gestión integral de obras, desde la <strong className="text-white bg-yellow-600/20 px-1">PLANIFICACIÓN</strong> estratégica y costos hasta la contratación y cierre financiero.
+        Domina la gestión integral de obras, desde la <Mark>planificación</Mark> estratégica y costos hasta la contratación y cierre financiero.
       </>
     ),
     proof: {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          No es teoría, son <span className="text-white border-b-4 border-[var(--accent)]">Resultados</span>
+          No es teoría, son <Mark>Resultados</Mark>
         </>
       ),
       text: 'Mira cómo aplicamos esta metodología en proyectos reales. No te enseñamos "qué hacer", te mostramos "cómo lo hacemos nosotros".',
@@ -873,7 +697,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Experiencias Reales",
       heading: (
         <>
-          Nuestros estudiantes <span className="text-[var(--accent-light)]">facturan</span>
+          Nuestros estudiantes <Hot>facturan</Hot>
         </>
       ),
       text: "No solo aprenden teoría, aplican estrategias que generan dinero real y proyectos tangibles.",
@@ -881,11 +705,7 @@ export const landings: Record<string, LandingData> = {
     },
     syllabus: { eyebrow: "EL MAPA DE RUTA", title: "Lo que vas a dominar" },
     pricing: {
-      heading: (
-        <>
-          INVIERTE EN TU <br /> <span className="text-[var(--accent-light)]">FUTURO PROFESIONAL</span>
-        </>
-      ),
+      heading: ["Invierte en tu", { t: "futuro profesional", k: "hot" }],
       text: "Todo lo que necesitas para transformar tu práctica profesional en un negocio rentable y escalable.",
       includes: [
         "Acceso de por vida al contenido",

@@ -1,338 +1,238 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import { useLandingTracking } from "@/hooks/use-landing-tracking";
 import { courses } from "@/lib/data/courses";
-import Image from "next/image";
+import { AcademyShell, AutoVideo, Headline, Magnetic, Reveal } from "@/components/academy/kit";
+import { Mark } from "@/components/academy/marks";
+import { ArrowRight, Band, BuyButton, Cards, FinalCta, Hero, PhonePlayer, Section, SiteFoot, StickyCta, Swatches, Ticket, TopBar, themeVars } from "@/components/academy/landing-kit";
 
-const BeforeAfter = ({ before, after, title }: { before: string, after: string, title: string }) => {
-  const [isRevealed, setIsRevealed] = useState(false);
-
+function BeforeAfter({ before, after, title, tilt }: { before: string; after: string; title: string; tilt: number }) {
+  const [revealed, setRevealed] = useState(false);
   return (
-    <div 
-      className="relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer border border-[#333] hover:border-[#5865F2] transition-colors shadow-lg group"
-      onClick={() => setIsRevealed(!isRevealed)}
-      onMouseEnter={() => setIsRevealed(true)}
-      onMouseLeave={() => setIsRevealed(false)}
-      role="button"
-      aria-pressed={isRevealed}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setIsRevealed(!isRevealed);
-        }
-      }}
+    <button
+      type="button"
+      className="ac-ba"
+      style={{ "--r": `${tilt}deg` } as React.CSSProperties}
+      aria-pressed={revealed}
+      aria-label={`${title}: ver el resultado con IA`}
+      onClick={() => setRevealed((v) => !v)}
+      onMouseEnter={() => setRevealed(true)}
+      onMouseLeave={() => setRevealed(false)}
     >
-      {/* Imagen "Antes" */}
-      <Image src={before} alt={`${title} Antes`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-      
-      {/* Imagen "Después" e indicativo de IA */}
-      <div 
-        className={`absolute inset-0 z-10 transition-opacity duration-500 ${isRevealed ? 'opacity-100' : 'opacity-0'}`}
-      >
-        <Image src={after} alt={`${title} Después`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-        <div className="absolute bottom-4 right-4 bg-[#5865F2] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-          Resultado IA
-        </div>
-      </div>
-
-      {/* Etiqueta "Modelo Original" */}
-      <div 
-        className={`absolute bottom-4 left-4 bg-black/70 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md transition-opacity duration-500 ${isRevealed ? 'opacity-0' : 'opacity-100'}`}
-      >
-        Modelo 3D Original
-      </div>
-
-      {/* Indicador visual para móviles (Solo visible en pantallas pequeñas cuando no está revelado) */}
-      <div className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-4 py-2 rounded-full pointer-events-none md:hidden transition-opacity duration-300 ${isRevealed ? 'opacity-0' : 'opacity-100'}`}>
+      <Image src={before} alt={`${title} Antes`} fill sizes="(max-width: 768px) 100vw, 33vw" />
+      <span className="ac-ba__after">
+        <Image src={after} alt={`${title} Después`} fill sizes="(max-width: 768px) 100vw, 33vw" />
+      </span>
+      <span className="ac-ba__tag">Modelo 3D original</span>
+      <span className="ac-ba__tag ac-ba__tag--after" aria-hidden="true">
+        Resultado IA
+      </span>
+      <span className="ac-ba__hint" aria-hidden="true">
         Toca para ver la magia ✨
-      </div>
-    </div>
+      </span>
+    </button>
   );
-};
+}
+
+const BENEFITS = [
+  { title: "Asesoría 24/7", desc: "Mi equipo y yo te ayudamos a resolver dudas de tus proyectos en tiempo real.", icon: "👷‍♂️" },
+  { title: "Ofertas Laborales", desc: "Publicamos vacantes y oportunidades de trabajo todos los lunes y jueves.", icon: "💼" },
+  { title: "Documentos y Plantillas", desc: "Acceso a contratos, presupuestos y formatos listos para usar.", icon: "📑" },
+  { title: "Charlas Semanales", desc: "Sesiones en vivo con expertos sobre temas clave de la profesión.", icon: "🎤" },
+  { title: "Diplomados Incluidos", desc: "Acceso a contenido educativo premium sin costo adicional.", icon: "🎓" },
+  { title: "Biblioteca Digital", desc: "Más de 500 libros y 200 archivos útiles para tu crecimiento.", icon: "📚" },
+];
 
 export default function LandingPageComunidadClient() {
   const course = courses.find((c) => c.id === "comunidad-discord")!;
   const { onCheckout, onVideoPlay } = useLandingTracking(course);
-  const [showSticky, setShowSticky] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowSticky(window.scrollY > 600);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const whatsappLink = course.whatsappLink ?? "https://wa.link/ytb29o";
+  const link = course.whatsappLink ?? "https://wa.link/ytb29o";
 
   return (
-    <div className="min-h-screen bg-[#111] text-white font-sans selection:bg-[#5865F2] selection:text-white overflow-x-hidden">
-      {/* Background Texture */}
-      <div className="fixed inset-0 opacity-5 pointer-events-none z-0" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
+    <AcademyShell style={themeVars({ accent: "#5865F2", dark: "#4752C4", light: "#9FA6FF" })}>
+      <TopBar ticker="Únete a nuestro grupo privado en Discord · Precio especial de lanzamiento" ctaLabel="Unirme" ctaHref={link} onCta={onCheckout} />
+      <div className="ac-page">
+        <Hero
+          badge="Comunidad exclusiva de arquitectura"
+          lines={["Únete a nuestro", { t: "grupo privado", k: "hot" }, "en Discord"]}
+          lead="Crece con tu empresa y llega a otro nivel. Asesoría, recursos y networking en tiempo real."
+          cta={
+            <Magnetic>
+              <a href={link} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="ac-btn ac-btn--lg">
+                <span>Unirme ahora</span>
+                <ArrowRight />
+              </a>
+            </Magnetic>
+          }
+          trust={["Acceso inmediato", "Sin cláusula de permanencia"]}
+          image={course.cover}
+          imageAlt={course.title}
+          stickers={[
+            { value: "24/7", label: "Asesoría constante" },
+            { value: "+500", label: "Recursos exclusivos" },
+          ]}
+          spinText="COMUNIDAD UVA • DISCORD • ARQUITECTOS • "
+          spinMid="✱"
+        />
+        <Band word="Comunidad UVA" />
 
-      {/* Top Urgent Banner */}
-      <div className="relative bg-gradient-to-r from-[#404EED] via-[#5865F2] to-[#404EED] text-white text-xs md:text-sm font-bold text-center py-2 sticky top-0 z-50 shadow-lg overflow-hidden">
-        <div className="absolute inset-0 animate-shimmer bg-[length:200%_100%] z-0"></div>
-        <span className="relative z-10">🔥 ÚNETE A NUESTRO GRUPO PRIVADO EN DISCORD - PRECIO ESPECIAL DE LANZAMIENTO!</span>
-      </div>
-
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-24 px-4 text-center overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#5865F2]/20 rounded-full blur-[100px] -z-10 animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] -z-10"></div>
-
-        <div className="max-w-5xl mx-auto space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 bg-[#222] border border-[#5865F2]/30 rounded-full px-4 py-1 text-[#9FA6FF] text-sm font-medium animate-fade-in">
-            <span className="w-2 h-2 rounded-full bg-[#5865F2] animate-pulse"></span>
-            Comunidad Exclusiva de Arquitectura
+        <Section tone="paper">
+          <div className="ac-split">
+            <div className="ac-stack">
+              <Reveal v="left">
+                <span className="ac-eyebrow">Comunidad activa</span>
+              </Reveal>
+              <Reveal v="up" d={80}>
+                <h2 className="ac-h2">
+                  No estás solo, estás <Mark>Conectado</Mark>
+                </h2>
+              </Reveal>
+              <Reveal v="up" d={160}>
+                <p className="ac-body">
+                  Accede a una red de profesionales donde resolvemos dudas en tiempo real, compartimos oportunidades y crecemos juntos.
+                </p>
+              </Reveal>
+              <Swatches
+                stats={[
+                  { value: "24/7", label: "Asesoría constante" },
+                  { value: "+500", label: "Recursos exclusivos" },
+                ]}
+              />
+            </div>
+            <Reveal v="scale" d={120}>
+              <PhonePlayer
+                video={{ poster: "/Humanizar/UVADiscordImg.jpeg", src: "/Humanizar/UVADiscordVideo.mov" }}
+                alt={course.title}
+                onPlay={onVideoPlay}
+                spinText="MIRA EL AVANCE • MIRA EL AVANCE • "
+                spinMid="▶"
+              />
+            </Reveal>
           </div>
-          
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            ÚNETE A NUESTRO <br className="hidden md:block"/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5865F2] via-[#9FA6FF] to-[#5865F2] drop-shadow-[0_0_15px_rgba(88,101,242,0.5)]">
-              GRUPO PRIVADO
-            </span> <br />
-            EN DISCORD
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            Crece con tu empresa y llega a otro nivel. Asesoría, recursos y networking en tiempo real.
-          </p>
-          
-          <div className="pt-8 flex flex-col md:flex-row justify-center items-center gap-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="group relative bg-[#5865F2] text-white text-xl font-black px-10 py-5 rounded-full hover:bg-[#4752C4] transition-all hover:scale-105 shadow-[0_0_40px_rgba(88,101,242,0.5)] overflow-hidden">
-              <span className="relative z-10 flex items-center gap-2">
-                UNIRME AHORA
-                <svg className="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-              </span>
-              <div className="absolute inset-0 bg-white/30 animate-shimmer"></div>
-            </a>
-            <p className="text-sm text-gray-500 flex items-center gap-2">
-              <span className="text-[#5865F2]">✓</span> Acceso Inmediato
-              <span className="text-[#5865F2] ml-2">✓</span> Sin cláusula de permanencia
+        </Section>
+
+        <Section aurora>
+          <Headline lines={["Todo lo que incluye", { t: "tu membresía", k: "hot" }]} size="lg" />
+          <Cards items={BENEFITS} cols="n" />
+        </Section>
+
+        <Section tone="ink2">
+          <Reveal v="left">
+            <span className="ac-eyebrow">Innovación tecnológica</span>
+          </Reveal>
+          <div style={{ marginTop: "1.2rem" }}>
+            <Headline lines={["Renderizado con", { t: "IA exclusivo", k: "hot" }]} size="lg" />
+          </div>
+          <Reveal v="up" d={100}>
+            <p className="ac-body" style={{ marginTop: "1.4rem" }}>
+              Desarrollada por el equipo de diseño de <strong>UVA Arquitectura</strong> junto a nuestro Ingeniero de Software e IA, <strong>Aleck Martinez</strong>. Hemos entrenado un algoritmo capaz de interpretar tus modelos 3D básicos y transformarlos en renders hiperrealistas en segundos. Solo envía una imagen de tu modelo a nuestro bot en Discord y recibe el resultado final.
             </p>
-          </div>
-        </div>
-      </section>
+          </Reveal>
 
-      {/* Video Section - High Impact */}
-      <section className="py-12 px-4 bg-[#161616] relative">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-           <div className="order-2 md:order-1 space-y-8">
-              <div className="space-y-4">
-                 <h3 className="text-[#9FA6FF] font-bold tracking-widest uppercase text-sm">Comunidad Activa</h3>
-                 <h2 className="text-4xl font-bold leading-tight">No estás solo, estás <span className="text-white border-b-4 border-[#5865F2]">Conectado</span></h2>
-                 <p className="text-gray-400 text-lg">
-                   Accede a una red de profesionales donde resolvemos dudas en tiempo real, compartimos oportunidades y crecemos juntos.
-                 </p>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#222] p-4 rounded-lg border-l-4 border-[#5865F2]">
-                   <div className="text-3xl font-bold text-white mb-1">24/7</div>
-                   <div className="text-sm text-gray-400">Asesoría Constante</div>
+          <div className="ac-cards ac-cards--2">
+            <Reveal v="left">
+              <div>
+                <div className="ac-vid">
+                  <AutoVideo
+                    label="Demostración: generación inteligente de un render"
+                    onPlay={onVideoPlay}
+                    sources={[
+                      { src: "/Humanizar/casa_explotando_render.mov", type: "video/quicktime" },
+                      { src: "/Humanizar/casa_explotando_render.mov", type: "video/mp4" },
+                    ]}
+                  />
                 </div>
-                <div className="bg-[#222] p-4 rounded-lg border-l-4 border-[#5865F2]">
-                   <div className="text-3xl font-bold text-white mb-1">+500</div>
-                   <div className="text-sm text-gray-400">Recursos Exclusivos</div>
-                </div>
+                <h3 className="ac-h3" style={{ marginTop: "1rem" }}>Generación inteligente</h3>
+                <p className="ac-body" style={{ fontSize: "0.95rem", marginTop: "0.4rem" }}>
+                  El algoritmo analiza la geometría, materiales e iluminación de tu modelo 3D paso a paso para construir un render físicamente exacto.
+                </p>
               </div>
-           </div>
-
-           <div className="order-1 md:order-2 flex justify-center">
-             <div className="relative w-full max-w-[300px] rounded-2xl overflow-hidden border-4 border-[#333] shadow-[0_20px_50px_rgba(88,101,242,0.3)] bg-black animate-float">
-                <div className="absolute top-0 inset-x-0 h-6 bg-[#222] z-10 flex justify-center items-center">
-                   <div className="w-16 h-1 bg-[#444] rounded-full"></div>
+            </Reveal>
+            <Reveal v="right">
+              <div>
+                <div className="ac-vid">
+                  <AutoVideo
+                    label="Demostración: animación dinámica de un interior"
+                    onPlay={onVideoPlay}
+                    sources={[
+                      { src: "/Humanizar/bouncy_scale_animation_living_room.mov", type: "video/quicktime" },
+                      { src: "/Humanizar/bouncy_scale_animation_living_room.mov", type: "video/mp4" },
+                    ]}
+                  />
                 </div>
-                <video preload="none" onPlay={onVideoPlay} 
-                  controls 
-                  className="w-full h-auto aspect-[9/16] object-cover"
-                  poster="/Humanizar/UVADiscordImg.jpeg" 
-                >
-                  <source src="/Humanizar/UVADiscordVideo.mov" type="video/quicktime" />
-                  <source src="/Humanizar/UVADiscordVideo.mov" type="video/mp4" />
-                </video>
-             </div>
-           </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="py-24 bg-[#111]">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-center text-3xl md:text-5xl font-bold mb-16">
-            Todo lo que incluye tu membresía
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { title: "Asesoría 24/7", desc: "Mi equipo y yo te ayudamos a resolver dudas de tus proyectos en tiempo real.", icon: "👷‍♂️" },
-              { title: "Ofertas Laborales", desc: "Publicamos vacantes y oportunidades de trabajo todos los lunes y jueves.", icon: "💼" },
-              { title: "Documentos y Plantillas", desc: "Acceso a contratos, presupuestos y formatos listos para usar.", icon: "📑" },
-              { title: "Charlas Semanales", desc: "Sesiones en vivo con expertos sobre temas clave de la profesión.", icon: "🎤" },
-              { title: "Diplomados Incluidos", desc: "Acceso a contenido educativo premium sin costo adicional.", icon: "🎓" },
-              { title: "Biblioteca Digital", desc: "Más de 500 libros y 200 archivos útiles para tu crecimiento.", icon: "📚" }
-            ].map((card, i) => (
-              <div key={i} className="bg-[#1a1a1a] p-8 rounded-2xl border border-[#333] hover:border-[#5865F2] transition-colors group">
-                <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">{card.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-4">{card.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{card.desc}</p>
+                <h3 className="ac-h3" style={{ marginTop: "1rem" }}>Animación dinámica</h3>
+                <p className="ac-body" style={{ fontSize: "0.95rem", marginTop: "0.4rem" }}>
+                  No solo imágenes estáticas. La IA es capaz de procesar y generar secuencias dinámicas para dar vida a tus espacios interiores y exteriores.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* AI Render Section */}
-      <section className="py-24 bg-[#161616] relative overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#5865F2]/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#9FA6FF]/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
-
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-16 space-y-4">
-            <span className="text-[#9FA6FF] font-bold tracking-widest uppercase text-sm">Innovación Tecnológica</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white">
-              Renderizado con <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5865F2] to-[#9FA6FF]">IA Exclusivo</span>
-            </h2>
-            <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-              Desarrollada por el equipo de diseño de <strong className="text-white">UVA Arquitectura</strong> junto a nuestro Ingeniero de Software e IA, <strong className="text-[#9FA6FF]">Aleck Martinez</strong>. Hemos entrenado un algoritmo capaz de interpretar tus modelos 3D básicos y transformarlos en renders hiperrealistas en segundos. Solo envía una imagen de tu modelo a nuestro bot en Discord y recibe el resultado final.
-            </p>
+            </Reveal>
           </div>
 
-          {/* Videos Grid */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="space-y-4">
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video preload="none" onPlay={onVideoPlay} 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/Humanizar/casa_explotando_render.mov" type="video/quicktime" />
-                  <source src="/Humanizar/casa_explotando_render.mov" type="video/mp4" />
-                </video>
-              </div>
-              <h3 className="text-xl font-bold text-white text-center">Generación Inteligente</h3>
-              <p className="text-gray-400 text-center text-sm px-4">El algoritmo analiza la geometría, materiales e iluminación de tu modelo 3D paso a paso para construir un render físicamente exacto.</p>
-            </div>
-            <div className="space-y-4">
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#333] shadow-2xl bg-black">
-                <video preload="none" onPlay={onVideoPlay} 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/Humanizar/bouncy_scale_animation_living_room.mov" type="video/quicktime" />
-                  <source src="/Humanizar/bouncy_scale_animation_living_room.mov" type="video/mp4" />
-                </video>
-              </div>
-              <h3 className="text-xl font-bold text-white text-center">Animación Dinámica</h3>
-              <p className="text-gray-400 text-center text-sm px-4">No solo imágenes estáticas. La IA es capaz de procesar y generar secuencias dinámicas para dar vida a tus espacios interiores y exteriores.</p>
+          <div style={{ marginTop: "clamp(3rem,6vw,5rem)" }}>
+            <Headline lines={["Transformación inmediata"]} size="md" />
+            <Reveal v="up" d={80}>
+              <p className="ac-body" style={{ marginTop: "0.8rem" }}>
+                Pasa el cursor (o toca en móvil) sobre las imágenes para ver la magia de la IA en acción.
+              </p>
+            </Reveal>
+            <div className="ac-cards ac-cards--3" style={{ marginTop: "2rem" }}>
+              <Reveal v="up">
+                <BeforeAfter before="/Humanizar/Casa_exterior_antes.png" after="/Humanizar/Casa_exterior_despues.png" title="Exterior Residencial" tilt={-1.4} />
+              </Reveal>
+              <Reveal v="up" d={110}>
+                <BeforeAfter before="/Humanizar/Living_room_antes.png" after="/Humanizar/Living_room_despues.png" title="Sala de Estar" tilt={1.1} />
+              </Reveal>
+              <Reveal v="up" d={220}>
+                <BeforeAfter before="/Humanizar/BBQ_antes.png" after="/Humanizar/BBQ_despues.png" title="Zona BBQ" tilt={-0.8} />
+              </Reveal>
             </div>
           </div>
+        </Section>
 
-          {/* Before / After Grid */}
-          <div className="space-y-12">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-white mb-2">Transformación Inmediata</h3>
-              <p className="text-gray-400 text-sm">Pasa el cursor (o toca en móvil) sobre las imágenes para ver la magia de la IA en acción.</p>
+        <Section id="pricing" aurora>
+          <div className="ac-price">
+            <div className="ac-stack" style={{ gap: "1.6rem" }}>
+              <Headline lines={["Únete a la", { t: "comunidad", k: "hot" }]} size="lg" />
+              <Reveal v="up" d={100}>
+                <p className="ac-lead">Empieza hoy mismo a transformar tu carrera profesional.</p>
+              </Reveal>
+              <Reveal v="up" d={180}>
+                <p className="ac-pill" style={{ transform: "rotate(1.2deg)" }}>
+                  <span className="ac-dot" />
+                  Únete a cientos de arquitectos conectados
+                </p>
+              </Reveal>
             </div>
-            
-            <div className="grid lg:grid-cols-3 gap-6">
-              <BeforeAfter 
-                before="/Humanizar/Casa_exterior_antes.png" 
-                after="/Humanizar/Casa_exterior_despues.png" 
-                title="Exterior Residencial" 
-              />
-              <BeforeAfter 
-                before="/Humanizar/Living_room_antes.png" 
-                after="/Humanizar/Living_room_despues.png" 
-                title="Sala de Estar" 
-              />
-              <BeforeAfter 
-                before="/Humanizar/BBQ_antes.png" 
-                after="/Humanizar/BBQ_despues.png" 
-                title="Zona BBQ" 
-              />
-            </div>
+            <Ticket
+              stamp="Oferta limitada"
+              anchorLabel="Precio Regular: $20 USD/mes"
+              price="$7"
+              priceSuffix="USD/mes"
+              saveLabel="Sin cláusula de permanencia"
+              guarantee={false}
+              action={
+                <BuyButton href={link} onClick={onCheckout} block size="lg">
+                  Unirme ahora
+                </BuyButton>
+              }
+            />
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* Pricing / Offer Section */}
-      <section id="pricing" className="py-24 px-4 relative overflow-hidden">
-        {/* Background Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#111] via-[#222] to-[#111]"></div>
-        
-        <div className="max-w-4xl mx-auto relative z-10">
-           <div className="bg-[#1a1a1a] border border-[#5865F2]/50 rounded-3xl p-8 md:p-16 shadow-[0_0_60px_rgba(88,101,242,0.15)] relative overflow-hidden text-center">
-             
-             {/* Metallic Shine Effect */}
-             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#fff] to-transparent opacity-50"></div>
-             
-             <div className="absolute top-8 right-8 rotate-12 bg-gradient-to-r from-[#5865F2] to-[#404EED] text-white text-sm font-bold px-4 py-1 rounded shadow-lg hidden md:block">
-               OFERTA LIMITADA
-             </div>
-             
-             <h2 className="text-3xl md:text-5xl font-black mb-2">ÚNETE A LA COMUNIDAD</h2>
-             <p className="text-gray-400 mb-8">Empieza hoy mismo a transformar tu carrera profesional</p>
-
-             <div className="space-y-2 mb-8">
-               <p className="text-gray-500 text-xl line-through">Precio Regular: $20 USD/mes</p>
-               <div className="flex items-center justify-center gap-2">
-                 <span className="text-7xl md:text-8xl font-black text-white tracking-tighter drop-shadow-[0_0_10px_rgba(88,101,242,0.8)]">$7</span>
-                 <div className="flex flex-col items-start">
-                    <span className="text-2xl font-bold text-[#5865F2]">USD</span>
-                    <span className="text-sm text-gray-400">/mes</span>
-                 </div>
-               </div>
-               <p className="text-[#5865F2] font-bold text-lg bg-[#5865F2]/10 inline-block px-4 py-1 rounded-full">
-                 Sin cláusula de permanencia
-               </p>
-             </div>
-
-             <div className="max-w-md mx-auto space-y-6">
-                <a 
-                  href={whatsappLink} onClick={onCheckout}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mt-4 w-full rounded-full bg-[#5865F2] px-5 py-3 text-white font-bold text-center hover:bg-[#4752C4] transition-colors shadow-lg shadow-[#5865F2]/20"
-                >
-                  Unirme Ahora
-                </a>
-                
-                <div className="flex items-center justify-center gap-4 opacity-70">
-                   <div className="flex -space-x-2">
-                     {[1,2,3,4].map(i => (
-                       <div key={i} className="w-8 h-8 rounded-full bg-gray-600 border-2 border-[#1a1a1a]"></div>
-                     ))}
-                   </div>
-                   <p className="text-xs text-gray-400">Únete a cientos de arquitectos conectados</p>
-                </div>
-             </div>
-           </div>
-        </div>
-      </section>
-
-      {/* Sticky Bottom CTA (Mobile/Tablet) */}
-      <div className={`fixed bottom-0 left-0 right-0 bg-[#222] border-t border-[#5865F2]/30 p-4 z-50 transform transition-transform duration-300 md:hidden ${showSticky ? 'translate-y-0' : 'translate-y-full'}`}>
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-xs text-gray-400">Suscripción mensual</p>
-            <p className="text-lg font-bold text-white">$7 USD</p>
-          </div>
-          <a href={whatsappLink} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="bg-[#5865F2] text-white font-bold px-6 py-3 rounded-full text-sm hover:bg-[#4752C4]">
-            Unirme
-          </a>
-        </div>
+        <FinalCta lines={["Tu red de arquitectos", "te espera"]} text="Suscripción mensual de $7 USD, sin cláusula de permanencia.">
+          <BuyButton href={link} onClick={onCheckout} size="lg" tone="ink">
+            Unirme ahora
+          </BuyButton>
+        </FinalCta>
       </div>
-    </div>
+      <SiteFoot whatsapp={link} />
+      <StickyCta small="Suscripción mensual" price="$7 USD">
+        <a href={link} onClick={onCheckout} target="_blank" rel="noopener noreferrer" className="ac-btn">
+          Unirme
+        </a>
+      </StickyCta>
+    </AcademyShell>
   );
 }
