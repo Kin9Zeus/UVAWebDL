@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import SiteShell from "@/components/site/shell";
 import { CountUp, Headline, Marquee, Reveal } from "@/components/academy/kit";
 import type { Metadata } from "next";
+import { OG_IMAGES } from "@/lib/seo";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 
@@ -18,11 +19,13 @@ export const metadata: Metadata = {
       "Explora nuestro portafolio de +50 proyectos de arquitectura residencial, comercial y urbana.",
     url: `${BASE_URL}/proyectos`,
     type: "website",
+    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: "Portafolio de Arquitectura | UVA",
     description: "Galería profesional de proyectos arquitectónicos.",
+    images: OG_IMAGES,
   },
   alternates: { canonical: `${BASE_URL}/proyectos` },
 };
