@@ -12,9 +12,9 @@ export default function LayoutContent({
 }) {
   const pathname = usePathname();
 
-  // Hide Nav and Footer on course landing pages
-  // Logic: Starts with "/cursos/" but is not exactly "/cursos"
-  const isCourseLanding = pathname?.startsWith("/cursos/") && pathname !== "/cursos";
+  // Las landings de Academia son pantallas completas con su propia barra y pie:
+  // cualquier ruta bajo "/cursos/" (no el listado "/cursos") y la landing de la comunidad.
+  const isCourseLanding = (pathname?.startsWith("/cursos/") && pathname !== "/cursos") || pathname === "/comunidad";
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-foreground)]">
