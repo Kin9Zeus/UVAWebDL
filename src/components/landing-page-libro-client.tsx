@@ -25,7 +25,7 @@ const CONTENT: BookContent = {
       { value: "100%", label: "Aplicable" },
     ],
   },
-  video: { poster: "/Humanizar/Vendiendo_Arquitectura_de_0_a_100.PNG", src: "/Humanizar/uva_reel_libro.mov" },
+  video: { poster: "/Humanizar/Vendiendo_Arquitectura_de_0_a_100.PNG", src: "/Humanizar/uva_reel_libro.mp4" },
   learn: [
     { title: "Romper Creencias", desc: "Elimina los bloqueos mentales que frenan tu crecimiento profesional y financiero.", icon: "🧠" },
     { title: "Marca Personal", desc: "Crea y posiciona tu marca como arquitecto para destacar en un mercado saturado.", icon: "⭐" },

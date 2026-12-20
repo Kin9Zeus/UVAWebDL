@@ -259,7 +259,6 @@ export function PhonePlayer({
             ) : (
               video && (
                 <video controls preload="none" poster={video.poster} onPlay={onPlay} aria-label={`Video de presentación: ${alt}`}>
-                  <source src={video.src} type="video/quicktime" />
                   <source src={video.src} type="video/mp4" />
                 </video>
               )
