@@ -102,6 +102,12 @@ Crea `.env.local` con las variables que uses:
 
 Producción: `npm run build && npm start`.
 
+## Navegadores y movimiento
+
+**Piso soportado** (fijado en `browserslist` de `package.json`): Chrome y Edge 111+, Firefox 111+, Safari y iOS Safari 16.4+, Samsung Internet 22+, en cualquier sistema (Windows, macOS, Linux, Android, iOS) y desde 280 px hasta 4K y ultraancho. Las funciones nuevas (`::details-content`, `text-wrap`, `svh`…) son mejora progresiva con respaldo o son prescindibles; sin JavaScript todo el contenido se ve.
+
+La **Academia** (`/cursos`, sus landings y `/comunidad`) tiene su propio sistema visual y de movimiento en `src/components/academy/`. Las animaciones están activas en todos los dispositivos; si el sistema pide menos movimiento se pasa a un modo "suave" (se quitan parallax e inclinación 3D) y un botón en pantalla permite elegir animaciones completas, suaves o pausadas.
+
 ## Licencia
 
 © 2026 Devleck (Aleck Martinez). **Todos los derechos reservados.** El código se publica como caso de estudio de portafolio: puedes leerlo y ejecutarlo en local para evaluarlo, pero no copiarlo, redistribuirlo ni usarlo en otro producto sin permiso escrito. Las marcas, logotipos, fotografías y textos pertenecen a sus respectivos dueños. Ver [LICENSE](LICENSE) · Permisos: contact@devleck.com

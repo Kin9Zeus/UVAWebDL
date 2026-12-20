@@ -526,10 +526,16 @@ h1, h2, h3, h4, h5, h6,
 /* ─── Reduced Motion ──────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  /* La Academia (.ac) tiene su propia política de movimiento (modo "suave" + botón para elegir),
+     por eso queda fuera de esta regla global. */
+  :not(.ac, .ac *),
+  :not(.ac, .ac *)::before,
+  :not(.ac, .ac *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  html {
     scroll-behavior: auto !important;
   }
 }
