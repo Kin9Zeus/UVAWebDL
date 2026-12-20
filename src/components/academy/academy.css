@@ -1762,54 +1762,6 @@
 .ach-stats .ac-sw__c {
   min-height: 3.6rem;
 }
-.ach-rows {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(2rem, 5vw, 3.5rem);
-  display: grid;
-  gap: 1rem;
-  transform: rotate(-2.4deg);
-  width: 112%;
-  margin-left: -6%;
-}
-.ach-cov {
-  position: relative;
-  width: clamp(13rem, 28vw, 21rem);
-  margin-inline: clamp(0.5rem, 1.2vw, 0.9rem);
-  aspect-ratio: 16 / 10;
-  border-radius: 1.1rem;
-  overflow: hidden;
-  border: 4px solid #fff;
-  background: var(--ink-3);
-  box-shadow: 0 0.35rem 0 rgba(0, 0, 0, 0.5);
-  transform: rotate(var(--r, 0deg));
-  transition: transform 0.5s var(--spring);
-}
-.ach-cov:hover {
-  transform: rotate(0deg) scale(1.05);
-}
-.ach-cov img {
-  object-fit: cover;
-}
-.ach-cov span {
-  position: absolute;
-  left: 0.5rem;
-  bottom: 0.5rem;
-  max-width: calc(100% - 1rem);
-  padding: 0.2rem 0.6rem;
-  border-radius: 0.4rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-d);
-  font-weight: 800;
-  font-size: 0.82rem;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .ach-bar {
   position: sticky;
   top: 3rem; /* alto de la barra global ya encogida (al hacer scroll) */

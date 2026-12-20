@@ -76,15 +76,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
 
   const sections = GROUPS.map((g) => ({ g, items: filtered.filter((c) => groupOf(c).id === g.id) })).filter((s) => s.items.length);
 
-  const covers = courses.map((c) => c);
-  const half = Math.ceil(covers.length / 2);
-  const coverItem = (c: Course, i: number) => (
-    <div key={c.id} className="ach-cov" style={{ "--r": `${i % 2 ? 2.2 : -2.2}deg` } as CSSVars}>
-      <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 21rem, 14rem" />
-      <span>{c.title}</span>
-    </div>
-  );
-
   const searchBox = (id: string, cls: string) => (
     <div className={`ach-search ${cls}`}>
       <label className="ac-sr" htmlFor={id}>
@@ -154,10 +145,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
               ))}
             </div>
           </div>
-        </div>
-        <div className="ach-rows" aria-hidden="true">
-          <Marquee items={covers.slice(0, half).map(coverItem)} speed={70} />
-          <Marquee items={covers.slice(half).map((c, i) => coverItem(c, i + 1))} speed={84} reverse />
         </div>
         <SpinBadge text="ACADEMIA UVA • APRENDE HOY • " className="ach-spin">
           ✱
