@@ -23,13 +23,13 @@ interface ChatHistory {
 const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "model",
-  text: "¡Hola! 👋 Soy el asistente de **UVA Arquitectura**. Puedo ayudarte con información sobre nuestros cursos, servicios de arquitectura, asesorías y más. ¿En qué puedo ayudarte hoy?",
+  text: "¡Hola! 👋 Soy el asistente de **UVA Arquitectura**. Puedo ayudarte con información sobre nuestros diplomados, servicios de arquitectura, asesorías y más. ¿En qué puedo ayudarte hoy?",
   timestamp: Date.now(),
 };
 
 const QUICK_ACTIONS = [
   { label: "Servicios", value: "¿Qué servicios de arquitectura ofrecen?" },
-  { label: "Cursos", value: "¿Qué cursos tienen disponibles?" },
+  { label: "Diplomados", value: "¿Qué diplomados tienen disponibles?" },
   { label: "Asesoría", value: "Quiero agendar una asesoría 1 a 1" },
   { label: "Contacto", value: "¿Cómo puedo contactar al equipo?" },
 ];

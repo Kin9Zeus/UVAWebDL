@@ -10,7 +10,7 @@ const course = courses.find((c) => c.id === SLUG)!;
 export const metadata = buildCourseMetadata(
   course,
   SLUG,
-  "Curso de SketchUp — Modelado Arquitectónico desde Cero"
+  "Diplomado en SketchUp — Modelado Arquitectónico desde Cero"
 );
 
 export default async function SketchupPage() {

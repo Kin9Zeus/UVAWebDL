@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | UVA Arquitectura",
   },
   description:
-    "Plataforma profesional de arquitectura, diseño y educación en Colombia. Cursos, diplomados, proyectos de alto nivel y servicios de arquitectura residencial, comercial y urbana.",
+    "Plataforma profesional de arquitectura, diseño y educación en Colombia. Diplomados, proyectos de alto nivel y servicios de arquitectura residencial, comercial y urbana.",
   keywords: [
     "arquitectura Colombia",
     "cursos de arquitectura online",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "UVA — Unidad Vectorial de Arquitectura",
     description:
-      "Plataforma profesional de arquitectura, diseño y educación en Colombia. Cursos, diplomados, proyectos y servicios de arquitectura.",
+      "Plataforma profesional de arquitectura, diseño y educación en Colombia. Diplomados, proyectos y servicios de arquitectura.",
     url: BASE_URL,
     siteName: "UVA Arquitectura",
     locale: "es_CO",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "UVA — Unidad Vectorial de Arquitectura",
     description:
-      "Cursos, diplomados, proyectos y servicios de arquitectura en Colombia.",
+      "Diplomados, proyectos y servicios de arquitectura en Colombia.",
     images: ["/logo-uva.png"],
   },
   robots: {

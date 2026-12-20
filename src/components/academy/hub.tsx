@@ -19,24 +19,21 @@ type Group = {
   blurb: string;
   c: string;
   on: string;
-  match: (c: Course) => boolean;
 };
 
-/** Orden de las secciones; el primero que coincide gana (la comunidad y las asesorías antes que "curso"). */
+/** Secciones del catálogo: todo lo formativo es un diplomado; libros, asesorías y comunidad van aparte. */
 const GROUPS: Group[] = [
-  { id: "diplomados", label: "Diplomados", one: "Diplomado", blurb: "Programas largos con mentoría, plantillas y certificación.", c: "#2b3bff", on: "#ffffff", match: (c) => c.id.startsWith("diplomado") },
-  { id: "cursos", label: "Cursos", one: "Curso", blurb: "Herramientas y oficios concretos, en vivo y con grabaciones.", c: "#ff4b2b", on: "#0b0b0c", match: () => true },
-  { id: "libros", label: "Libros", one: "Libro", blurb: "Guías digitales para vender mejor tu arquitectura.", c: "#ff3da5", on: "#0b0b0c", match: (c) => c.id.includes("libro") },
-  { id: "asesorias", label: "Asesorías", one: "Asesoría", blurb: "Sesiones 1 a 1 sobre tu proyecto o tu empresa.", c: "#c6ff3d", on: "#0b0b0c", match: (c) => c.id.includes("asesoria") },
-  { id: "comunidad", label: "Comunidad", one: "Comunidad", blurb: "Una red de arquitectos en Discord.", c: "#14d1ff", on: "#0b0b0c", match: (c) => c.id.includes("comunidad") },
+  { id: "diplomados", label: "Diplomados", one: "Diplomado", blurb: "Formación práctica, en vivo y con grabaciones, para dominar una herramienta o un oficio.", c: "#2b3bff", on: "#ffffff" },
+  { id: "libros", label: "Libros", one: "Libro", blurb: "Guías digitales para vender mejor tu arquitectura.", c: "#ff3da5", on: "#0b0b0c" },
+  { id: "asesorias", label: "Asesorías", one: "Asesoría", blurb: "Sesiones 1 a 1 sobre tu proyecto o tu empresa.", c: "#c6ff3d", on: "#0b0b0c" },
+  { id: "comunidad", label: "Comunidad", one: "Comunidad", blurb: "Una red de arquitectos en Discord.", c: "#14d1ff", on: "#0b0b0c" },
 ];
 
 function groupOf(c: Course): Group {
-  if (c.id.includes("comunidad")) return GROUPS[4];
-  if (c.id.includes("asesoria")) return GROUPS[3];
-  if (c.id.includes("libro")) return GROUPS[2];
-  if (c.id.startsWith("diplomado")) return GROUPS[0];
-  return GROUPS[1];
+  if (c.id.includes("comunidad")) return GROUPS[3];
+  if (c.id.includes("asesoria")) return GROUPS[2];
+  if (c.id.includes("libro")) return GROUPS[1];
+  return GROUPS[0];
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -76,15 +73,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
 
   const sections = GROUPS.map((g) => ({ g, items: filtered.filter((c) => groupOf(c).id === g.id) })).filter((s) => s.items.length);
 
-  const covers = courses.map((c) => c);
-  const half = Math.ceil(covers.length / 2);
-  const coverItem = (c: Course, i: number) => (
-    <div key={c.id} className="ach-cov" style={{ "--r": `${i % 2 ? 2.2 : -2.2}deg` } as CSSVars}>
-      <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 21rem, 14rem" />
-      <span>{c.title}</span>
-    </div>
-  );
-
   const searchBox = (id: string, cls: string) => (
     <div className={`ach-search ${cls}`}>
       <label className="ac-sr" htmlFor={id}>
@@ -98,7 +86,7 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
           setTyped(e.target.value);
           setTouched(true);
         }}
-        placeholder="Buscar cursos, libros, asesorías…"
+        placeholder="Buscar diplomados, libros, asesorías…"
         autoComplete="off"
         enterKeyHint="search"
       />
@@ -125,7 +113,7 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
               <Headline as="h1" size="xl" lines={["Academia UVA:", { t: "aprende a vivir", k: "hot" }, "de tu arquitectura"]} />
               <Squiggle />
               <p className="ac-lead">
-                Contenido de alto impacto diseñado para arquitectos y diseñadores que quieren escalar su carrera y su negocio: {courses.length} programas entre diplomados, cursos, libros, asesorías y comunidad.
+                Contenido de alto impacto diseñado para arquitectos y diseñadores que quieren escalar su carrera y su negocio: {courses.length} programas entre diplomados, libros, asesorías y comunidad.
               </p>
               <div className="ac-cta-row">
                 <Magnetic>
@@ -154,10 +142,6 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
               ))}
             </div>
           </div>
-        </div>
-        <div className="ach-rows" aria-hidden="true">
-          <Marquee items={covers.slice(0, half).map(coverItem)} speed={70} />
-          <Marquee items={covers.slice(half).map((c, i) => coverItem(c, i + 1))} speed={84} reverse />
         </div>
         <SpinBadge text="ACADEMIA UVA • APRENDE HOY • " className="ach-spin">
           ✱

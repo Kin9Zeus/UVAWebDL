@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contacto | UVA Arquitectura",
     description:
-      "Contáctanos para consultoría, cursos o servicios de arquitectura.",
+      "Contáctanos para consultoría, diplomados o servicios de arquitectura.",
     url: `${BASE_URL}/contacto`,
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "Contacto | UVA Arquitectura",
-    description: "Contáctanos para consultoría, cursos o servicios.",
+    description: "Contáctanos para consultoría, diplomados o servicios.",
   },
   alternates: { canonical: `${BASE_URL}/contacto` },
 };

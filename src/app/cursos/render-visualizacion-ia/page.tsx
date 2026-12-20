@@ -11,7 +11,7 @@ const course = courses.find((c) => c.id === SLUG)!;
 export const metadata = buildCourseMetadata(
   course,
   SLUG,
-  "Render y Visualización Arquitectónica con IA"
+  "Diplomado en Render y Visualización Arquitectónica con IA"
 );
 
 export default async function RenderVisualizacionIAPage() {

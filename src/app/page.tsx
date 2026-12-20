@@ -74,7 +74,7 @@ export default function Home() {
                 href="/cursos"
                 className="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all"
               >
-                Ver cursos
+                Ver diplomados
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </Link>
               <Link
@@ -123,13 +123,13 @@ export default function Home() {
           </div>
 
           <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Cursos */}
+            {/* Diplomados */}
             <Link href="/cursos" className="group card-lift-gold rounded-2xl border border-[var(--neutral-200)] p-6 bg-[var(--surface)] relative overflow-hidden">
               <div className="flex items-center gap-3 mb-3">
                 <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--color-secondary)]/[0.08]">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </span>
-                <h3 className="font-semibold text-[var(--foreground)]">Cursos y diplomados</h3>
+                <h3 className="font-semibold text-[var(--foreground)]">Diplomados</h3>
               </div>
               <p className="text-sm text-[var(--neutral-500)] leading-relaxed">Formación profesional en arquitectura y gestión de proyectos.</p>
               <div className="mt-4 flex items-center gap-1.5 text-xs font-medium text-[var(--color-secondary)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
