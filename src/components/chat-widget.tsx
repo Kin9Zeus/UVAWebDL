@@ -66,7 +66,6 @@ export default function ChatWidget() {
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 300);
-      setHasUnread(false);
     }
   }, [isOpen]);
 
@@ -163,7 +162,10 @@ export default function ChatWidget() {
       {/* On mobile: bottom-24 to clear sticky CTA banners on landing pages.
           On md+: bottom-5 (normal position, no sticky banner). */}
       <button
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setHasUnread(false);
+          setIsOpen((prev) => !prev);
+        }}
         className="fixed bottom-24 md:bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
         style={{
           background: "#f3c609",
