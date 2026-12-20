@@ -34,7 +34,7 @@ export default function ContactoPage() {
               Contacto
             </p>
             <Headline as="h1" size="xl" lines={["Hablemos", { t: "de tu", s: true }, { t: "proyecto", k: "hot" }]} />
-            <p className="ac-lead">Hablemos de tu proyecto — respuesta en 24–48 horas.</p>
+            <p className="ac-lead">Hablemos de tu proyecto — respuesta en <span style={{ whiteSpace: "nowrap" }}>24–48 horas</span>.</p>
             <div className="ac-cta-row">
               <Magnetic>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ac-btn ac-btn--lg">

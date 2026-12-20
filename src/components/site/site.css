@@ -343,6 +343,9 @@
   color: #000;
 }
 /* Palabra gigante recortada por el borde inferior (decorativa) */
+.st-foot__word::before {
+  content: attr(data-w);
+}
 .st-foot__word {
   margin: 1.2rem 0 -0.16em;
   font-family: var(--font-d);
@@ -701,7 +704,6 @@
   font-weight: 700;
   font-size: 0.78rem;
   line-height: 1.32;
-  opacity: 0.92;
 }
 .st-tile__go {
   position: absolute;
@@ -1626,6 +1628,9 @@
   display: grid;
   gap: clamp(1.2rem, 3vw, 2rem);
   justify-items: start;
+}
+.st-404__n::before {
+  content: attr(data-w);
 }
 .st-404__n {
   position: absolute;

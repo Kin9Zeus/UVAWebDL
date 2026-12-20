@@ -34,6 +34,7 @@ export default async function YouTubeLatest({ handle = (process.env["YOUTUBE_CHA
               src={`https://www.youtube.com/embed/${v.id}`}
               title={v.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
               loading="lazy"
             />
           </div>

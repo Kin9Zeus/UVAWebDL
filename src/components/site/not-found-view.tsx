@@ -13,9 +13,7 @@ export default function NotFoundView() {
   return (
     <SiteShell landmark={!wrapped} cursor={false}>
       <section className="ac-sec ac-sec--tomato st-404">
-        <p className="st-404__n" aria-hidden="true">
-          404
-        </p>
+        <p className="st-404__n" aria-hidden="true" data-w="404" />
         <div className="ac-wrap st-404__in">
           <Headline as="h1" size="xxl" lines={["Página", { t: "no", s: true }, { t: "encontrada", k: "hot" }]} />
           <p className="ac-lead">El enlace está roto o la página cambió de lugar. Vuelve al inicio o explora los diplomados.</p>

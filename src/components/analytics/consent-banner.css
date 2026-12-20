@@ -33,6 +33,12 @@
   font-size: 0.92rem;
   line-height: 1.5;
 }
+@media (max-width: 859px) {
+  /* deja libre el hueco del botón flotante del chat */
+  .uva-consent__tx {
+    padding-right: 3.8rem;
+  }
+}
 .uva-consent__tx a {
   font-weight: 700;
   text-decoration: underline;

@@ -17,7 +17,7 @@
   --sun: #fff200;
   --red: #e5382b;
   --red-ink: #cf2a1c;
-  --magenta: #d4147a;
+  --magenta: #c20f6c;
   --green: #1d6b3a;
   --green-2: #46b04a;
   --tomato-bg: #d52c1c;
@@ -256,4 +256,10 @@
 }
 .ac h3 {
   letter-spacing: -0.025em;
+}
+
+/* Contraste: sobre los campos de color saturado el texto secundario va a opacidad plena */
+.ach-card__desc,
+.ach-card__price small {
+  opacity: 1;
 }

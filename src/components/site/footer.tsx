@@ -137,9 +137,7 @@ export default function SiteFooter() {
           </p>
         </div>
       </div>
-      <p className="st-foot__word" aria-hidden="true">
-        Arquitectura
-      </p>
+      <p className="st-foot__word" aria-hidden="true" data-w="Arquitectura" />
     </footer>
   );
 }

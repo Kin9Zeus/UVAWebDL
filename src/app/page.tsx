@@ -295,7 +295,7 @@ export default function Home() {
               <Lasso kind="loop" className="st-final__lasso" />
             </div>
             <Reveal v="up" d={120}>
-              <p className="ac-lead">Cuéntanos tu idea y te respondemos en 24–48 horas.</p>
+              <p className="ac-lead">Cuéntanos tu idea y te respondemos en <span style={{ whiteSpace: "nowrap" }}>24–48 horas</span>.</p>
             </Reveal>
             <Reveal v="scale" d={220}>
               <div className="ac-cta-row">
