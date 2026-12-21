@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/hero.jpg" alt="Portada de uvarq.com: «UVA — Unidad Vectorial de Arquitectura» sobre una casa contemporánea, con las cifras +50 proyectos, +10K estudiantes y +13 años" width="100%" />
+<img src="docs/readme/hero.jpg" alt="Portada de uvarq.com: «UVA — Unidad Vectorial de Arquitectura» sobre una casa contemporánea, con las cifras +50 proyectos, +20K estudiantes y +13 años" width="100%" />
 
 # UVA Web 2.0
 

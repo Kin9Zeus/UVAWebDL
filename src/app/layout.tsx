@@ -127,7 +127,7 @@ export default function RootLayout({
             url: BASE_URL,
             logo: `${BASE_URL}/logo-uva.png`,
             description:
-              "Plataforma profesional de arquitectura, diseño y educación en Colombia. +13 años de experiencia, +10,000 estudiantes formados.",
+              "Plataforma profesional de arquitectura, diseño y educación en Colombia. +13 años de experiencia, +20,000 estudiantes formados.",
             foundingDate: "2012",
             founder: {
               "@type": "Person",

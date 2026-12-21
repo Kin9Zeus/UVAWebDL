@@ -33,7 +33,7 @@ export const landings: Record<string, LandingData> = {
       eyebrow: "Prueba Social",
       heading: (
         <>
-          Más de <Mark>10k personas</Mark> han comprado nuestros programas
+          Más de <Mark>20k personas</Mark> han comprado nuestros programas
         </>
       ),
       text: "Aprende con una metodología probada. No solo te enseñamos el software, te enseñamos a aplicarlo en flujos de trabajo reales.",
@@ -447,7 +447,7 @@ export const landings: Record<string, LandingData> = {
         "Clases en vivo + grabaciones",
       ],
       note: [
-        "🤓 Más de 10.000 estudiantes ya han tomado nuestros programas",
+        "🤓 Más de 20.000 estudiantes ya han tomado nuestros programas",
         "✅ Garantía del 100% si no cumple tus expectativas",
       ],
       anchor: 280,

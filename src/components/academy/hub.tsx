@@ -127,7 +127,7 @@ export default function AcademyHub({ courses }: { courses: Course[] }) {
             </div>
             <div className="ach-stats">
               {[
-                { v: "+10.000", l: "estudiantes formados" },
+                { v: "+20.000", l: "estudiantes formados" },
                 { v: "+13", l: "años de experiencia" },
                 { v: String(courses.length), l: "programas en la Academia" },
               ].map((s, i) => (

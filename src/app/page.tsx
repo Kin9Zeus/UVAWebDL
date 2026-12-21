@@ -93,7 +93,7 @@ export default function Home() {
                 <span className="text-xs text-white/45 uppercase tracking-[0.15em]">Proyectos</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>+10K</span>
+                <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>+20K</span>
                 <div className="w-px h-8 bg-white/15" />
                 <span className="text-xs text-white/45 uppercase tracking-[0.15em]">Estudiantes</span>
               </div>
