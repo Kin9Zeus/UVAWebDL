@@ -52,7 +52,7 @@ const catalog = [
 
 const text = `# UVA — Unidad Vectorial de Arquitectura
 
-> Plataforma profesional de arquitectura, diseño y educación en Colombia. +13 años de experiencia, +10,000 estudiantes formados, +50 proyectos ejecutados.
+> Plataforma profesional de arquitectura, diseño y educación en Colombia. +13 años de experiencia, +20,000 estudiantes formados, +50 proyectos ejecutados.
 
 <!-- Archivo generado por scripts/generate-llms.mts (npm run llms). No editar a mano. -->
 
