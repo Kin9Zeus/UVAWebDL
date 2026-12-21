@@ -4,6 +4,8 @@ export type Project = {
   description: string;
   images: string[];
   category?: string;
+  /** Encuadre (object-position) de la portada cuando la foto no es apaisada, p. ej. "50% 20%". */
+  featuredPosition?: string;
   /** Ficha técnica opcional: se muestra bajo la descripción. */
   details?: { label: string; value: string }[];
 };
@@ -15,15 +17,15 @@ export const projects: Project[] = [
     description:
       "Un pedazo de Cartagena en el corazón de Pereira. La Heroica Bar trae el ambiente de la ciudad amurallada a la Avenida Circunvalar sin copiarla: la cuenta a través de la luz, el color y la materia.\n\nArcos color terracota enmarcan el acceso y la terraza abierta a la avenida. La barra, revestida en listones de madera con luz cálida indirecta en la base, organiza el espacio y lo convierte en el centro del encuentro.\n\nLas baldosas de patrones geométricos y las texturas de inspiración árabe recuerdan a los inmigrantes del Medio Oriente, los «turcos», que llegaron a la costa Caribe a comienzos del siglo XX. Murales con caligrafía, retratos de palenqueras y bombillas de filamento completan una atmósfera cálida que cobra vida al caer la noche.",
     images: [
-      "/projects/La-Heroica-Bar/1.jpg",
-      "/projects/La-Heroica-Bar/2.jpg",
       "/projects/La-Heroica-Bar/3.jpg",
+      "/projects/La-Heroica-Bar/2.jpg",
+      "/projects/La-Heroica-Bar/9.jpg",
+      "/projects/La-Heroica-Bar/1.jpg",
       "/projects/La-Heroica-Bar/4.jpg",
       "/projects/La-Heroica-Bar/5.jpg",
       "/projects/La-Heroica-Bar/6.jpg",
       "/projects/La-Heroica-Bar/7.jpg",
       "/projects/La-Heroica-Bar/8.jpg",
-      "/projects/La-Heroica-Bar/9.jpg",
       "/projects/La-Heroica-Bar/10.jpg",
       "/projects/La-Heroica-Bar/11.jpg",
       "/projects/La-Heroica-Bar/12.jpg",
@@ -34,6 +36,8 @@ export const projects: Project[] = [
       "/projects/La-Heroica-Bar/17.jpg",
     ],
     category: "hospitalidad",
+    // La portada es la entrada (foto vertical): se encuadra para que entren el letrero y el arco.
+    featuredPosition: "50% 20%",
     details: [
       { label: "Tipología", value: "Bar · interiorismo comercial" },
       { label: "Ubicación", value: "Av. Circunvalar, Pereira, Risaralda" },
