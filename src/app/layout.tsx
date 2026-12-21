@@ -3,7 +3,6 @@ import { Inter, Outfit } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import LayoutContent from "@/components/layout-content";
-import { displayFont } from "@/components/academy/font";
 import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 import ConsentBanner from "@/components/analytics/ConsentBanner";
@@ -109,7 +108,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${inter.variable} ${outfit.variable} ${displayFont.variable} antialiased`}>
+      <body className={`${inter.variable} ${outfit.variable} antialiased`}>
         <GoogleTagManager gtmId={GTM_ID} />
         <GoogleAnalytics gaId={GA_ID} />
         <Suspense fallback={null}>

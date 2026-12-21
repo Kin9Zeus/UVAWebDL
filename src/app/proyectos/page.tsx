@@ -1,9 +1,6 @@
 import { projects } from "@/lib/data/projects";
 import ProjectCard from "@/components/project-card";
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import SiteShell from "@/components/site/shell";
-import { CountUp, Headline, Marquee, Reveal } from "@/components/academy/kit";
 import type { Metadata } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
@@ -27,8 +24,6 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE_URL}/proyectos` },
 };
 
-type CSSVars = CSSProperties & Record<`--${string}`, string | number | undefined>;
-
 export default function ProyectosPage() {
   const order = [
     "maracay-ciudad-campestre",
@@ -45,72 +40,73 @@ export default function ProyectosPage() {
   const totalImages = projects.reduce((acc, p) => acc + p.images.length, 0);
 
   return (
-    <SiteShell>
-      {/* ════════ Hero ════════ */}
-      <section className="ac-sec st-hero st-hero--page">
-        <div className="st-hero__bg">
+    <section>
+      {/* ════════ Hero Section ════════ */}
+      <div className="relative overflow-hidden">
+        <div className="relative min-h-[45vh] sm:min-h-[50vh] lg:min-h-[55vh]">
           <Image
             src="/projects/La-Mahaus/5.jpg"
             alt="Proyectos UVA — Arquitectura premium"
             fill
             priority
             sizes="100vw"
+            className="object-cover"
           />
+          <div className="hero-gradient absolute inset-0" />
+          <div className="grain-overlay absolute inset-0" />
         </div>
-        <div className="st-hero__shade" aria-hidden="true" />
-        <div className="ac-wrap st-hero__grid">
-          <div className="st-hero__copy">
-            <p className="ac-pill">
-              <span className="ac-dot" />
-              Portafolio
-            </p>
-            <Headline as="h1" size="xl" lines={["Proyectos", { t: "UVA", k: "hot" }]} />
-            <p className="ac-lead">
-              Galería profesional de arquitectura, diseño y urbanismo. Cada proyecto refleja nuestra pasión por crear espacios que transforman vidas.
-            </p>
+        <div className="absolute inset-0 flex items-end">
+          <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+            <div className="text-white max-w-2xl animate-reveal-up">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-px bg-[var(--color-accent)]" />
+                <span className="text-xs uppercase tracking-[0.15em] text-white/50">Portafolio</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight">
+                Proyectos UVA
+              </h1>
+              <p className="mt-3 text-sm sm:text-base text-white/65 max-w-lg leading-relaxed">
+                Galería profesional de arquitectura, diseño y urbanismo. Cada proyecto refleja nuestra pasión por crear espacios que transforman vidas.
+              </p>
+            </div>
           </div>
-          <div className="st-stats">
-            {[
-              { v: String(projects.length), l: "Proyectos", c: "var(--accent)", on: "var(--on-accent)" },
-              { v: String(totalImages), l: "Fotografías", c: "var(--cobalt)", on: "#fff" },
-            ].map((s, i) => (
-              <Reveal key={s.l} v="scale" d={i * 110}>
-                <div className="ac-sw" style={{ "--r": `${i % 2 ? 1.8 : -1.8}deg`, "--c": s.c, "--on-c": s.on } as CSSVars}>
-                  <div className="ac-sw__c">
-                    <CountUp value={s.v} />
-                  </div>
-                  <p className="ac-sw__l">{s.l}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════ Cinta de categorías ════════ */}
-      <div className="ac-sec ac-band st-band">
-        <p className="ac-sr">Residencial, Comercial, Glamping, Salud y Urbanismo</p>
-        <div aria-hidden="true">
-          <Marquee
-            speed={50}
-            items={["Residencial", "Comercial", "Glamping", "Salud", "Urbanismo"].flatMap((w, i) => [
-              <span key={`w${i}`}>{w}</span>,
-              <span key={`s${i}`} className="ac-mq__star" style={{ fontSize: "clamp(1.6rem,4vw,3rem)" }}>
-                ✱
-              </span>,
-            ])}
-          />
         </div>
       </div>
 
-      {/* ════════ Lista de proyectos: un campo de color por proyecto ════════ */}
-      {sorted.map((p, idx) => (
-        <section key={p.id} className={`ac-sec st-projsec ${idx % 2 ? "ac-sec--cream" : "ac-sec--white"}`}>
-          <div className="ac-wrap">
-            <ProjectCard project={p} index={idx} />
+      {/* ════════ Stats Bar ════════ */}
+      <div className="border-b border-[var(--neutral-200)] bg-[var(--surface)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+            <div className="flex items-center gap-2.5">
+              <span className="text-2xl font-bold text-[var(--foreground)]" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>
+                {projects.length}
+              </span>
+              <span className="text-xs text-[var(--neutral-500)] uppercase tracking-[0.1em]">Proyectos</span>
+            </div>
+            <div className="w-px h-6 bg-[var(--neutral-200)]" />
+            <div className="flex items-center gap-2.5">
+              <span className="text-2xl font-bold text-[var(--foreground)]" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>
+                {totalImages}
+              </span>
+              <span className="text-xs text-[var(--neutral-500)] uppercase tracking-[0.1em]">Fotografías</span>
+            </div>
+            <div className="w-px h-6 bg-[var(--neutral-200)] hidden sm:block" />
+            <div className="flex items-center gap-2 hidden sm:flex">
+              <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
+              <span className="text-xs text-[var(--neutral-500)]">Residencial · Comercial · Glamping · Salud · Urbanismo</span>
+            </div>
           </div>
-        </section>
-      ))}
-    </SiteShell>
+        </div>
+      </div>
+
+      {/* ════════ Projects List ════════ */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div className="space-y-14 sm:space-y-20">
+          {sorted.map((p, idx) => (
+            <ProjectCard key={p.id} project={p} index={idx} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
