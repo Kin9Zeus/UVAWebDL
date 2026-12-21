@@ -8,7 +8,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 export const metadata: Metadata = {
   title: "Portafolio de Proyectos Arquitectónicos",
   description:
-    "Galería profesional de proyectos de arquitectura por UVA: diseño residencial, comercial, glamping, salud y urbanismo en Colombia.",
+    "Galería profesional de proyectos de arquitectura por UVA: diseño residencial, comercial, hospitalidad, glamping, salud y urbanismo en Colombia.",
   openGraph: {
     title: "Proyectos de Arquitectura | UVA",
     description:
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 
 export default function ProyectosPage() {
   const order = [
+    "la-heroica-bar",
     "maracay-ciudad-campestre",
     "selva-negra",
     "casa-de-las-arenas",
@@ -93,7 +94,7 @@ export default function ProyectosPage() {
             <div className="w-px h-6 bg-[var(--neutral-200)] hidden sm:block" />
             <div className="flex items-center gap-2 hidden sm:flex">
               <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
-              <span className="text-xs text-[var(--neutral-500)]">Residencial · Comercial · Glamping · Salud · Urbanismo</span>
+              <span className="text-xs text-[var(--neutral-500)]">Residencial · Comercial · Hospitalidad · Glamping · Salud · Urbanismo</span>
             </div>
           </div>
         </div>
