@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { OG_IMAGES } from "@/lib/seo";
 import JsonLd from "@/components/json-ld";
 import { courses } from "@/lib/data/courses";
+import { displayFont } from "@/components/academy/font";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 
@@ -15,13 +15,11 @@ export const metadata: Metadata = {
       "Formación profesional de alto impacto para arquitectos: Revit, Render, Gerencia de Proyectos, Diseño Interior, Libros y Mentorías.",
     url: `${BASE_URL}/cursos`,
     type: "website",
-    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: "Academia UVA | Arquitectura y Diseño",
     description: "Diplomados online, libros y mentorías para arquitectos y diseñadores.",
-    images: OG_IMAGES,
   },
   alternates: { canonical: `${BASE_URL}/cursos` },
 };
@@ -43,9 +41,9 @@ export default function CursosLayout({
   };
 
   return (
-    <>
+    <div className={displayFont.variable}>
       <JsonLd data={courseItemList} />
       {children}
-    </>
+    </div>
   );
 }

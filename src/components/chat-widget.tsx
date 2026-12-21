@@ -168,13 +168,13 @@ export default function ChatWidget() {
         }}
         className="fixed bottom-24 md:bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
         style={{
-          background: "#f3c609",
-          boxShadow: "0 4px 0 #0b0b0c, 0 10px 24px rgba(0,0,0,0.3)",
+          background: "linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark))",
+          boxShadow: "0 4px 20px rgba(102,97,171,0.35), 0 2px 8px rgba(0,0,0,0.15)",
         }}
         aria-label={isOpen ? "Cerrar chat" : "Abrir chat de asistencia"}
       >
         {/* Chat icon / Close icon */}
-        <div className="relative w-6 h-6 text-[#0b0b0c]">
+        <div className="relative w-6 h-6 text-white">
           <svg
             width="24"
             height="24"
@@ -205,7 +205,7 @@ export default function ChatWidget() {
 
         {/* Unread badge */}
         {hasUnread && !isOpen && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#e5382b] border-2 border-white animate-pulse" />
+          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--color-accent)] border-2 border-white animate-pulse" />
         )}
       </button>
 
@@ -220,8 +220,8 @@ export default function ChatWidget() {
         }`}
         style={{
           height: "min(520px, calc(100vh - 180px))",
-          boxShadow: "6px 6px 0 #f3c609, 0 12px 50px rgba(0,0,0,0.25)",
-          border: "2px solid #0b0b0c",
+          boxShadow: "0 12px 50px rgba(0,0,0,0.15), 0 4px 20px rgba(0,0,0,0.08)",
+          border: "1px solid var(--neutral-200)",
         }}
         role="dialog"
         aria-label="Chat de asistencia UVA"
@@ -230,20 +230,20 @@ export default function ChatWidget() {
         <div
           className="shrink-0 px-5 py-4 flex items-center gap-3"
           style={{
-            background: "#0b0b0c",
+            background: "linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark))",
           }}
         >
           {/* Avatar */}
-          <div className="w-10 h-10 rounded-full bg-[#f3c609] flex items-center justify-center shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <div className="w-10 h-10 rounded-full bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-white font-extrabold text-sm leading-tight" style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}>UVA Asistente</h3>
+            <h3 className="text-white font-semibold text-sm leading-tight">UVA Asistente</h3>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-white/75 text-[11px]">En línea</span>
+              <span className="text-white/60 text-[11px]">En línea</span>
             </div>
           </div>
           <button
@@ -260,7 +260,7 @@ export default function ChatWidget() {
         {/* ─── Messages ─── */}
         <div
           ref={chatContainerRef}
-          className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[#fdf0d2]"
+          className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[var(--surface-warm)]"
           style={{ scrollbarWidth: "thin" }}
         >
           {messages.map((msg) => (
@@ -271,12 +271,12 @@ export default function ChatWidget() {
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   msg.role === "user"
-                    ? "bg-[#f3c609] text-[#0b0b0c] font-medium rounded-br-md"
-                    : "bg-white border-2 border-[#0b0b0c] text-[#0b0b0c] rounded-bl-md"
+                    ? "bg-[var(--color-secondary)] text-white rounded-br-md"
+                    : "bg-[var(--surface)] border border-[var(--neutral-200)] text-[var(--foreground)] rounded-bl-md"
                 }`}
                 style={
                   msg.role === "user"
-                    ? { boxShadow: "0 2px 0 rgba(11,11,12,0.85)" }
+                    ? { boxShadow: "0 2px 8px rgba(102,97,171,0.2)" }
                     : { boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }
                 }
               >
@@ -301,12 +301,12 @@ export default function ChatWidget() {
 
         {/* ─── Quick Actions (only at start) ─── */}
         {messages.length <= 1 && !isLoading && (
-          <div className="shrink-0 px-4 py-2 bg-[#fdf0d2] border-t border-[#0b0b0c]/15 flex gap-2 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
+          <div className="shrink-0 px-4 py-2 bg-[var(--surface-warm)] border-t border-[var(--neutral-200)]/50 flex gap-2 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
             {QUICK_ACTIONS.map((action) => (
               <button
                 key={action.label}
                 onClick={() => sendMessage(action.value)}
-                className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--neutral-200)] bg-[var(--surface)] text-[var(--neutral-600)] hover:border-[#0b0b0c] hover:text-[#0b0b0c] hover:bg-[#f3c609] transition-all duration-200"
+                className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--neutral-200)] bg-[var(--surface)] text-[var(--neutral-600)] hover:border-[var(--color-secondary)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/[0.04] transition-all duration-200"
               >
                 {action.label}
               </button>
@@ -327,16 +327,16 @@ export default function ChatWidget() {
             placeholder="Escribe tu mensaje..."
             maxLength={500}
             rows={1}
-            className="flex-1 resize-none rounded-xl border border-[var(--neutral-200)] bg-[var(--surface-warm)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--neutral-400)] focus:outline-none focus:ring-2 focus:ring-[#0b0b0c] focus:border-transparent transition-all duration-200"
+            className="flex-1 resize-none rounded-xl border border-[var(--neutral-200)] bg-[var(--surface-warm)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--neutral-400)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)] focus:border-transparent transition-all duration-200"
             style={{ maxHeight: 100, scrollbarWidth: "thin" }}
             disabled={isLoading}
           />
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-[#0b0b0c] transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 active:scale-95"
+            className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 active:scale-95"
             style={{
-              background: "#f3c609",
+              background: "linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark))",
             }}
             aria-label="Enviar mensaje"
           >
@@ -350,7 +350,7 @@ export default function ChatWidget() {
         {/* ─── Footer branding ─── */}
         <div className="shrink-0 px-4 py-1.5 bg-[var(--surface)] text-center">
           <span className="text-[10px] text-[var(--neutral-400)]">
-            Powered by <span className="font-bold text-[#0b0b0c]">UVA</span> · Respuestas generadas por IA
+            Powered by <span className="font-medium text-[var(--color-secondary)]">UVA</span> · Respuestas generadas por IA
           </span>
         </div>
       </div>

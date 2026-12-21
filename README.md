@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/hero.jpg" alt="Portada de uvarq.com: «UVA — Unidad Vectorial de Arquitectura» en cajas de marcador sobre una casa contemporánea, con las cifras +50 proyectos, +10K estudiantes y +13 años" width="100%" />
+<img src="docs/readme/hero.jpg" alt="Portada de uvarq.com: «UVA — Unidad Vectorial de Arquitectura» sobre una casa contemporánea, con las cifras +50 proyectos, +10K estudiantes y +13 años" width="100%" />
 
 # UVA Web 2.0
 
@@ -32,17 +32,16 @@ UVA es la marca del arquitecto **Sebastián Arias Duque**: un estudio de arquite
 
 | Sección | Qué hace |
 |---|---|
-| **Inicio** | Portada sobre la foto de un proyecto, cifras de la marca y un feed de seis carteles con accesos a Academia, Proyectos, Servicios, Podcast, YouTube y Comunidad; después el estudio y su fundador. |
-| **Academia** | Catálogo de 15 programas (11 diplomados, 2 libros, 1 asesoría y la comunidad) y **14 landings de venta** dedicadas — Render con IA, Revit, SketchUp, D5 Render, Claude IA, gerencia de proyectos, vivienda, odontología, redes con IA, libros y más — cada una con temario, precio y llamado a WhatsApp. |
-| **Proyectos · Servicios** | Portafolio del estudio con visor de fotos, y servicios de arquitectura, interiorismo y construcción con el formulario de solicitud. |
+| **Inicio** | Presentación, cifras de la marca y accesos a academia, proyectos, servicios y podcast. |
+| **Cursos** | Catálogo y **14 landings de venta** dedicadas — Render con IA, Revit, SketchUp, D5 Render, Claude IA, gerencia de proyectos, vivienda, odontología, redes con IA, libros y más — cada una con temario, precio y llamado a WhatsApp. |
+| **Proyectos · Servicios** | Portafolio del estudio y servicios de arquitectura, interiorismo y construcción. |
 | **Podcast · YouTube** | Últimos episodios y videos del canal, leídos de la API de YouTube con caché de 60 s. |
-| **Comunidad · Contacto** | Membresía de la comunidad y página de contacto con WhatsApp, Instagram y mapa. Los leads del formulario de Servicios se guardan en MongoDB. |
+| **Comunidad · Contacto** | Membresía y formulario que guarda cada lead en MongoDB. |
 
 ## Destacados
 
 | | |
 |---|---|
-| 🎨 **Estilo de cartel en todo el sitio** | Todas las páginas comparten un sistema visual de carteles: titulares en cajas de marcador planas con trazo rojo, solapadas y escalonadas; campos de color plano (cobalto, tomate, verde, crema); trazos rojos hechos a mano que se dibujan al entrar en pantalla; fotos con el texto encima y recortes tipo pegatina. Tipografía **Inter Tight**. Al compartir el enlace sale una vista previa de 1200×630 con el mismo estilo y el favicon es la «U» del logo sobre un degradado morado. |
 | 🤖 **Asistente de ventas con IA** | Un chat entrenado con el catálogo real responde dudas y lleva al curso correcto. Reglas estrictas de alcance (solo UVA y arquitectura), prohibido inventar precios o enlaces, respuestas cortas que siempre cierran con una acción. Corre en el servidor con **Gemini**, con límite de **20 mensajes por minuto por IP** y respuestas acotadas a 350 tokens. |
 | 🎯 **Medición sin perder datos** | Google Tag Manager, GA4 y Meta Pixel en el cliente, más **Meta Conversions API** desde el servidor para leads y compras. Cada evento lleva un `eventID` compartido para deduplicar, y los datos personales se envían con **hash SHA-256**. **Consent Mode v2** arranca en *denegado* hasta que la persona acepta en el banner de cookies. |
 | 🧾 **Leads validados** | El formulario valida con **Zod** en el servidor antes de escribir en MongoDB vía Mongoose. |
@@ -52,11 +51,11 @@ UVA es la marca del arquitecto **Sebastián Arias Duque**: un estudio de arquite
 ## Capturas
 
 <div align="center">
-  <img src="docs/readme/screens.jpg" alt="Cuatro pantallas de escritorio: el feed de carteles del inicio, servicios con el formulario, un proyecto con su galería y el catálogo de diplomados" width="100%" />
-  <br/><sub><b>Escritorio</b> — feed de carteles del inicio, servicios, proyectos y catálogo de diplomados.</sub>
+  <img src="docs/readme/screens.jpg" alt="Cuatro pantallas de escritorio: accesos de la portada, el catálogo de cursos y diplomados, las tarjetas de precio de los cursos y la sección del estudio y su fundador" width="100%" />
+  <br/><sub><b>Escritorio</b> — accesos de la portada, catálogo de cursos y diplomados, tarjetas de precio y el estudio.</sub>
   <br/><br/>
-  <img src="docs/readme/mobile.jpg" alt="Dos pantallas móviles: la portada con sus cifras y el menú de carteles apilados" width="60%" />
-  <br/><sub><b>Móvil</b> — portada y menú.</sub>
+  <img src="docs/readme/mobile.jpg" alt="Dos pantallas móviles: portada con cifras y sección Quiénes somos" width="60%" />
+  <br/><sub><b>Móvil</b></sub>
 </div>
 
 ## Arquitectura
@@ -67,16 +66,13 @@ src/
 │   ├── page.tsx                inicio
 │   ├── cursos/                 catálogo + 14 landings de venta
 │   ├── proyectos · servicios · podcast · youtube · comunidad · contacto
-│   ├── privacidad · terminos · not-found.tsx
-│   ├── opengraph-image.jpg · twitter-image.jpg · icon.png · favicon.ico
 │   ├── api/chat/route.ts       asistente (Gemini, límite por IP)
 │   ├── api/leads/route.ts      leads (Zod → MongoDB)
 │   └── sitemap.ts · robots.ts
 ├── components/
-│   ├── academy/                    sistema visual y de movimiento (kit, motor, CSS) + landings
-│   ├── site/                       marco de página: shell, barra, pie, carteles de feed, trazo a mano
+│   ├── landing-page-*-client.tsx   una landing por producto
 │   ├── analytics/                  GTM, GA4, Pixel, banner de consentimiento
-│   └── chat-widget.tsx · project-card.tsx · json-ld.tsx
+│   └── chat-widget.tsx · json-ld.tsx · nav · footer
 ├── lib/
 │   ├── data/                   courses.ts · projects.ts
 │   ├── analytics/              gtm · meta-pixel · meta-capi
@@ -110,9 +106,7 @@ Producción: `npm run build && npm start`.
 
 **Piso soportado** (fijado en `browserslist` de `package.json`): Chrome y Edge 111+, Firefox 111+, Safari y iOS Safari 16.4+, Samsung Internet 22+, en cualquier sistema (Windows, macOS, Linux, Android, iOS) y desde 280 px hasta 4K y ultraancho. Las funciones nuevas (`::details-content`, `text-wrap`, `svh`…) son mejora progresiva con respaldo o son prescindibles; sin JavaScript todo el contenido se ve.
 
-El estilo de cartel vive en `src/components/academy/` (`academy.css` y la capa `post.css`, el kit de componentes y el motor de movimiento) y en `src/components/site/` (marco de cada página: barra, pie y piezas del feed). Cada página monta su propio `SiteShell`. Las animaciones están activas en todos los dispositivos; si el sistema pide menos movimiento se pasa a un modo "suave" (se quitan parallax e inclinación 3D) y un botón en la barra de cada página permite elegir animaciones completas, suaves o pausadas.
-
-**Cómo se probó:** producción en Edge, Firefox y WebKit (Playwright) de 280 a 3840 px y en apaisado, sin desborde horizontal; auditoría de accesibilidad con axe-core (WCAG 2.2 AA) sin violaciones, y contenido legible sin JavaScript. Pendiente: Safari real e iOS (el WebKit de Windows no compone 3D).
+La **Academia** (`/cursos`, sus landings y `/comunidad`) tiene su propio sistema visual y de movimiento en `src/components/academy/`. Las animaciones están activas en todos los dispositivos; si el sistema pide menos movimiento se pasa a un modo "suave" (se quitan parallax e inclinación 3D) y un botón en pantalla permite elegir animaciones completas, suaves o pausadas.
 
 ## Licencia
 

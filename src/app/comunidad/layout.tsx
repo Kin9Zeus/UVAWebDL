@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OG_IMAGES } from "@/lib/seo";
+import { displayFont } from "@/components/academy/font";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.uvarq.com";
 
@@ -13,13 +13,11 @@ export const metadata: Metadata = {
       "La red de arquitectos más activa en español. Recursos, networking y mentorías.",
     url: `${BASE_URL}/comunidad`,
     type: "website",
-    images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: "Comunidad UVA Discord",
     description: "Red exclusiva de arquitectos y diseñadores.",
-    images: OG_IMAGES,
   },
   alternates: { canonical: `${BASE_URL}/comunidad` },
 };
@@ -29,5 +27,5 @@ export default function ComunidadLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <div className={displayFont.variable}>{children}</div>;
 }

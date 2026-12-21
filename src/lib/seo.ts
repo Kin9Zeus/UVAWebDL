@@ -57,13 +57,3 @@ export function buildCourseJsonLd(course: Course, slug: string) {
     image: course.cover,
   };
 }
-
-/** Imagen por defecto al compartir el enlace (1200×630, estilo cartel). Va en cada página que define su propio openGraph/twitter, porque estos reemplazan por completo a los del layout raíz. */
-export const OG_IMAGES = [
-  {
-    url: "/opengraph-image.jpg",
-    width: 1200,
-    height: 630,
-    alt: "UVA — Unidad Vectorial de Arquitectura: diplomados, proyectos y servicios de arquitectura",
-  },
-];
