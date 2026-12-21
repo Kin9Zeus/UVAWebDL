@@ -214,9 +214,25 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
             <div className="line-accent mt-4 mb-5" />
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-[var(--neutral-500)] leading-relaxed max-w-lg">
-              {project.description}
-            </p>
+            <div className="space-y-3 max-w-lg">
+              {project.description.split("\n\n").map((para) => (
+                <p key={para} className="text-sm sm:text-base text-[var(--neutral-500)] leading-relaxed">
+                  {para}
+                </p>
+              ))}
+            </div>
+
+            {/* Ficha técnica (opcional) */}
+            {project.details && project.details.length > 0 && (
+              <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 max-w-lg border-t border-[var(--neutral-200)] pt-5">
+                {project.details.map((d) => (
+                  <div key={d.label}>
+                    <dt className="text-[10px] uppercase tracking-[0.12em] text-[var(--neutral-400)]">{d.label}</dt>
+                    <dd className="mt-0.5 text-sm text-[var(--neutral-700)]">{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             {/* CTA to gallery */}
             <button
