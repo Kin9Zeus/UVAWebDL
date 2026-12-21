@@ -59,12 +59,21 @@ export const metadata: Metadata = {
     siteName: "UVA Arquitectura",
     locale: "es_CO",
     type: "website",
+    images: [
+      {
+        url: "/logo-uva.png",
+        width: 512,
+        height: 512,
+        alt: "UVA — Unidad Vectorial de Arquitectura",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "UVA — Unidad Vectorial de Arquitectura",
     description:
       "Diplomados, proyectos y servicios de arquitectura en Colombia.",
+    images: ["/logo-uva.png"],
   },
   robots: {
     index: true,
